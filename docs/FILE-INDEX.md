@@ -155,11 +155,11 @@ master guide index (no `docs/00-INDEX.md` exists). R1-oriented files (`SYMBOL-IN
 
 ## 11. Git state (verify before citing)
 
-`main` @ `c23120f` tracks 26 files (docs, prototype, LICENSE, .gitignore, README). Phase 0–1 work is
-committed locally as `45f152f` (plus the status update commit that contains this line). The push to
-`origin` did **not** complete: `https://github.com/zxcvqqqwww-ux/nexus-production.git` returns 404 to
-`gh api` for all session identities and SSH reports "Repository not found"; HTTPS git transport also
-stalls on this host. `docs/README.md` (pre-existing drift) remains modified and uncommitted.
+`main` @ `dc96f3d` tracks 26 files (docs, prototype, LICENSE, .gitignore, README). Phase 0–1 work is
+committed as `45f152f` (foundation), `b037e2a` (evidence status), `dc96f3d` (CI gitleaks fix) and
+pushed to `origin` = `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12;
+the previous `zxcvqqqwww-ux` remote returns 404). CI run 48992174636 is green on `dc96f3d`.
+`docs/README.md` (pre-existing drift) remains modified and uncommitted.
 Re-run `git status --short` / `git log --oneline -3` before relying on this section.
 
 ---

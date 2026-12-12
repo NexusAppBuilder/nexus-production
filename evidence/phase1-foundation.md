@@ -2,12 +2,17 @@
 
 - Date: 2026-12-12 (Asia/Yangon)
 - Base commit: `c23120fae144921ec840603b4bcee31305e497f0` (`main`)
-- Local commit: `45f152f` — "feat: Phase 1 foundation — backend module, migrations, mobile flavors, CI"
-- Push: **NOT COMPLETED**. `origin` = `https://github.com/zxcvqqqwww-ux/nexus-production.git`
-  returns HTTP 404 to `gh api` for every identity available in this session, and SSH auth
-  (`git@github.com`, account `bussinessmainacc-code`) reports `Repository not found`. The commit
-  exists only locally. HTTPS git transport also stalls on this host (TLS renegotiation); `gh api`
-  itself works. Nothing was written to the remote.
+- Local commits: `45f152f` (foundation), `b037e2a` (evidence status), `dc96f3d` (CI gitleaks fix)
+- Push: **COMPLETED**. `origin` = `git@github.com:NexusAppBuilder/nexus-production.git` (created
+  2026-12-12 on the owner's instruction after the previous remote
+  `https://github.com/zxcvqqqwww-ux/nexus-production.git` returned 404 for every session identity).
+  `git ls-remote origin refs/heads/main` = `dc96f3d…b4c343a` = local HEAD. SSH transport is used
+  because HTTPS git transport stalls on this host (TLS renegotiation); `gh api` works.
+- CI: run [48992174636](https://github.com/NexusAppBuilder/nexus-production/actions/runs/48992174636)
+  — **success** on `dc96f3d` (backend 3m, mobile 7m21s, security 9s). The first run
+  (48991405247, `b037e2a`) failed only in the security job: `gitleaks-action@v2` exits without
+  `GITLEAKS_LICENSE` on organization repositories. Replaced with the pinned OSS CLI v8.30.1; no
+  secret and no license is required.
 - Worktree note: `docs/README.md` carries a pre-existing modification made outside this session and
   was deliberately left out of the commit.
 - Phase prompt: `docs/PERPLEXITY-PHASE-PROMPTS.md` Phase 1; scope: flavors, clients, token
@@ -118,7 +123,7 @@ timeout; Gradle's automatic retry succeeded. stg/prod APKs were not built.
 | App boots in all three flavors against the right API URL | PARTIAL | dev flavor APK built; widget boot test renders `stg` + API base; stg/prod APKs not built on a device. Prod without `API_BASE` throws at startup (unit-tested) |
 | Missing required secret aborts boot with a clear message | VERIFIED | §2.3 |
 | Fresh DB migrates 001→latest exactly once; re-run is a no-op | VERIFIED | §2.2 |
-| CI produces a run URL for the commit | NOT VERIFIED | Commit `45f152f` exists locally, but the push failed (remote 404 for all session identities — see header). `ci.yml` has never run; no run ID exists |
+| CI produces a run URL for the commit | VERIFIED | [run 48992174636](https://github.com/NexusAppBuilder/nexus-production/actions/runs/48992174636) — success on `dc96f3d` (backend, mobile, security all green) |
 
 ## 4. Deviations and notes (reported, not silently resolved)
 
@@ -146,11 +151,14 @@ timeout; Gradle's automatic retry succeeded. stg/prod APKs were not built.
    normal installs). Local verification used the Docker Desktop binary path.
 8. **Pre-existing drift untouched:** `docs/README.md` shows a `PERPLEXITY`→`PROJECT` substitution
    made outside this session; left as found.
+9. **Secret scan implementation:** guide 09 implies `gitleaks-action`; on organization repos that
+   action requires a paid `GITLEAKS_LICENSE`. CI downloads the pinned OSS CLI v8.30.1 (checksum-less
+   release tarball over HTTPS) and runs `gitleaks git . --redact --log-opts=--all`. No license, no
+   secret. Pin bumps are manual.
 
 ## 5. Not done / out of Phase 1 scope
 
-- The commit `45f152f` was created locally on instruction, but the push did not complete (remote
-  404 / transport failure — see header), so there is no CI run and no run-URL evidence yet.
+- Push and CI are now complete (see header): run 48992174636 is green on `dc96f3d`.
 - No staging deployment, no backup/restore drill (G0 items outside Phase 1).
 - No social/dating/worker binaries, no dashboard, no dating flag, no store billing.
 - No R1/R2 file was read, copied, or modified.
