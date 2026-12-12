@@ -1,13 +1,16 @@
 # FILE INDEX — NEXUS (nexus-production)
 
-**Verified:** 2026-12-12, Phase 1 foundation, against the working tree.
-**Base commit:** `main` @ `c23120f` — Phase 1 changes are **uncommitted** (commit not yet authorized).
+**Verified:** 2026-12-12, Phase 1 foundation + D-024 scope record, against the working tree.
+**Base commit:** `main` @ `79d6808` (`origin` in sync). **Uncommitted worktree drift** (not authored
+by this session): four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified, and
+`NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked; plus the D-024 files below.
 **Scope:** this file indexes **this repository only**; R1 (`C:\Users\KoMaw\Documents\nexus`) is not on
 this host and no R1 path is valid here.
 
-**State in one line:** Phase 1 foundation exists and runs — Go backend (`backend/`, module `nexus`,
-bff + migrate + seed, config fail-fast, probes, migration 001 applied on a fresh DB), Flutter Android
-app (`apps/mobile/`, flavors dev/stg/prod, clients/tokens/router/theme/l10n), dev compose, scripts, CI.
+**State in one line:** Android Phase 1 foundation exists, runs, and is CI-verified; the objective is
+now **Global Premium Social & Business Platform — Android + iOS, Myanmar-first/global-ready**
+([D-024](decisions/D-024-global-cross-platform.md)), with a six-part code-grounded audit in
+[`audit/`](audit/) and **iOS still absent from the source tree**.
 
 ---
 
@@ -20,11 +23,12 @@ app (`apps/mobile/`, flavors dev/stg/prod, clients/tokens/router/theme/l10n), de
 | `go.work` | present | Workspace: `use ./backend` (go 1.27.5) |
 | `LICENSE` | present | License text |
 | `nexus-social-shell-v16.html` | 315,899 B | UX prototype — reference only; never ship it |
-| `PRODUCTION-AUDIT.md` | Phase 0 | Baseline audit of the scaffold |
-| `ARCHITECTURE-GAP-ANALYSIS.md` | Phase 0 | Prototype screens vs implementation |
-| `IMPLEMENTATION-ROADMAP.md` | Phase 0 | Phases 0–8, decision gates |
-| `PERFORMANCE-BUDGET.md` | Phase 0 | Budgets (targets, unmeasured) |
-| `RELEASE-GATES.md` | Phase 0 | G0–G8 status (all OPEN) |
+| `PRODUCTION-AUDIT.md` | Phase 0 snapshot @ `c23120f` | Baseline audit of the then-empty scaffold |
+| `ARCHITECTURE-GAP-ANALYSIS.md` | Phase 0 snapshot @ `c23120f` | Prototype screens vs implementation at that SHA |
+| `IMPLEMENTATION-ROADMAP.md` | Phase 0 snapshot @ `c23120f` | Phases 0–8; §5 Android-only line is **superseded by D-024** |
+| `PERFORMANCE-BUDGET.md` | Phase 0 snapshot @ `c23120f` | Budgets (targets, unmeasured; Android-framed) |
+| `RELEASE-GATES.md` | Phase 0 snapshot @ `c23120f` | G0–G8 status at that SHA; stale where Phase 1 added CI/migrate/compose |
+| `NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` | **untracked proposal** | Global 12-phase plan; self-declares that Go/Flutter/dashboard were not audited; not ratified |
 
 ---
 
@@ -50,7 +54,10 @@ arrive with their phases (SPECIFICATION-INDEX C-2).
 
 ---
 
-## 3. Mobile app — `apps/mobile/` (Flutter 3.50.1, Dart 3.14.0, Android only)
+## 3. Mobile app — `apps/mobile/` (Flutter 3.50.1, Dart 3.14.0, **Android only**)
+
+**No `ios/` directory exists** — see `evidence/cross-platform-readiness.md`. Flavours are implemented
+only in Gradle; iOS needs Xcode schemes/configurations before any build. Everything below is Android.
 
 | Path | Responsibility |
 |---|---|
@@ -109,7 +116,7 @@ Flavor display names: Nexus Dev / Nexus Stg / Nexus. Release signing is still th
 
 | Path | Notes |
 |---|---|
-| `ci.yml` | `verify` on PR/main/nightly: backend (postgis+redis services, Go 1.27.5, gofmt/vet/staticcheck 2026.2.2/govulncheck, init roles, migrate up + no-op + validate, `go test -race`, build), mobile (Flutter 3.50.1: pub get/gen-l10n/analyze --fatal-infos/format/test, dev APK), security (gitleaks, dependency-review on PR). Dashboard job omitted until `apps/dashboard` exists (C-10). Not yet executed — no run URL |
+| `ci.yml` | `verify` on PR/main/nightly: backend (postgis+redis services, Go 1.27.5, gofmt/vet/staticcheck 2026.2.2/govulncheck, init roles, migrate up + no-op + validate, `go test -race`, build), mobile (Flutter 3.50.1: pub get/gen-l10n/analyze --fatal-infos/format/test, dev APK), security (gitleaks CLI v8.30.1 full history, dependency-review on PR). Dashboard job omitted until `apps/dashboard` exists (C-10). **No macOS/iOS job.** Green runs: 48992174636 (`dc96f3d`), 48993017002 (`79d6808`) |
 
 ---
 
@@ -118,23 +125,43 @@ Flavor display names: Nexus Dev / Nexus Stg / Nexus. Release signing is still th
 | Path | Contents |
 |---|---|
 | `phase0-baseline.md` | SHA `c23120f…`, toolchain probes, absence table, failures F0-01…F0-10 |
-| `phase1-foundation.md` | Phase 1 evidence: commands + outputs, acceptance status, NOT VERIFIED items |
+| `phase1-foundation.md` | Phase 1 evidence: commands + outputs, acceptance status; push + CI now VERIFIED |
+| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I0–I5 (no iOS build run) |
 
 ---
 
 ## 8. Docs (`docs/`)
 
-Unchanged from the Phase 0 index except `FILE-INDEX.md` (this file). `ATTACHMENTS/00-INDEX.md` is the
-master guide index (no `docs/00-INDEX.md` exists). R1-oriented files (`SYMBOL-INDEX.md`,
+`decisions/D-024-global-cross-platform.md` is the current scope decision (Android + iOS,
+Myanmar-first/global-ready). **Status: accepted in session 2026-12-12; uncommitted — it is not in
+`79d6808`.** `ATTACHMENTS/00-INDEX.md` is the master guide index (no `docs/00-INDEX.md` exists) —
+**deleted in the working tree**, still present at `HEAD`. R1-oriented files (`SYMBOL-INDEX.md`,
 `TEST-EVIDENCE-INDEX.md`, `REPOSITORY-INVENTORY.md`, …) remain invalid for this repository.
+
+`audit/` — code-grounded audit set (statuses VERIFIED / PARTIALLY VERIFIED / NOT VERIFIED /
+BLOCKED / PROPOSED). **The code baseline is `79d6808` (112 tracked files); these six files are
+uncommitted and are not contained in that commit.**
+
+| Path | Contents |
+|---|---|
+| `audit/NEXUS-CODE-AUDIT.md` | inventory, build/test evidence, backend/mobile/CI findings A/B/C |
+| `audit/NEXUS-ARCHITECTURE-GAP-ANALYSIS.md` | target layers vs repo, adapter gap, 0/21 production screens |
+| `audit/NEXUS-GLOBAL-PRODUCTION-ROADMAP.md` | phases 0–7, critical path, first ten changes |
+| `audit/NEXUS-ANDROID-IOS-PERFORMANCE-PLAN.md` | targets, measurement protocol, no measurements yet |
+| `audit/NEXUS-SECURITY-AND-COMPLIANCE.md` | verified controls, gaps, MASVS mapping, payments/tax |
+| `audit/NEXUS-PRODUCTION-RELEASE-GATES.md` | per-platform gate status, evidence and rollback rules |
 
 ---
 
 ## 9. Not in this repository (verified absent)
 
+- `apps/mobile/ios/` — no iOS target, Info.plist, Xcode project, or schemes (D-024, proposed I1).
+- macOS CI / Xcode job — CI is Ubuntu-only; no Apple signing or TestFlight pipeline.
 - `apps/dashboard/` — no Flutter Web project yet (C-10 unresolved).
 - `contracts/` — GraphQL schema/codegen arrives with the first schema (Phase 2).
-- `docs/production-guide/` — the spec lives outside this repo (R2, read-only).
+- `docs/production-guide/` — the spec lives outside this repo (R2, read-only); `02-DEVELOPMENT.md`
+  is absent here.
+- `nexus-social-shell-v16.min.html` — the full prototype exists; the min variant does not.
 - `backend/cmd/{social,dating,worker}` — later phases.
 - No `Dockerfile*`, `Makefile`, `deploy/nginx/*`, `deploy/systemd/*`.
 
@@ -150,16 +177,28 @@ master guide index (no `docs/00-INDEX.md` exists). R1-oriented files (`SYMBOL-IN
 - **Flutter pin drift (C-9):** guide 06/09 pin 3.47.9; this repo builds and is verified with 3.50.1.
   Go is pinned at 1.27.5 (guide: 1.27.1) for a clean govulncheck, and staticcheck at 2026.2.2
   (guide: 2025.1, which cannot read Go 1.27 export data).
+- **D-024 owner-ratified (2026-12-12; uncommitted):** objective is Android + iOS,
+  Myanmar-first/global-ready. The Android-only launch line in `IMPLEMENTATION-ROADMAP.md` §5 is
+  superseded; the roadmap file itself is not edited yet. iOS is proposed until a build exists.
+  D-021/D-022/D-023 unchanged.
 
 ---
 
 ## 11. Git state (verify before citing)
 
-`main` @ `dc96f3d` tracks 26 files (docs, prototype, LICENSE, .gitignore, README). Phase 0–1 work is
-committed as `45f152f` (foundation), `b037e2a` (evidence status), `dc96f3d` (CI gitleaks fix) and
-pushed to `origin` = `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12;
-the previous `zxcvqqqwww-ux` remote returns 404). CI run 48992174636 is green on `dc96f3d`.
-`docs/README.md` (pre-existing drift) remains modified and uncommitted.
+`main` @ `79d6808` tracks 112 files, in sync with
+`origin` = `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12; the
+previous `zxcvqqqwww-ux` remote returns 404). CI runs 48992174636 (`dc96f3d`) and 48993017002
+(`79d6808`) are green.
+
+**Uncommitted worktree drift — not authored by the Phase 1 session:** four `docs/ATTACHMENTS/`
+files deleted (`00-INDEX.md`, `AGENTS.md`, `16-PERPLEXITY-GUIDE.md`, the old Android upgrade plan),
+`docs/README.md` modified, and `NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked.
+
+**Document status vs code SHA:** `79d6808` contains 112 tracked files and **none** of the D-024
+ADR, the six `docs/audit/` files, or `evidence/cross-platform-readiness.md`. Those are worktree-only
+and await a commit instruction; the code audit proves the source at `79d6808`, not the presence of
+these files in it.
 Re-run `git status --short` / `git log --oneline -3` before relying on this section.
 
 ---
