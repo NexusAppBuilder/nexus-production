@@ -1,9 +1,12 @@
 # FILE INDEX — NEXUS (nexus-production)
 
 **Verified:** 2026-12-12, Phase 1 foundation + D-024 scope record, against the working tree.
-**Base commit:** `main` @ `79d6808` (`origin` in sync). **Uncommitted worktree drift** (not authored
-by this session): four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified, and
-`NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked; plus the D-024 files below.
+**Git state:** branch `main`; local `HEAD` `d23dd8f` (v4 docs commit, parent `79d6808`) is **1
+commit ahead of** `origin/main` `79d6808` and **not pushed** — the two SHAs differ, so the branch is
+**not in sync**. Code audit baseline: `79d6808`. **Uncommitted worktree drift** (not authored by this
+session): four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified,
+`NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked, plus the v6 edits to the nine
+documentation paths listed in §8.
 **Scope:** this file indexes **this repository only**; R1 (`C:\Users\KoMaw\Documents\nexus`) is not on
 this host and no R1 path is valid here.
 
@@ -126,21 +129,22 @@ Flavor display names: Nexus Dev / Nexus Stg / Nexus. Release signing is still th
 |---|---|
 | `phase0-baseline.md` | SHA `c23120f…`, toolchain probes, absence table, failures F0-01…F0-10 |
 | `phase1-foundation.md` | Phase 1 evidence: commands + outputs, acceptance status; push + CI now VERIFIED |
-| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I0–I5 (no iOS build run) |
+| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I1–I5 (no iOS build run) |
 
 ---
 
 ## 8. Docs (`docs/`)
 
 `decisions/D-024-global-cross-platform.md` is the current scope decision (Android + iOS,
-Myanmar-first/global-ready). **Status: accepted in session 2026-12-12; uncommitted — it is not in
-`79d6808`.** `ATTACHMENTS/00-INDEX.md` is the master guide index (no `docs/00-INDEX.md` exists) —
-**deleted in the working tree**, still present at `HEAD`. R1-oriented files (`SYMBOL-INDEX.md`,
+Myanmar-first/global-ready). **Status: owner decision recorded 2026-12-12; committed at `d23dd8f`
+(parent `79d6808`, not yet pushed); the v6 edits are uncommitted.** `ATTACHMENTS/00-INDEX.md` is the
+master guide index (no `docs/00-INDEX.md` exists) —
+**deleted in the working tree**, still present at local `HEAD`. R1-oriented files (`SYMBOL-INDEX.md`,
 `TEST-EVIDENCE-INDEX.md`, `REPOSITORY-INVENTORY.md`, …) remain invalid for this repository.
 
 `audit/` — code-grounded audit set (statuses VERIFIED / PARTIALLY VERIFIED / NOT VERIFIED /
-BLOCKED / PROPOSED). **The code baseline is `79d6808` (112 tracked files); these six files are
-uncommitted and are not contained in that commit.**
+BLOCKED / PROPOSED). **The code baseline is `79d6808` (112 tracked files). The six files were
+committed at `d23dd8f` and their v6 edits are uncommitted; they are not contained in `79d6808`.**
 
 | Path | Contents |
 |---|---|
@@ -177,7 +181,7 @@ uncommitted and are not contained in that commit.**
 - **Flutter pin drift (C-9):** guide 06/09 pin 3.47.9; this repo builds and is verified with 3.50.1.
   Go is pinned at 1.27.5 (guide: 1.27.1) for a clean govulncheck, and staticcheck at 2026.2.2
   (guide: 2025.1, which cannot read Go 1.27 export data).
-- **D-024 owner-ratified (2026-12-12; uncommitted):** objective is Android + iOS,
+- **D-024 owner-ratified (2026-12-12; committed at `d23dd8f`, v6 edits uncommitted):** objective is Android + iOS,
   Myanmar-first/global-ready. The Android-only launch line in `IMPLEMENTATION-ROADMAP.md` §5 is
   superseded; the roadmap file itself is not edited yet. iOS is proposed until a build exists.
   D-021/D-022/D-023 unchanged.
@@ -186,19 +190,23 @@ uncommitted and are not contained in that commit.**
 
 ## 11. Git state (verify before citing)
 
-`main` @ `79d6808` tracks 112 files, in sync with
-`origin` = `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12; the
-previous `zxcvqqqwww-ux` remote returns 404). CI runs 48992174636 (`dc96f3d`) and 48993017002
-(`79d6808`) are green.
+- Branch: `main`.
+- Local `HEAD`: `d23dd8f` (v4 docs commit; parent `79d6808`).
+- `origin/main`: `79d6808` on
+  `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12; the previous
+  `zxcvqqqwww-ux` remote returns 404). **Not in sync: local `main` is 1 commit ahead of
+  `origin/main`, and `d23dd8f` has not been pushed** (`git rev-list --left-right --count
+  origin/main...HEAD` → `0 1`). CI cannot have run for it.
+- CI runs 48992174636 (`dc96f3d`) and 48993017002 (`79d6808`) are green.
 
 **Uncommitted worktree drift — not authored by the Phase 1 session:** four `docs/ATTACHMENTS/`
 files deleted (`00-INDEX.md`, `AGENTS.md`, `16-PERPLEXITY-GUIDE.md`, the old Android upgrade plan),
 `docs/README.md` modified, and `NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked.
 
 **Document status vs code SHA:** `79d6808` contains 112 tracked files and **none** of the D-024
-ADR, the six `docs/audit/` files, or `evidence/cross-platform-readiness.md`. Those are worktree-only
-and await a commit instruction; the code audit proves the source at `79d6808`, not the presence of
-these files in it.
+ADR, the six `docs/audit/` files, or `evidence/cross-platform-readiness.md`. Those nine paths were
+committed at `d23dd8f` (local, unpushed); the v6 revisions are uncommitted. The code audit proves
+the source at `79d6808`, not the presence of these files in it, and not any later source change.
 Re-run `git status --short` / `git log --oneline -3` before relying on this section.
 
 ---

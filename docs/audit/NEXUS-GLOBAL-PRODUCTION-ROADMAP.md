@@ -1,7 +1,8 @@
 # NEXUS — GLOBAL PRODUCTION ROADMAP
 
-- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files). This roadmap is
-  **uncommitted and not contained in `79d6808`**; D-024 is also uncommitted. · **Basis:** D-024
+- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); this roadmap is based on
+  that code only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local
+  `main` HEAD; not pushed); the v6 edits to this roadmap are **uncommitted**. · **Basis:** D-024
   (Android + iOS, Myanmar-first/global-ready), this audit set, and the owner's Phase 0–7 outline.
 - **No dates are invented.** Ordering and gates only.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.
@@ -16,7 +17,7 @@
 | Owner-supplied `02-DEVELOPMENT.md` | BLOCKED | absent |
 | Prototype (full) | VERIFIED available | 315,899 B, 21 screens |
 | Prototype (min) | BLOCKED | absent from repository/session |
-| Apple environment | **BLOCKED — owner confirmation recorded 2026-12-12** (session answer: no Mac/no account); no enrollment or account evidence exists. Execution blocked until evidence (account ID, runner) is recorded | — |
+| Apple environment | **BLOCKED — owner confirmation recorded 2026-12-12** (session answer: no Mac/no account); no enrollment or account evidence exists. This blocks **signing, TestFlight, and store submission only**; the iOS target and an unsigned simulator build do not need enrollment | — |
 
 ## 2. Phases
 
@@ -36,9 +37,10 @@
 1. **Decide the missing inputs:** upload `02-DEVELOPMENT.md` (workflow conformance) or explicitly
    waive it; upload the min prototype only if the min/full diff matters. Neither blocks Phase 1
    Android work; both block conformance claims.
-2. **Apple environment:** enrollment decision (organisation vs individual), bundle-id scheme.
-   Needed before any iOS target is useful.
-3. **iOS target + macOS CI:** first real cross-platform evidence.
+2. **iOS target + macOS CI (I1–I2):** create `ios/` and a macOS job with an unsigned simulator
+   build — no Apple account required; this is the first real cross-platform evidence.
+3. **Apple enrollment + signing (I3):** organisation vs individual, bundle-id registration,
+   provisioning, TestFlight. Required only from the signing step onward, not for I1–I2.
 4. **Security baseline:** prod HTTPS enforcement, network-security config, migration locking,
    CI supply-chain pinning — these are small and independent (see §4).
 5. **Payments decision (D-021)** before store submission; **moderation staffing** before dating is
@@ -49,7 +51,7 @@
 
 | # | Change | Exit evidence |
 |---|---|---|
-| 1 | Land this audit set (6 docs + index) | CI green for the docs commit |
+| 1 | Land this documentation set: D-024 + the six `docs/audit/` documents + `evidence/cross-platform-readiness.md` + `docs/FILE-INDEX.md` (9 paths) | CI green for the docs commit |
 | 2 | Require `https://` for prod `API_BASE`; add debug-only cleartext config | Unit test + analyzer green |
 | 3 | Migration advisory lock; verify applied checksums during `up` | New tests; fresh-DB run |
 | 4 | Pin CI actions by SHA; verify gitleaks archive checksum; add Dependabot | CI green |
@@ -64,7 +66,7 @@
 
 | Decision | Blocks | Owner action |
 |---|---|---|
-| Apple enrollment / bundle ids | iOS steps 5–7, TestFlight | Enroll; record ids (no secrets) |
+| Apple enrollment / bundle ids | signing, TestFlight, store submission (I3+) | Enroll; record ids (no secrets) |
 | D-021 store payments | Phase 4, 6 on both stores | Decide provider model |
 | D-025 global requirements (tax, privacy, DR, MASVS) | Phase 4/5 acceptance | Ratify as a decision record |
 | Dashboard stack (D-022 vs React vs omit) | dashboard, admin ops | Choose one. **Unresolved:** D-022 (Flutter Web) remains the only ratified record; the global plan's React mention and the new two-platform diagram are not decisions |

@@ -1,16 +1,18 @@
 # Cross-platform readiness audit — Android + iOS
 
 - **Date:** 2026-12-12 (Asia/Yangon)
-- **Source:** `nexus-production` @ `79d6808da27e33450274ab20b6ba860f7938ef95` (`main`),
-  remote `git@github.com:NexusAppBuilder/nexus-production.git`. This evidence file is uncommitted
-  and **not contained in `79d6808`**.
-- **Decision basis:** `docs/decisions/D-024-global-cross-platform.md` (uncommitted; accepted in
-  session 2026-12-12) — Myanmar-first, global-ready
+- **Source:** `nexus-production` @ `79d6808da27e33450274ab20b6ba860f7938ef95` (the audited code
+  baseline), remote `git@github.com:NexusAppBuilder/nexus-production.git`. The v4 evidence set is
+  committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD; not pushed); the v6 edits to
+  this file are **uncommitted**.
+- **Decision basis:** `docs/decisions/D-024-global-cross-platform.md` (owner decision recorded
+  2026-12-12; committed at `d23dd8f`, edited in v6) — Myanmar-first, global-ready
 - **Method:** read-only inventory and command output on the working tree; no build, no signing, no
   store call, no secret printed. Numbers below are measured unless labelled **proposal**.
 - **Owner environment:** no Mac, no Apple Developer account — **owner-confirmed in session
-  2026-12-12**; no enrollment or account evidence exists, so iOS execution is BLOCKED until that
-  evidence is recorded.
+  2026-12-12**; no enrollment or account evidence exists. The missing account blocks **signing,
+  provisioning, TestFlight, and store submission only**; creating the iOS target and producing an
+  unsigned simulator build (including on a GitHub macOS runner) does not require enrollment.
 
 ---
 
@@ -53,7 +55,7 @@ on `79d6808`, both success; dev APK built locally (169,290,205 B, evidence `phas
 | Signing (distribution cert, provisioning, App Store Connect key) | **no** | no Apple account |
 | TestFlight / App Store listing | **no** | not started |
 | Keychain storage | unknown/unverified | code uses `flutter_secure_storage` defaults; iOS path never executed or tested |
-| App Attest | **no** | Play Integrity is also still open (D-023) |
+| App Attest | **no** | Play Integrity is also still not implemented (D-023) |
 | APNs push | **no** | no push dependency at all |
 | Sign in with Apple | **no** | required if Google sign-in is offered (App Store rule 4.8) |
 | Privacy manifest (`PrivacyInfo.xcprivacy`) | **no** | required for listed APIs; not created |
@@ -85,14 +87,14 @@ on `79d6808`, both success; dev APK built locally (169,290,205 B, evidence `phas
 
 | Step | Work | Exit evidence |
 |---|---|---|
-| I0 | Apple enrollment (A1–A2); decide bundle-id scheme | Account ID recorded (not secrets); decision note |
-| I1 | `flutter create --platforms=ios` in `apps/mobile`; add Xcode schemes for dev/stg/prod; `Info.plist` config (display name, ATS for local dev only) | `ios/` committed; `flutter build ios --no-codesign --simulator` succeeds on macOS |
-| I2 | macOS CI job: pinned Xcode, `flutter pub get`, `gen-l10n`, `analyze --fatal-infos`, `test`, unsigned simulator build | Green CI run ID on `macos-15` |
-| I3 | Signing via App Store Connect API key; signed IPA artifact | Signed build uploaded to TestFlight (internal) |
+| I1 | `flutter create --platforms=ios` in `apps/mobile`; add Xcode schemes for dev/stg/prod; decide the bundle-id scheme; `Info.plist` config (display name, ATS for local dev only). **No Apple account required.** | `ios/` committed; `flutter build ios --no-codesign --simulator` succeeds on macOS |
+| I2 | macOS CI job: pinned Xcode, `flutter pub get`, `gen-l10n`, `analyze --fatal-infos`, `test`, unsigned simulator build. **No Apple account required.** | Green CI run ID on `macos-15` |
+| I3 | Apple Developer enrollment (A1–A2); bundle-id registration; signing via App Store Connect API key; provisioning; signed IPA artifact | Account ID recorded (not secrets); signed build uploaded to TestFlight (internal) |
 | I4 | Cross-platform security: `IOSOptions` Keychain accessibility, App Attest plan, APNs plan; ATS policy for prod HTTPS only | Code + tests + evidence file |
 | I5 | Store readiness: privacy manifest, account deletion, Sign in with Apple, IAP (D-021), screenshots, phased rollout, rollback rehearsal | G-store gate evidence |
 
-**Non-goals for I0–I2:** no UI redesign, no backend change, no migration, no store submission.
+**Non-goals for I1–I2:** no UI redesign, no backend change, no migration, no signing, no store
+submission. I1–I2 need no Apple account; enrollment begins at I3.
 
 ## 6. Global-readiness gaps (Myanmar-first, global-ready)
 
@@ -109,7 +111,9 @@ on `79d6808`, both success; dev APK built locally (169,290,205 B, evidence `phas
 
 ## 7. Risks
 
-1. No Apple account blocks I1–I5; enrollment lead time is external and unknown until started.
+1. No Apple account blocks I3–I5 (signing, provisioning, TestFlight, store submission). It does
+   **not** block I1–I2 (iOS target, unsigned simulator build, macOS CI); enrollment lead time is
+   external and unknown until started.
 2. Dating + UGC raise App Store review risk (age gating, moderation, reporting). G6 staffing gate
    remains a prerequisite.
 3. Store payments (D-021) blocks both stores; unresolved.
@@ -133,5 +137,7 @@ on `79d6808`, both success; dev APK built locally (169,290,205 B, evidence `phas
 ## 9. Next action
 
 Owner decisions already taken: Myanmar-first, global-ready; record via ADR + this audit; no Apple
-environment yet. The next gated step is **I0 (enrollment and bundle-id decision)**; code work for
-I1 starts only after that and after an authorised file list, per the standing change rules.
+environment yet. The next gated step is **I1 (iOS target + unsigned simulator build)**, which needs
+no Apple account. **I3 (enrollment, signing, TestFlight) is the first step that requires an account**
+and starts only after the owner begins enrollment. All steps require an authorised file list, per
+the standing change rules.

@@ -1,10 +1,12 @@
 # NEXUS — CODE AUDIT
 
 - **Date:** 2026-12-12 (Asia/Yangon)
-- **Code baseline:** `79d6808da27e33450274ab20b6ba860f7938ef95` (`main`), 112 tracked files.
-- **Document status:** this audit file is **uncommitted** and is **not contained in `79d6808`**.
-  Likewise, D-024 is uncommitted. The SHA proves the code that was inspected, not the existence of
-  these documents in that commit.
+- **Code baseline:** `79d6808da27e33450274ab20b6ba860f7938ef95` (`main`), 112 tracked files. The
+  audit describes that code only, not any later source change.
+- **Document status:** the v4 document set is committed at `d23dd8f` (parent `79d6808`; current
+  local `main` HEAD; not pushed); the v6 edits to this file are **uncommitted**. These documents are
+  not contained in `79d6808`. The SHA proves the code that was inspected, not the existence of these
+  documents in that commit.
 - **Scope:** the code that exists in this repository at that SHA. Absent components are recorded as
   gaps, not as audit failures.
 - **Method:** read-only inspection plus command output. No production access, no secret printed.

@@ -1,14 +1,16 @@
 # D-024 — Global cross-platform objective (Android + iOS)
 
 - **Status:** **Owner decision recorded 2026-12-12**; repository acceptance evidence is pending —
-  see §Acceptance. This file is **uncommitted and not contained in `79d6808`**; the code audit
-  was performed on that baseline, not on this ADR.
+  see §Acceptance. The code audit baseline is `79d6808` and the audit describes that code only. The
+  v4 document set is committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD; not
+  pushed); the v6 edits to this file are **uncommitted**.
 - **Scope of this record:** product/platform objective and the evidence rules that follow from it.
   It creates no product code and changes no migration, contract, or remote.
 - **Supersedes:** the line "iOS (owner directive: Android-only for launch)" in
   `IMPLEMENTATION-ROADMAP.md` §5, and any earlier directive that limits releases to Android.
 - **Does not supersede:** D-021 (store payments — still open), D-022 (Flutter Web dashboard),
-  D-023 (identity providers — still open), INV-01…INV-12, S-01…S-08, or the ratified layout C-2.
+  D-023 (GCP KMS + Play Integrity — implementation open), INV-01…INV-12, S-01…S-08, or the ratified
+  layout C-2.
 
 ## Context
 
@@ -22,8 +24,9 @@ market posture and the recording method:
 - Market posture: **Myanmar-first, global-ready**.
 - Recording: this ADR plus `evidence/cross-platform-readiness.md`, indexed in `docs/FILE-INDEX.md`.
 - Environment: **no Mac and no Apple Developer account** (owner confirmation in session,
-  2026-12-12; no enrollment/account evidence exists in the repository). iOS build/signing is
-  planned, not available.
+  2026-12-12; no enrollment/account evidence exists in the repository). iOS **signing, TestFlight,
+  and store submission** are unavailable; creating the iOS target and an unsigned simulator build
+  on a macOS CI runner do **not** require enrollment.
 
 The decision follows a re-check of the supplied artefacts. In this repository the full prototype
 `nexus-social-shell-v16.html` exists (315,899 B, 21 `<section class="screen">` elements);
@@ -52,8 +55,8 @@ It is therefore a **proposal**, not a code audit.
 
    | Concern | Android (Phase 1 status) | iOS (to be built) |
    |---|---|---|
-   | Token storage | Keystore via `flutter_secure_storage` v11 defaults | Keychain; `IOSOptions` accessibility to be chosen |
-   | Platform integrity | Play Integrity (D-023, open) | App Attest (proposal) |
+   | Token storage | Keystore-backed storage code (runtime path not device-tested) | Keychain; `IOSOptions` accessibility to be chosen |
+   | Platform integrity | Play Integrity — not implemented (D-023) | App Attest (proposal) |
    | Push | FCM (not implemented) | APNs (not implemented) |
    | Build/release | Gradle flavors dev/stg/prod; AAB/APK | Xcode schemes/configurations for the same flavors; IPA/TestFlight |
    | CI | `ubuntu-24.04` | macOS runner with a pinned Xcode |
@@ -92,6 +95,7 @@ It is therefore a **proposal**, not a code audit.
 
 This ADR records the owner decision made on 2026-12-12. Repository acceptance evidence is complete
 when the nine documentation paths — this ADR, the six `docs/audit/` documents,
-`evidence/cross-platform-readiness.md`, and `docs/FILE-INDEX.md` — are committed, CI passes for
-that commit SHA, and the owner signs off. Any reversal of items 1–3 requires a new ADR that names
-this one.
+`evidence/cross-platform-readiness.md`, and `docs/FILE-INDEX.md` — are committed **on a pushed SHA,
+with CI passing for that SHA**, and the owner signs off. The v4 commit `d23dd8f` satisfies the
+"committed" part only: it is local, unpushed, and has no CI run. Any reversal of items 1–3 requires a
+new ADR that names this one.

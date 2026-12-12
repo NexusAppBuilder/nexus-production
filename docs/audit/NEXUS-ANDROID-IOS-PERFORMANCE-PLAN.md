@@ -1,8 +1,9 @@
 # NEXUS — ANDROID + iOS PERFORMANCE PLAN
 
-- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files). This plan is
-  **uncommitted and not contained in `79d6808`**. · **Status:** planning document; **no performance
-  measurement exists on either platform.**
+- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); the audit covers that code
+  only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD;
+  not pushed); the v6 edits to this plan are **uncommitted**. · **Status:** planning document; **no
+  performance measurement exists on either platform.**
 - **Rule:** target numbers are not results. Every number below is labelled as target or proposal.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.
 

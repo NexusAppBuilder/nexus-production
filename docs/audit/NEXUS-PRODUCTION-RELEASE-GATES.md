@@ -1,8 +1,9 @@
 # NEXUS — PRODUCTION RELEASE GATES
 
 - **Date:** 2026-12-12 · **Code baseline:** `79d6808da27e33450274ab20b6ba860f7938ef95` (112 tracked
-  files). The audit documents are **uncommitted and not contained in `79d6808`**, so they are not a
-  gated candidate; D-024 is also uncommitted.
+  files); the audit describes that code only. The v4 document set is committed at `d23dd8f` (parent
+  `79d6808`; current local `main` HEAD; not pushed); the v6 edits to this document are **uncommitted**
+  and are therefore not a gated candidate.
 - **Rule:** no gate closes without a pushed SHA, a green CI run for that SHA, an evidence file, and a
   named approver. A local run or a chat statement is not gate evidence.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.

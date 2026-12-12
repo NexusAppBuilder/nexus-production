@@ -1,8 +1,10 @@
 # NEXUS — SECURITY AND COMPLIANCE
 
-- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files). This document is
-  **uncommitted and not contained in `79d6808`**. · **Scope:** controls that exist, gaps, and the
-  standards to be assessed against. This is not a penetration test and not a certification.
+- **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); this document describes
+  that code only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local
+  `main` HEAD; not pushed); the v6 edits to this document are **uncommitted**. · **Scope:** controls
+  that exist, gaps, and the standards to be assessed against. This is not a penetration test and not
+  a certification.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.
 
 ## 0. Audit scope and operating constraints
