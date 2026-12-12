@@ -1,12 +1,13 @@
 # FILE INDEX — NEXUS (nexus-production)
 
-**Verified:** 2026-12-12, Phase 1 foundation + D-024 scope record, against the working tree.
-**Git state:** branch `main`; local `HEAD` `d23dd8f` (v4 docs commit, parent `79d6808`) is **1
-commit ahead of** `origin/main` `79d6808` and **not pushed** — the two SHAs differ, so the branch is
-**not in sync**. Code audit baseline: `79d6808`. **Uncommitted worktree drift** (not authored by this
-session): four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified,
-`NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked, plus the v6 edits to the nine
-documentation paths listed in §8.
+**Verified:** 2026-12-12, Phase 1 foundation + D-024 scope record and acceptance, against the working tree.
+**Git state at acceptance:** `main` @ `c2e6c61`, pushed and in sync with `origin/main`
+(`git rev-list --left-right --count origin/main...HEAD` → `0 0`); CI run `49003347712` green for that
+SHA. This file was revised in a follow-up record commit — re-run `git log --oneline -3` for the current
+HEAD. Code audit baseline: `79d6808`. **Uncommitted worktree drift** (not authored by this session):
+four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified,
+`NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked; `review/` is a local review package
+and is not committed.
 **Scope:** this file indexes **this repository only**; R1 (`C:\Users\KoMaw\Documents\nexus`) is not on
 this host and no R1 path is valid here.
 
@@ -129,22 +130,22 @@ Flavor display names: Nexus Dev / Nexus Stg / Nexus. Release signing is still th
 |---|---|
 | `phase0-baseline.md` | SHA `c23120f…`, toolchain probes, absence table, failures F0-01…F0-10 |
 | `phase1-foundation.md` | Phase 1 evidence: commands + outputs, acceptance status; push + CI now VERIFIED |
-| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I1–I5 (no iOS build run) |
+| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I1–I5 (no iOS build run); D-024 accepted `c2e6c61` |
 
 ---
 
 ## 8. Docs (`docs/`)
 
 `decisions/D-024-global-cross-platform.md` is the current scope decision (Android + iOS,
-Myanmar-first/global-ready). **Status: owner decision recorded 2026-12-12; committed at `d23dd8f`
-(parent `79d6808`, not yet pushed); the v6 edits are uncommitted.** `ATTACHMENTS/00-INDEX.md` is the
+Myanmar-first/global-ready). **Status: ACCEPTED 2026-12-12 — owner sign-off recorded; nine documentation
+paths committed and pushed at `c2e6c61`, CI run `49003347712` green.** `ATTACHMENTS/00-INDEX.md` is the
 master guide index (no `docs/00-INDEX.md` exists) —
 **deleted in the working tree**, still present at local `HEAD`. R1-oriented files (`SYMBOL-INDEX.md`,
 `TEST-EVIDENCE-INDEX.md`, `REPOSITORY-INVENTORY.md`, …) remain invalid for this repository.
 
 `audit/` — code-grounded audit set (statuses VERIFIED / PARTIALLY VERIFIED / NOT VERIFIED /
 BLOCKED / PROPOSED). **The code baseline is `79d6808` (112 tracked files). The six files were
-committed at `d23dd8f` and their v6 edits are uncommitted; they are not contained in `79d6808`.**
+committed at `d23dd8f` and revised at `c2e6c61` (pushed); they are not contained in `79d6808`.**
 
 | Path | Contents |
 |---|---|
@@ -181,7 +182,7 @@ committed at `d23dd8f` and their v6 edits are uncommitted; they are not containe
 - **Flutter pin drift (C-9):** guide 06/09 pin 3.47.9; this repo builds and is verified with 3.50.1.
   Go is pinned at 1.27.5 (guide: 1.27.1) for a clean govulncheck, and staticcheck at 2026.2.2
   (guide: 2025.1, which cannot read Go 1.27 export data).
-- **D-024 owner-ratified (2026-12-12; committed at `d23dd8f`, v6 edits uncommitted):** objective is Android + iOS,
+- **D-024 owner-ratified and accepted (2026-12-12; `c2e6c61`):** objective is Android + iOS,
   Myanmar-first/global-ready. The Android-only launch line in `IMPLEMENTATION-ROADMAP.md` §5 is
   superseded; the roadmap file itself is not edited yet. iOS is proposed until a build exists.
   D-021/D-022/D-023 unchanged.
@@ -191,13 +192,12 @@ committed at `d23dd8f` and their v6 edits are uncommitted; they are not containe
 ## 11. Git state (verify before citing)
 
 - Branch: `main`.
-- Local `HEAD`: `d23dd8f` (v4 docs commit; parent `79d6808`).
-- `origin/main`: `79d6808` on
-  `git@github.com:NexusAppBuilder/nexus-production.git` (repo created 2026-12-12; the previous
-  `zxcvqqqwww-ux` remote returns 404). **Not in sync: local `main` is 1 commit ahead of
-  `origin/main`, and `d23dd8f` has not been pushed** (`git rev-list --left-right --count
-  origin/main...HEAD` → `0 1`). CI cannot have run for it.
-- CI runs 48992174636 (`dc96f3d`) and 48993017002 (`79d6808`) are green.
+- Acceptance commit: `c2e6c61` — pushed; `origin/main` matched it at sign-off
+  (`git rev-list --left-right --count origin/main...HEAD` → `0 0`).
+- CI for `c2e6c61`: run `49003347712` — success (security, backend, mobile).
+- Earlier runs 48992174636 (`dc96f3d`) and 48993017002 (`79d6808`) are also green.
+- A follow-up documentation commit recording this acceptance may be HEAD after this file was
+  written; re-run `git log --oneline -3` rather than assuming a SHA.
 
 **Uncommitted worktree drift — not authored by the Phase 1 session:** four `docs/ATTACHMENTS/`
 files deleted (`00-INDEX.md`, `AGENTS.md`, `16-PERPLEXITY-GUIDE.md`, the old Android upgrade plan),
@@ -205,8 +205,8 @@ files deleted (`00-INDEX.md`, `AGENTS.md`, `16-PERPLEXITY-GUIDE.md`, the old And
 
 **Document status vs code SHA:** `79d6808` contains 112 tracked files and **none** of the D-024
 ADR, the six `docs/audit/` files, or `evidence/cross-platform-readiness.md`. Those nine paths were
-committed at `d23dd8f` (local, unpushed); the v6 revisions are uncommitted. The code audit proves
-the source at `79d6808`, not the presence of these files in it, and not any later source change.
+committed at `d23dd8f` and revised at `c2e6c61` (pushed, CI green). The code audit proves the source
+at `79d6808`, not the presence of these files in it, and not any later source change.
 Re-run `git status --short` / `git log --oneline -3` before relying on this section.
 
 ---

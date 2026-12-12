@@ -1,8 +1,8 @@
 # NEXUS — SECURITY AND COMPLIANCE
 
 - **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); this document describes
-  that code only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local
-  `main` HEAD; not pushed); the v6 edits to this document are **uncommitted**. · **Scope:** controls
+  that code only. The document set was committed at `d23dd8f` and this text at `c2e6c61` (pushed;
+  CI run `49003347712` green). · **Scope:** controls
   that exist, gaps, and the standards to be assessed against. This is not a penetration test and not
   a certification.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.

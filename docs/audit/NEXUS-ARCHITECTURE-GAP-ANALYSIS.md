@@ -1,9 +1,8 @@
 # NEXUS — ARCHITECTURE GAP ANALYSIS
 
 - **Date:** 2026-12-12 · **Code baseline:** `79d6808da27e33450274ab20b6ba860f7938ef95` (112 tracked
-  files); this analysis describes that code only. The v4 document set is committed at `d23dd8f`
-  (parent `79d6808`; current local `main` HEAD; not pushed); the v6 edits to this document are
-  **uncommitted**.
+  files); this analysis describes that code only. The document set was committed at `d23dd8f` and
+  this text at `c2e6c61` (pushed; CI run `49003347712` green).
 - **Target:** Global Premium Social & Business Platform — one Flutter application core, Android + iOS
   native releases, one Go/GraphQL/PostgreSQL/Redis backend (D-024).
 - **Rule:** a component is "present" only if source exists at the SHA. Design documents are not

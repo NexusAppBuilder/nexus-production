@@ -1,8 +1,8 @@
 # NEXUS — ANDROID + iOS PERFORMANCE PLAN
 
 - **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); the audit covers that code
-  only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD;
-  not pushed); the v6 edits to this plan are **uncommitted**. · **Status:** planning document; **no
+  only. The document set was committed at `d23dd8f` and this text at `c2e6c61` (pushed; CI run
+  `49003347712` green). · **Status:** planning document; **no
   performance measurement exists on either platform.**
 - **Rule:** target numbers are not results. Every number below is labelled as target or proposal.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.

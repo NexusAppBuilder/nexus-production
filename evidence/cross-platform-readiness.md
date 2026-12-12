@@ -2,11 +2,11 @@
 
 - **Date:** 2026-12-12 (Asia/Yangon)
 - **Source:** `nexus-production` @ `79d6808da27e33450274ab20b6ba860f7938ef95` (the audited code
-  baseline), remote `git@github.com:NexusAppBuilder/nexus-production.git`. The v4 evidence set is
-  committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD; not pushed); the v6 edits to
-  this file are **uncommitted**.
-- **Decision basis:** `docs/decisions/D-024-global-cross-platform.md` (owner decision recorded
-  2026-12-12; committed at `d23dd8f`, edited in v6) — Myanmar-first, global-ready
+  baseline), remote `git@github.com:NexusAppBuilder/nexus-production.git`. The evidence set was
+  committed at `d23dd8f` and this text at `c2e6c61` (pushed; CI run `49003347712` green, owner
+  sign-off 2026-12-12).
+- **Decision basis:** `docs/decisions/D-024-global-cross-platform.md` (owner decision recorded and
+  accepted 2026-12-12; committed at `c2e6c61`) — Myanmar-first, global-ready
 - **Method:** read-only inventory and command output on the working tree; no build, no signing, no
   store call, no secret printed. Numbers below are measured unless labelled **proposal**.
 - **Owner environment:** no Mac, no Apple Developer account — **owner-confirmed in session
@@ -136,8 +136,9 @@ submission. I1–I2 need no Apple account; enrollment begins at I3.
 
 ## 9. Next action
 
-Owner decisions already taken: Myanmar-first, global-ready; record via ADR + this audit; no Apple
-environment yet. The next gated step is **I1 (iOS target + unsigned simulator build)**, which needs
+Owner decisions already taken: Myanmar-first, global-ready; recorded via ADR + this audit and
+accepted with owner sign-off on 2026-12-12 (`c2e6c61`, CI run `49003347712`); no Apple environment
+yet. The next gated step is **I1 (iOS target + unsigned simulator build)**, which needs
 no Apple account. **I3 (enrollment, signing, TestFlight) is the first step that requires an account**
 and starts only after the owner begins enrollment. All steps require an authorised file list, per
 the standing change rules.

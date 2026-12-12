@@ -1,8 +1,8 @@
 # NEXUS — GLOBAL PRODUCTION ROADMAP
 
 - **Date:** 2026-12-12 · **Code baseline:** `79d6808` (112 tracked files); this roadmap is based on
-  that code only. The v4 document set is committed at `d23dd8f` (parent `79d6808`; current local
-  `main` HEAD; not pushed); the v6 edits to this roadmap are **uncommitted**. · **Basis:** D-024
+  that code only. The document set was committed at `d23dd8f` and this text at `c2e6c61` (pushed;
+  CI run `49003347712` green). · **Basis:** D-024
   (Android + iOS, Myanmar-first/global-ready), this audit set, and the owner's Phase 0–7 outline.
 - **No dates are invented.** Ordering and gates only.
 - **Status legend:** VERIFIED · PARTIALLY VERIFIED · NOT VERIFIED · BLOCKED · PROPOSED.

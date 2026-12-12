@@ -3,10 +3,9 @@
 - **Date:** 2026-12-12 (Asia/Yangon)
 - **Code baseline:** `79d6808da27e33450274ab20b6ba860f7938ef95` (`main`), 112 tracked files. The
   audit describes that code only, not any later source change.
-- **Document status:** the v4 document set is committed at `d23dd8f` (parent `79d6808`; current
-  local `main` HEAD; not pushed); the v6 edits to this file are **uncommitted**. These documents are
-  not contained in `79d6808`. The SHA proves the code that was inspected, not the existence of these
-  documents in that commit.
+- **Document status:** the document set was committed at `d23dd8f` and this text at `c2e6c61`
+  (pushed; CI run `49003347712` green). These documents are not contained in `79d6808`. The SHA
+  proves the code that was inspected, not the existence of these documents in that commit.
 - **Scope:** the code that exists in this repository at that SHA. Absent components are recorded as
   gaps, not as audit failures.
 - **Method:** read-only inspection plus command output. No production access, no secret printed.

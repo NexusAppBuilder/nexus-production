@@ -1,9 +1,9 @@
 # D-024 — Global cross-platform objective (Android + iOS)
 
-- **Status:** **Owner decision recorded 2026-12-12**; repository acceptance evidence is pending —
-  see §Acceptance. The code audit baseline is `79d6808` and the audit describes that code only. The
-  v4 document set is committed at `d23dd8f` (parent `79d6808`; current local `main` HEAD; not
-  pushed); the v6 edits to this file are **uncommitted**.
+- **Status:** **ACCEPTED 2026-12-12 — owner sign-off recorded**; the nine documentation paths are
+  committed and pushed at `c2e6c61`, with CI run `49003347712` green for that SHA. The code audit
+  baseline is `79d6808` and the audit describes that code only. The document set was committed at
+  `d23dd8f` and this revision at `c2e6c61` (pushed).
 - **Scope of this record:** product/platform objective and the evidence rules that follow from it.
   It creates no product code and changes no migration, contract, or remote.
 - **Supersedes:** the line "iOS (owner directive: Android-only for launch)" in
@@ -93,9 +93,10 @@ It is therefore a **proposal**, not a code audit.
 
 ## Acceptance
 
-This ADR records the owner decision made on 2026-12-12. Repository acceptance evidence is complete
-when the nine documentation paths — this ADR, the six `docs/audit/` documents,
-`evidence/cross-platform-readiness.md`, and `docs/FILE-INDEX.md` — are committed **on a pushed SHA,
-with CI passing for that SHA**, and the owner signs off. The v4 commit `d23dd8f` satisfies the
-"committed" part only: it is local, unpushed, and has no CI run. Any reversal of items 1–3 requires a
+This ADR records the owner decision made on 2026-12-12 and its acceptance. The nine documentation
+paths — this ADR, the six `docs/audit/` documents, `evidence/cross-platform-readiness.md`, and
+`docs/FILE-INDEX.md` — were committed and pushed at `c2e6c61`; CI run `49003347712` completed
+successfully for that SHA (security, backend, mobile); and the owner signed off on 2026-12-12.
+Acceptance is therefore complete for the documentation criteria only. It does not approve production
+deployment, worldwide launch, or any unverified implementation. Any reversal of items 1–3 requires a
 new ADR that names this one.
