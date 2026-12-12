@@ -2,7 +2,14 @@
 
 - Date: 2026-12-12 (Asia/Yangon)
 - Base commit: `c23120fae144921ec840603b4bcee31305e497f0` (`main`)
-- Worktree: Phase 1 changes are **uncommitted**; commit/push not authorized in this session.
+- Local commit: `45f152f` — "feat: Phase 1 foundation — backend module, migrations, mobile flavors, CI"
+- Push: **NOT COMPLETED**. `origin` = `https://github.com/zxcvqqqwww-ux/nexus-production.git`
+  returns HTTP 404 to `gh api` for every identity available in this session, and SSH auth
+  (`git@github.com`, account `bussinessmainacc-code`) reports `Repository not found`. The commit
+  exists only locally. HTTPS git transport also stalls on this host (TLS renegotiation); `gh api`
+  itself works. Nothing was written to the remote.
+- Worktree note: `docs/README.md` carries a pre-existing modification made outside this session and
+  was deliberately left out of the commit.
 - Phase prompt: `docs/PERPLEXITY-PHASE-PROMPTS.md` Phase 1; scope: flavors, clients, token
   storage/refresh, router/theme/l10n, health endpoints, tracked migrations, CI. No product features.
 - Ratified decisions applied: layout **C-2** (`backend/cmd` + `apps/mobile`), **migration chain
@@ -111,7 +118,7 @@ timeout; Gradle's automatic retry succeeded. stg/prod APKs were not built.
 | App boots in all three flavors against the right API URL | PARTIAL | dev flavor APK built; widget boot test renders `stg` + API base; stg/prod APKs not built on a device. Prod without `API_BASE` throws at startup (unit-tested) |
 | Missing required secret aborts boot with a clear message | VERIFIED | §2.3 |
 | Fresh DB migrates 001→latest exactly once; re-run is a no-op | VERIFIED | §2.2 |
-| CI produces a run URL for the commit | NOT VERIFIED | No commit/push authorized; `ci.yml` is written but has never run. No run ID exists |
+| CI produces a run URL for the commit | NOT VERIFIED | Commit `45f152f` exists locally, but the push failed (remote 404 for all session identities — see header). `ci.yml` has never run; no run ID exists |
 
 ## 4. Deviations and notes (reported, not silently resolved)
 
@@ -142,7 +149,8 @@ timeout; Gradle's automatic retry succeeded. stg/prod APKs were not built.
 
 ## 5. Not done / out of Phase 1 scope
 
-- No commit, no push, no CI run (so no SHA/run-URL evidence for the CI acceptance item).
+- The commit `45f152f` was created locally on instruction, but the push did not complete (remote
+  404 / transport failure — see header), so there is no CI run and no run-URL evidence yet.
 - No staging deployment, no backup/restore drill (G0 items outside Phase 1).
 - No social/dating/worker binaries, no dashboard, no dating flag, no store billing.
 - No R1/R2 file was read, copied, or modified.

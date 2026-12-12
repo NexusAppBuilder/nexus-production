@@ -155,10 +155,12 @@ master guide index (no `docs/00-INDEX.md` exists). R1-oriented files (`SYMBOL-IN
 
 ## 11. Git state (verify before citing)
 
-`main` @ `c23120f` tracks 26 files (docs, prototype, LICENSE, .gitignore, README). Untracked/modified
-Phase 0–1 work: `.gitignore`, `docs/FILE-INDEX.md`, `docs/README.md` (pre-existing drift),
-five Phase 0 audits, `go.work`, `backend/`, `apps/`, `deploy/`, `scripts/`, `.github/`, `evidence/`.
-Not committed, not pushed. Re-run `git status --short` before relying on this section.
+`main` @ `c23120f` tracks 26 files (docs, prototype, LICENSE, .gitignore, README). Phase 0–1 work is
+committed locally as `45f152f` (plus the status update commit that contains this line). The push to
+`origin` did **not** complete: `https://github.com/zxcvqqqwww-ux/nexus-production.git` returns 404 to
+`gh api` for all session identities and SSH reports "Repository not found"; HTTPS git transport also
+stalls on this host. `docs/README.md` (pre-existing drift) remains modified and uncommitted.
+Re-run `git status --short` / `git log --oneline -3` before relying on this section.
 
 ---
 
