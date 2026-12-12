@@ -1,9 +1,10 @@
 # D-024 — Global cross-platform objective (Android + iOS)
 
-- **Status:** **ACCEPTED 2026-12-12 — owner sign-off recorded**; the nine documentation paths are
-  committed and pushed at `c2e6c61`, with CI run `49003347712` green for that SHA. The code audit
-  baseline is `79d6808` and the audit describes that code only. The document set was committed at
-  `d23dd8f` and this revision at `c2e6c61` (pushed).
+- **Status:** **ACCEPTED AND CLOSED 2026-12-12 — owner sign-off recorded**; the nine documentation
+  paths are committed and pushed at `c2e6c61`, with CI run `49003347712` green for that SHA; the
+  acceptance record was committed at `dda8a68` (CI run `49005160962` green). The code audit baseline
+  is `79d6808` and the audit describes that code only. The document set was committed at `d23dd8f`
+  and revised at `c2e6c61`.
 - **Scope of this record:** product/platform objective and the evidence rules that follow from it.
   It creates no product code and changes no migration, contract, or remote.
 - **Supersedes:** the line "iOS (owner directive: Android-only for launch)" in
@@ -97,6 +98,7 @@ This ADR records the owner decision made on 2026-12-12 and its acceptance. The n
 paths — this ADR, the six `docs/audit/` documents, `evidence/cross-platform-readiness.md`, and
 `docs/FILE-INDEX.md` — were committed and pushed at `c2e6c61`; CI run `49003347712` completed
 successfully for that SHA (security, backend, mobile); and the owner signed off on 2026-12-12.
-Acceptance is therefore complete for the documentation criteria only. It does not approve production
+This acceptance is **closed** as of 2026-12-12; the closure record is commit `dda8a68` with CI run
+`49005160962` green. Closure covers the documentation criteria only. It does not approve production
 deployment, worldwide launch, or any unverified implementation. Any reversal of items 1–3 requires a
 new ADR that names this one.

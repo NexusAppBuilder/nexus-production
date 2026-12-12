@@ -3,8 +3,8 @@
 **Verified:** 2026-12-12, Phase 1 foundation + D-024 scope record and acceptance, against the working tree.
 **Git state at acceptance:** `main` @ `c2e6c61`, pushed and in sync with `origin/main`
 (`git rev-list --left-right --count origin/main...HEAD` → `0 0`); CI run `49003347712` green for that
-SHA. This file was revised in a follow-up record commit — re-run `git log --oneline -3` for the current
-HEAD. Code audit baseline: `79d6808`. **Uncommitted worktree drift** (not authored by this session):
+SHA; acceptance record at `dda8a68` (CI run `49005160962` green). This file was revised in follow-up
+record commits — re-run `git log --oneline -3` for the current HEAD. Code audit baseline: `79d6808`. **Uncommitted worktree drift** (not authored by this session):
 four `docs/ATTACHMENTS/` files deleted, `docs/README.md` modified,
 `NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` untracked; `review/` is a local review package
 and is not committed.
@@ -130,15 +130,16 @@ Flavor display names: Nexus Dev / Nexus Stg / Nexus. Release signing is still th
 |---|---|
 | `phase0-baseline.md` | SHA `c23120f…`, toolchain probes, absence table, failures F0-01…F0-10 |
 | `phase1-foundation.md` | Phase 1 evidence: commands + outputs, acceptance status; push + CI now VERIFIED |
-| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I1–I5 (no iOS build run); D-024 accepted `c2e6c61` |
+| `cross-platform-readiness.md` | D-024 audit: measured Android baseline, iOS gap matrix, Apple prerequisites, proposed I1–I5 (no iOS build run); D-024 accepted and closed (`c2e6c61`, record `dda8a68`) |
 
 ---
 
 ## 8. Docs (`docs/`)
 
 `decisions/D-024-global-cross-platform.md` is the current scope decision (Android + iOS,
-Myanmar-first/global-ready). **Status: ACCEPTED 2026-12-12 — owner sign-off recorded; nine documentation
-paths committed and pushed at `c2e6c61`, CI run `49003347712` green.** `ATTACHMENTS/00-INDEX.md` is the
+Myanmar-first/global-ready). **Status: ACCEPTED AND CLOSED 2026-12-12 — owner sign-off recorded; nine
+documentation paths committed and pushed at `c2e6c61` (CI run `49003347712` green), closure record
+`dda8a68` (CI `49005160962` green).** `ATTACHMENTS/00-INDEX.md` is the
 master guide index (no `docs/00-INDEX.md` exists) —
 **deleted in the working tree**, still present at local `HEAD`. R1-oriented files (`SYMBOL-INDEX.md`,
 `TEST-EVIDENCE-INDEX.md`, `REPOSITORY-INVENTORY.md`, …) remain invalid for this repository.
@@ -182,7 +183,7 @@ committed at `d23dd8f` and revised at `c2e6c61` (pushed); they are not contained
 - **Flutter pin drift (C-9):** guide 06/09 pin 3.47.9; this repo builds and is verified with 3.50.1.
   Go is pinned at 1.27.5 (guide: 1.27.1) for a clean govulncheck, and staticcheck at 2026.2.2
   (guide: 2025.1, which cannot read Go 1.27 export data).
-- **D-024 owner-ratified and accepted (2026-12-12; `c2e6c61`):** objective is Android + iOS,
+- **D-024 owner-ratified, accepted and closed (2026-12-12; `c2e6c61`, record `dda8a68`):** objective is Android + iOS,
   Myanmar-first/global-ready. The Android-only launch line in `IMPLEMENTATION-ROADMAP.md` §5 is
   superseded; the roadmap file itself is not edited yet. iOS is proposed until a build exists.
   D-021/D-022/D-023 unchanged.
@@ -192,8 +193,8 @@ committed at `d23dd8f` and revised at `c2e6c61` (pushed); they are not contained
 ## 11. Git state (verify before citing)
 
 - Branch: `main`.
-- Acceptance commit: `c2e6c61` — pushed; `origin/main` matched it at sign-off
-  (`git rev-list --left-right --count origin/main...HEAD` → `0 0`).
+- Acceptance closed: 2026-12-12 — sign-off SHA `c2e6c61` (CI run `49003347712`), closure record
+  `dda8a68` (CI run `49005160962`).
 - CI for `c2e6c61`: run `49003347712` — success (security, backend, mobile).
 - Earlier runs 48992174636 (`dc96f3d`) and 48993017002 (`79d6808`) are also green.
 - A follow-up documentation commit recording this acceptance may be HEAD after this file was
