@@ -1,0 +1,18 @@
+﻿-- Nexus production DB roles
+CREATE ROLE nexus_owner LOGIN PASSWORD 'CHANGE_ME_OWNER';
+CREATE ROLE nexus_app LOGIN PASSWORD 'CHANGE_ME_APP';
+CREATE ROLE nexus_moderator LOGIN PASSWORD 'CHANGE_ME_MOD';
+CREATE ROLE nexus_social LOGIN PASSWORD 'CHANGE_ME_SOCIAL';
+CREATE ROLE nexus_dating LOGIN PASSWORD 'CHANGE_ME_DATING';
+
+CREATE SCHEMA IF NOT EXISTS identity AUTHORIZATION nexus_owner;
+CREATE SCHEMA IF NOT EXISTS social   AUTHORIZATION nexus_owner;
+CREATE SCHEMA IF NOT EXISTS dating   AUTHORIZATION nexus_owner;
+CREATE SCHEMA IF NOT EXISTS market   AUTHORIZATION nexus_owner;
+CREATE SCHEMA IF NOT EXISTS ledger   AUTHORIZATION nexus_owner;
+CREATE SCHEMA IF NOT EXISTS ops      AUTHORIZATION nexus_owner;
+
+GRANT USAGE ON SCHEMA identity, social, market, ledger, ops TO nexus_app;
+GRANT USAGE ON SCHEMA dating TO nexus_dating;
+GRANT USAGE ON SCHEMA social TO nexus_social;
+GRANT USAGE ON SCHEMA identity, ops TO nexus_moderator;

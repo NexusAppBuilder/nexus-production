@@ -1,0 +1,122 @@
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 18 * * *" # nightly 00:30 Asia/Yangon (UTC+6:30)
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nexus_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      NEXUS_ENV: test
+      NEXUS_DB_DSN: postgres://nexus_app:ci_only_app@127.0.0.1:5432/nexus_ci?sslmode=disable
+      NEXUS_DB_MIGRATE_DSN: postgres://nexus_owner:ci_only_owner@127.0.0.1:5432/nexus_ci?sslmode=disable
+      NEXUS_JWT_SECRET: ci-only-jwt-secret-not-used-in-prod
+      CGO_ENABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          # Guide 09 pins 1.27.1; 1.27.5 is required so govulncheck is clean
+          # (GO-2026-7037…7052 are fixed in 1.27.5). Drift recorded in evidence.
+          go-version: "1.27.5"
+          cache-dependency-path: backend/go.sum
+      - name: Format
+        working-directory: backend
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        working-directory: backend
+        run: go vet ./...
+      - name: Staticcheck
+        working-directory: backend
+        # Guide pins staticcheck 2025.1 (v0.6.0); that release cannot decode
+        # Go 1.27 export data, so the workflow uses 2026.2.2.
+        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+      - name: Vulnerabilities
+        working-directory: backend
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Init roles and database owner
+        # The service database is owned by postgres; hand it to nexus_owner so
+        # the migration tracking table can live in public.
+        run: |
+          sed -e "s/CHANGE_ME_OWNER/ci_only_owner/" \
+              -e "s/CHANGE_ME_APP/ci_only_app/" \
+              -e "s/CHANGE_ME_MOD/ci_only_mod/" \
+              -e "s/CHANGE_ME_SOCIAL/ci_only_social/" \
+              -e "s/CHANGE_ME_DATING/ci_only_dating/" \
+              deploy/init-roles.sql > /tmp/init-roles.sql
+          PGPASSWORD=postgres psql -h 127.0.0.1 -U postgres -d nexus_ci -v ON_ERROR_STOP=1 -f /tmp/init-roles.sql
+          PGPASSWORD=postgres psql -h 127.0.0.1 -U postgres -d nexus_ci -v ON_ERROR_STOP=1 \
+            -c "ALTER DATABASE nexus_ci OWNER TO nexus_owner"
+      - name: Migrate fresh DB
+        working-directory: backend
+        run: go run ./cmd/migrate up
+      - name: Re-run is a no-op
+        working-directory: backend
+        run: go run ./cmd/migrate up | grep -q "already current"
+      - name: Validate checksums
+        working-directory: backend
+        run: go run ./cmd/migrate validate
+      - name: Test (race)
+        working-directory: backend
+        run: go test -race ./...
+      - name: Build
+        working-directory: backend
+        run: go build ./...
+
+  mobile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      # Guide 09 pins 3.47.9; this workflow pins 3.50.1, the toolchain
+      # Phase 1 was verified with (drift recorded as C-9).
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.50.1"
+          channel: stable
+          cache: true
+      - working-directory: apps/mobile
+        run: |
+          flutter pub get
+          flutter gen-l10n
+          flutter analyze --fatal-infos
+          dart format --output=none --set-exit-if-changed lib test
+          flutter test
+      - name: Build dev APK (smoke)
+        working-directory: apps/mobile
+        run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
+
+  security:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+      - name: Dependency review (PR only)
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v4

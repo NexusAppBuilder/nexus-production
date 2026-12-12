@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "Nexus",
+  "homeHeadline": "A social network for Myanmar",
+  "homeFlavorLabel": "Environment",
+  "homeApiLabel": "Server",
+  "loginTitle": "Sign in",
+  "loginComingSoon": "Sign-in lands soon",
+  "tagline": "Connect, calmly"
+}
