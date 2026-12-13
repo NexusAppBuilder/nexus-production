@@ -1,0 +1,98 @@
+# G0 evidence contract
+
+- **Date:** 2026-12-13 (Asia/Yangon)
+- **Status:** introduced by PR1 (`docs/g0-evidence-contract`); G0 remains
+  **PARTIALLY VERIFIED — OPEN**.
+- **Purpose:** fix the rules under which G0 evidence is produced and accepted, so that
+  no stage's evidence is substituted for another's and no claim outruns its SHA.
+
+This directory holds G0 records. Gate definitions and the evidence format live in
+`docs/audit/NEXUS-PRODUCTION-RELEASE-GATES.md`; this contract adds the operating rules
+specific to G0.
+
+## 1. Gate evidence format
+
+Every G0 record must contain the seven items required by
+`NEXUS-PRODUCTION-RELEASE-GATES.md` §2:
+
+1. Candidate SHA and remote URL (no credentials).
+2. CI run URL/ID and job timings for that SHA.
+3. Commands executed and raw output (secrets masked).
+4. Test counts and pass/fail totals.
+5. Per-platform results, never merged.
+6. Rollback note for schema/auth/money/infra changes.
+7. Approver name and date.
+
+A record that omits any item is a baseline, not a gate record.
+
+## 2. SHA model and per-SHA rules
+
+- **SHA-A (frozen baseline):** `1c374861a4e94a0ba336f5526cc708ae30ace74b` — baseline
+  evidence for criteria A1–A6 only.
+- **Stage SHAs:** each PR in the sequence below has its own merge SHA. There is no
+  single "SHA-B". Artifact, staging config, and drill evidence each cite the merge SHA
+  of the PR that produced them.
+- **Per-SHA CI:** every code or infrastructure merge SHA needs its own green CI run.
+  A run is never cited for a different SHA, and a later SHA's run never replaces an
+  earlier one.
+- **Deployment source:** deployments use the pushed SHA and its built artifact only.
+  A dirty working tree is never deployed.
+- **History safety:** SHA-A is never amended, rebased, or reset.
+
+## 3. Stage mapping (R-01)
+
+| Stage | Package | Merge SHA | CI run | Output | Status |
+|---|---|---|---|---|---|
+| 1 | PR1 — `docs/g0-evidence-contract` | recorded in PR5 | recorded in PR5 | this contract, `sha-a-baseline.md`, `toolchain.md` | landed by this PR |
+| 2 | PR2 — `build/g0-deployable-artifact` | pending | pending | artifact digest + build provenance (double build) | not started |
+| 3 | PR3 — `infra/g0-staging-environment` | pending | pending | staging config, access policy, isolation tests | not started |
+| 4 | PR4 — `ops/g0-backup-restore-drill` | pending | pending | drill evidence, RPO/RTO measurements, D-025 | not started |
+| 5 | PR5 — `docs/g0-evidence-consolidation` | pending | pending | final evidence index and gate mapping | not started |
+
+PR1's own merge SHA and CI run are recorded in PR5, because a commit cannot contain its
+own hash. To read the current state, use `git log --oneline -5` rather than trusting a
+"current HEAD" claim in any document.
+
+## 4. Evidence rules
+
+- Record raw output, not summaries; mask secrets, DSNs, and tokens. Never record a
+  credential value.
+- Test counts are re-measured or carried with their source named. Carried numbers are
+  labelled as carried.
+- Platform results stay separate (backend vs. mobile); never merge them into one total.
+- Operations evidence (backup artifact, restore logs, row counts, isolation tests) is
+  distinct from CI. A green CI run demonstrates the repository state, not an executed
+  drill; the two are cited side by side, never as substitutes.
+- `review/` is never committed. Untracked or modified paths outside an approved scope
+  are never staged silently.
+
+## 5. Working-tree drift register (as of PR1)
+
+The working tree is dirty relative to SHA-A. These paths pre-date PR1, are **not**
+included in it, and are left untouched:
+
+| # | Status | Path | Disposition |
+|---|---|---|---|
+| 1 | deleted | `docs/ATTACHMENTS/00-INDEX.md` | pre-existing; outside G0 scope |
+| 2 | deleted | `docs/ATTACHMENTS/16-PERPLEXITY-GUIDE.md` | pre-existing; outside G0 scope |
+| 3 | deleted | `docs/ATTACHMENTS/AGENTS.md` | pre-existing; outside G0 scope |
+| 4 | deleted | `docs/ATTACHMENTS/Nexus Production Upgrade Plan — Premium Android.md` | pre-existing; outside G0 scope |
+| 5 | modified | `docs/README.md` | pre-existing; outside G0 scope |
+| 6 | untracked | `NEXUS-Production-Upgrade-Plan-Complete-Both-Global.md` | pre-existing; outside G0 scope |
+| 7 | untracked | `docs/decisions/Global Quality အတွက် Android + iOS ဆုံးဖြတ်ချက်.zip` | owner input; disposition pending |
+| 8 | untracked | `docs/decisions/writing-block.md` | owner input; disposition pending — do not edit, move, delete, or commit until the owner assigns a scope |
+| 9 | untracked | `review/` | never committed |
+
+## 6. Approval record
+
+| Decision | Approval | Date |
+|---|---|---|
+| Evidence-contract work package (PR1) | "APPROVE PR1 — write evidence/g0 contract files and commit/push" | 2026-12-13 |
+| G0 RPO/RTO (24 h / 8 h) | owner approval line; recorded as D-025, to be committed in PR4 | 2026-12-13 |
+
+## 7. Limits
+
+- This contract does not close G0. B (staging) and C (backup/restore) evidence does not
+  exist yet, and A4/A5 remain partial.
+- No production or staging system is accessed by these records.
+- G7 remains BLOCKED.
