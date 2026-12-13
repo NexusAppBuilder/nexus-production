@@ -2,7 +2,8 @@
 
 - **Date:** 2026-12-13 (Asia/Yangon)
 - **Status:** introduced by PR1 (`docs/g0-evidence-contract`); updated by PR2-R
-  to record stage 2. G0 remains **PARTIALLY VERIFIED — OPEN**.
+  to record stage 2; updated by D-1C to add the D-1/D-1A supply-chain record.
+  G0 remains **PARTIALLY VERIFIED — OPEN**.
 - **Purpose:** fix the rules under which G0 evidence is produced and accepted, so that
   no stage's evidence is substituted for another's and no claim outruns its SHA.
 
@@ -48,6 +49,13 @@ A record that omits any item is a baseline, not a gate record.
 | 3 | PR3 — `infra/g0-staging-environment` | pending | pending | staging config, access policy, isolation tests | not started |
 | 4 | PR4 — `ops/g0-backup-restore-drill` | pending | pending | drill evidence, RPO/RTO measurements, D-025 | not started |
 | 5 | PR5 — `docs/g0-evidence-consolidation` | pending | pending | final evidence index and gate mapping | not started |
+
+The D-1/D-1A supply-chain package is outside the R-01 sequence and landed
+separately:
+
+| Package | Merge SHA | CI run | Output | Status |
+|---|---|---|---|---|
+| D-1/D-1A — `ci/g0-supply-chain` (PR #1; OSV replacement via PR #2) | `f26a5e9859f5fc8a46a538315c29e8b3b7ea5228` | `49111032558` | `d1-supply-chain-evidence.md`, `artifacts/`, updated `toolchain.md` | landed; evidence recorded; does not close G0 |
 
 PR1's own merge SHA and CI run are recorded in PR5, because a commit cannot contain its
 own hash. To read the current state, use `git log --oneline -5` rather than trusting a
@@ -97,12 +105,19 @@ added before PR2-R; none is included in an approved PR, and all are left untouch
 | Deployable-artifact package (PR2) | "APPROVE PR2 — `build/g0-deployable-artifact`" | pending confirmation; recorded in PR5 |
 | PR2 CI-VERIFIED COMPLETE sign-off | owner declaration after run `49096007944` | 2026-12-13 |
 | PR2 stage-evidence record (PR2-R) | "APPROVE PR2-R" | 2026-12-13 |
+| D-1 — pins, gitleaks checksum/report, govulncheck pin | "APPROVE D-1 — ci/g0-supply-chain" | 2026-12-13 02:34 (owner-supplied) |
+| D-1A — OSV-Scanner replacement for GHAS dependency review | owner decision line | **not recorded** — the owner has not supplied the decision date/time; do not infer |
+| D-1A landing method B | "APPROVE D-1A LANDING METHOD B" | 2026-12-13 03:17 (owner-supplied) |
+| D-1B — PR #1 landing to `main` | "APPROVE D-1B — PR #1 landing to main" | 2026-12-13 04:33 (owner-supplied) |
+| D-1C — D-1/D-1A evidence package | "APPROVE D-1C — D-1/D-1A Final Evidence Package" | 2026-12-13 05:02 (owner-supplied) |
 | G0 RPO/RTO (24 h / 8 h) | owner approval line; recorded as D-025, to be committed in PR4 | **pending** — given in an earlier message; the owner has not confirmed the actual approval date. Do not record a date until the owner supplies it |
 
 ## 7. Limits
 
 - This contract does not close G0. Stage 2 evidence is in
-  `stage-2-pr2-artifact.md`; B (staging) and C (backup/restore) evidence does not
+  `stage-2-pr2-artifact.md`; D-1/D-1A supply-chain evidence is in
+  `d1-supply-chain-evidence.md` and does not close A5 (service images remain
+  tag-referenced) or R-02. B (staging) and C (backup/restore) evidence does not
   exist yet, and A4/A5 remain partial.
 - No production or staging system is accessed by these records.
 - G7 remains BLOCKED.
