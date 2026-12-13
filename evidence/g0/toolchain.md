@@ -1,9 +1,10 @@
 # G0 toolchain manifest
 
 - **Measured:** 2026-12-13 (Asia/Yangon) at SHA-A `1c37486`
-- **Purpose:** record the toolchain that produced the SHA-A CI result, and the
-  reproducibility gaps that remain open. This manifest records state; it does not fix
-  the gaps (R-02).
+- **D-1 update:** 2026-12-13 — actions pinned to commit SHAs, gitleaks SHA-256
+  verified, govulncheck pinned, redacted report exported (§1, §2, §5).
+- **Purpose:** record the toolchain that produced the SHA-A CI result and the
+  supply-chain pins added by D-1, plus the reproducibility gaps that remain open.
 
 ## 1. Components
 
@@ -11,7 +12,7 @@
 |---|---|---|---|
 | Go | 1.27.5 | `backend/go.mod`, `go.work`, `.github/workflows/ci.yml` (`go-version: "1.27.5"`) | pinned |
 | staticcheck | 2026.2.2 | `ci.yml` (`go run honnef.co/go/tools/cmd/staticcheck@2026.2.2`) | version pinned; module fetched at run time |
-| govulncheck | `@latest` | `ci.yml` (`go run golang.org/x/vuln/cmd/govulncheck@latest`) | **unpinned** (R-02) |
+| govulncheck | v1.11.0 (requires Go 1.26.0) | `ci.yml` (`go run golang.org/x/vuln/cmd/govulncheck@v1.11.0`) | version pinned (D-1); module integrity via the Go checksum database |
 | Flutter | 3.50.1 (`stable`) | `ci.yml` (`subosito/flutter-action@v2`) | pinned |
 | Dart | bundled with Flutter 3.50.1 | Flutter SDK | pinned via Flutter |
 | Java | 17 | `apps/mobile/android/app/build.gradle.kts` (`sourceCompatibility`/`jvmTarget`) | pinned |
@@ -22,16 +23,27 @@
 | CI runner | `ubuntu-24.04` | `ci.yml` | moving image (GitHub-managed) |
 | PostgreSQL service | `postgis/postgis:16-3.4` | `ci.yml` | tag, not digest (R-02) |
 | Redis service | `redis:7` | `ci.yml` | tag, not digest (R-02) |
-| gitleaks | v8.30.1 | `ci.yml` (release tarball download) | version pinned; **no checksum** (F-04) |
+| gitleaks | v8.30.1 | `ci.yml` (release tarball, SHA-256 verified) | version and checksum pinned (D-1) |
 
-## 2. Actions referenced (R-02)
+`gitleaks_8.30.1_linux_x64.tar.gz` SHA-256:
+`551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb`.
+Source: official release asset `gitleaks_8.30.1_checksums.txt` at
+https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1. CI downloads that
+checksum asset and runs `sha256sum -c`; the same hash was re-verified locally on
+2026-12-13.
 
-| Action | Reference | Pinning status |
+## 2. Actions referenced (D-1)
+
+Every `uses:` is pinned to a 40-character commit SHA. The `supply-chain` CI job
+fails any workflow reference that is not.
+
+| Action | Pinned commit | Tag |
 |---|---|---|
-| `actions/checkout` | `@v4` | tag |
-| `actions/setup-go` | `@v5` | tag |
-| `subosito/flutter-action` | `@v2` | tag |
-| `actions/dependency-review-action` | `@v4` (PR only) | tag |
+| `actions/checkout` | `11d5960a326750d5838078e36cf38b85af677262` | `v4` |
+| `actions/setup-go` | `40f1582b2485089dde7abd97c1529aa768e1baff` | `v5` |
+| `subosito/flutter-action` | `1a449444c387b1966244ae4d4f8c696479add0b2` | `v2` |
+| `actions/dependency-review-action` | `2031cfc080254a8a887f58cffee85186f0e49e48` | `v4` (PR only) |
+| `actions/upload-artifact` | `ea165f8d65b6e75b540449e92b4886f43607fa02` | `v4` |
 
 ## 3. Lockfiles and manifests (SHA-256)
 
@@ -55,9 +67,16 @@ hash is not recorded here.
 gofmt -l .                      # expected empty
 go vet ./...
 go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
-go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 go test -race ./...
 go build ./...
+
+# security (from repository root)
+# checksum asset: gitleaks_8.30.1_checksums.txt (official v8.30.1 release)
+sha256sum -c <(grep ' gitleaks_8.30.1_linux_x64.tar.gz$' checksums.txt \
+  | sed 's#gitleaks_8.30.1_linux_x64.tar.gz#gitleaks.tar.gz#')
+/tmp/gitleaks git . --redact --log-opts="--all" \
+  --report-format json --report-path gitleaks-report.json
 
 # mobile (from apps/mobile/)
 flutter pub get
@@ -70,10 +89,16 @@ flutter build apk --debug --flavor dev -t lib/main_dev.dart
 
 ## 5. Open reproducibility gaps
 
-- `govulncheck@latest` is a moving target; a green result today is not reproducible
-  later (R-02).
-- Actions and service images are tag-referenced; tags can move (R-02).
-- The gitleaks binary is downloaded without checksum verification (F-04/R-02).
-- The GitHub-managed `ubuntu-24.04` image changes over time; per-run toolchain captures
-  are required if bit-exact rebuilds are ever claimed.
-- These gaps do not close A5; A5 stays partial until R-02 lands.
+- `govulncheck@latest` — **closed by D-1**: pinned to v1.11.0 (requires Go
+  1.26.0; CI uses Go 1.27.5).
+- Actions tag references — **closed by D-1**: pinned to commit SHAs and enforced
+  by the `supply-chain` job.
+- gitleaks without checksum / no retained report — **closed by D-1**: SHA-256
+  verified and the redacted report uploaded as a 30-day CI artifact (F-04). Trust
+  is anchored to the official GitHub release checksum asset; upstream release
+  compromise is outside this control.
+- Service images (`postgis/postgis:16-3.4`, `redis:7`) remain tag-referenced;
+  R-02 is only partially closed.
+- The GitHub-managed `ubuntu-24.04` image changes over time; per-run toolchain
+  captures are required if bit-exact rebuilds are ever claimed.
+- A5 stays partial until the service images are digest-pinned.
