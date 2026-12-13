@@ -1,0 +1,8 @@
+# Build context hygiene for backend/Dockerfile (PR2).
+.git
+.gitignore
+Dockerfile
+.dockerignore
+*.md
+bin/
+*.test

@@ -110,6 +110,67 @@ jobs:
         working-directory: apps/mobile
         run: flutter build apk --debug --flavor dev -t lib/main_dev.dart
 
+  artifact:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: nexus_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image (first, no cache)
+        working-directory: backend
+        env:
+          SOURCE_DATE_EPOCH: "0"
+        run: |
+          docker buildx build --load --no-cache --provenance=false --sbom=false \
+            -t nexus-bff:build1 --iidfile /tmp/iid1 .
+      - name: Build image (second, no cache)
+        working-directory: backend
+        env:
+          SOURCE_DATE_EPOCH: "0"
+        run: |
+          docker buildx build --load --no-cache --provenance=false --sbom=false \
+            -t nexus-bff:build2 --iidfile /tmp/iid2 .
+      - name: Double-build digest comparison
+        run: |
+          iid1=$(cat /tmp/iid1)
+          iid2=$(cat /tmp/iid2)
+          echo "build1: $iid1" >> "$GITHUB_STEP_SUMMARY"
+          echo "build2: $iid2" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$iid1" != "$iid2" ]; then
+            echo "::error::image digests differ: $iid1 vs $iid2"
+            exit 1
+          fi
+      - name: Smoke probes (Postgres up)
+        run: |
+          docker run -d --name bff --network host \
+            -e NEXUS_ENV=test \
+            -e NEXUS_DB_DSN='postgres://postgres:postgres@127.0.0.1:5432/nexus_ci?sslmode=disable' \
+            -e NEXUS_JWT_SECRET='ci-only-jwt-secret-not-used-in-prod' \
+            nexus-bff:build1
+          code=000
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/healthz || true)
+            [ "$code" = "200" ] && break
+            sleep 2
+          done
+          ready=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/readyz || true)
+          echo "healthz=$code readyz=$ready" >> "$GITHUB_STEP_SUMMARY"
+          docker logs bff
+          test "$code" = "200"
+          test "$ready" = "200"
+      - name: Cleanup container
+        if: always()
+        run: docker rm -f bff || true
+
   security:
     runs-on: ubuntu-24.04
     steps:
