@@ -1,8 +1,8 @@
 # G0 evidence contract
 
 - **Date:** 2026-12-13 (Asia/Yangon)
-- **Status:** introduced by PR1 (`docs/g0-evidence-contract`); G0 remains
-  **PARTIALLY VERIFIED — OPEN**.
+- **Status:** introduced by PR1 (`docs/g0-evidence-contract`); updated by PR2-R
+  to record stage 2. G0 remains **PARTIALLY VERIFIED — OPEN**.
 - **Purpose:** fix the rules under which G0 evidence is produced and accepted, so that
   no stage's evidence is substituted for another's and no claim outruns its SHA.
 
@@ -44,7 +44,7 @@ A record that omits any item is a baseline, not a gate record.
 | Stage | Package | Merge SHA | CI run | Output | Status |
 |---|---|---|---|---|---|
 | 1 | PR1 — `docs/g0-evidence-contract` | recorded in PR5 | recorded in PR5 | this contract, `sha-a-baseline.md`, `toolchain.md` | landed by this PR |
-| 2 | PR2 — `build/g0-deployable-artifact` | pending | pending | artifact digest + build provenance (double build) | not started |
+| 2 | PR2 — `build/g0-deployable-artifact` | `d81665179518f382dc70f7291ca1bb953dfd81a0` | `49096007944` | artifact digest + build provenance (double build) | CI-verified complete; see `stage-2-pr2-artifact.md` |
 | 3 | PR3 — `infra/g0-staging-environment` | pending | pending | staging config, access policy, isolation tests | not started |
 | 4 | PR4 — `ops/g0-backup-restore-drill` | pending | pending | drill evidence, RPO/RTO measurements, D-025 | not started |
 | 5 | PR5 — `docs/g0-evidence-consolidation` | pending | pending | final evidence index and gate mapping | not started |
@@ -65,11 +65,15 @@ own hash. To read the current state, use `git log --oneline -5` rather than trus
   drill; the two are cited side by side, never as substitutes.
 - `review/` is never committed. Untracked or modified paths outside an approved scope
   are never staged silently.
+- **Tracking note (PR2):** `deploy/build/README.md` required `git add -f` because the
+  repository `.gitignore` ignores `build/`. `.gitignore` was not modified, so future
+  files under `deploy/build/` will not be tracked automatically. PR5 records this
+  caveat; any new file there needs the same approved force-add.
 
-## 5. Working-tree drift register (as of PR1)
+## 5. Working-tree drift register (as of PR2-R)
 
-The working tree is dirty relative to SHA-A. These paths pre-date PR1, are **not**
-included in it, and are left untouched:
+The working tree is dirty relative to SHA-A. These 11 paths pre-date PR1 or were
+added before PR2-R; none is included in an approved PR, and all are left untouched:
 
 | # | Status | Path | Disposition |
 |---|---|---|---|
@@ -82,17 +86,23 @@ included in it, and are left untouched:
 | 7 | untracked | `docs/decisions/Global Quality အတွက် Android + iOS ဆုံးဖြတ်ချက်.zip` | owner input; disposition pending |
 | 8 | untracked | `docs/decisions/writing-block.md` | owner input; disposition pending — do not edit, move, delete, or commit until the owner assigns a scope |
 | 9 | untracked | `review/` | never committed |
+| 10 | untracked | `docs/decisions/G0-Workstream-ReviewPlan.md` | owner input (G0 review plan); disposition pending — do not edit, move, delete, or commit until scoped |
+| 11 | untracked | `docs/decisions/NEXUS — PR2-Final-Verification-Record.md` | owner input (PR2 sign-off record); disposition pending — do not edit, move, delete, or commit until scoped |
 
 ## 6. Approval record
 
 | Decision | Approval | Date |
 |---|---|---|
 | Evidence-contract work package (PR1) | "APPROVE PR1 — write evidence/g0 contract files and commit/push" | 2026-12-13 |
-| G0 RPO/RTO (24 h / 8 h) | owner approval line; recorded as D-025, to be committed in PR4 | 2026-12-13 |
+| Deployable-artifact package (PR2) | "APPROVE PR2 — `build/g0-deployable-artifact`" | pending confirmation; recorded in PR5 |
+| PR2 CI-VERIFIED COMPLETE sign-off | owner declaration after run `49096007944` | 2026-12-13 |
+| PR2 stage-evidence record (PR2-R) | "APPROVE PR2-R" | 2026-12-13 |
+| G0 RPO/RTO (24 h / 8 h) | owner approval line; recorded as D-025, to be committed in PR4 | **pending** — given in an earlier message; the owner has not confirmed the actual approval date. Do not record a date until the owner supplies it |
 
 ## 7. Limits
 
-- This contract does not close G0. B (staging) and C (backup/restore) evidence does not
+- This contract does not close G0. Stage 2 evidence is in
+  `stage-2-pr2-artifact.md`; B (staging) and C (backup/restore) evidence does not
   exist yet, and A4/A5 remain partial.
 - No production or staging system is accessed by these records.
 - G7 remains BLOCKED.
