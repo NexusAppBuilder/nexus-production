@@ -45,13 +45,13 @@ G0 ပိတ်ပြီးမှသာ Phase 1 (identity) ကို စတင�
 
 | အချက် | Verify ရလဒ် (2026-12-16) |
 |---|---|
-| Candidate SHA `aacdcce34ae59b5f6f327d41b882f88f24645cfc` | ဤ repo ၏ history တွင် **မရှိပါ** (`git cat-file` → not found; commits 41) — အခြား repo snapshot ၏ SHA ဖြစ်သည် |
+| Candidate SHA `aacdcce34ae59b5f6f327d41b882f88f24645cfc` | ဤ repo ၏ history တွင် **မရှိပါ** (`git cat-file` → not found; commits 43 at `7128610`) — အခြား repo snapshot ၏ SHA ဖြစ်သည် |
 | CI run `49642488140` | repo `cmasoftwarecom-cell/Nexus` တွင် ရှိသည် — workflow `verify`, conclusion `success`, headSha `aacdcce…` (gh verified); ဤ repo ၏ Actions တွင် HTTP 404 |
 | "PR #1 draft — `docs/rules-v1`" | ဤ repo ၏ PR #1 သည် `ci/g0-supply-chain` (`MERGED`) — မကိုက်ညီပါ |
 | Evidence row 1/2/4/5 (`PASS`) | အခြား repo snapshot အတွက် **provenance သာ** — ဤ repo ၏ tracked tree တွင် `backend/`, `scripts/backup-restore-drill.sh`, `.github/workflows/verify.yml`, `.gitleaks.toml` မရှိသဖြင့် ဤ repo ၏ ဂိတ်အထောက်အထားအဖြစ် မမှတ်ရ (`GOV-09`) |
 | Evidence row 3, 6 | `OPEN` — Docker host / staging host မရှိသေးပါ |
 | Evidence row 7 | `OPEN`/unverified — ဤ repo ၌ protection/rulesets API သည် HTTP 403 (plan limitation: "Upgrade to GitHub Pro or make this repository public") ပြန်သည်; ဖိုင်ပါ `404 Branch not protected`/`[]` နှင့် မတူပါ |
-| Local secret scan "23 commits" | ထို snapshot အတွက်သာ — ဤ repo တွင် commits 41 (2026-12-16); ဤ repo အတွက် gitleaks output မှတ်ထားခြင်း မရှိပါ |
+| Local secret scan "23 commits" | ထို snapshot အတွက်သာ — ဤ repo တွင် commits 43 at `7128610` (41 at `9ff8e45`; 2026-12-16); ဤ repo အတွက် gitleaks output မှတ်ထားခြင်း မရှိပါ |
 | ဂိတ်အခြေအနေ | **G0 မပိတ်သေးပါ။** Row တစ်ခု ပိတ်မည်ဆိုလျှင် ဤ repo ၏ လက်ရှိ SHA ပေါ်တွင် ပြန်လည် run ပြီး commit SHA + CI run URL + artifact ကို ဤ repo အတွင်း မှတ်ရမည်; sign-off ကို Engineering/Product/Owner ကိုယ်တိုင် ဖြည့်ရမည် (`GOV-04`) |
 
 ## 2. ကြိုတင်လိုအပ်ချက်
@@ -176,7 +176,7 @@ branch protection တွင် required check အဖြစ် `docs` နှင�
 
 > **Canonical မှတ်ချက်:** အထက်ပါ row များ၏ artifact သတ်မှတ်ချက်သည် guide-local `PROPOSED` ဖြစ်သည်။ `.gitleaks.toml` (allowlist နှစ်ကြောင်း) နှင့် `verify.yml` သည် ဤ repo snapshot တွင် မတွေ့ရပါ — `[H]` unverified။ ဂိတ်အမည် `G0`/`G8` သည် guide-local working label ဖြစ်ပြီး `RD-037` ၏ ratified gate အမည်များနှင့် ရောမရ။ Store payments (`[O]-07`/`RD-021` `OPEN`) နှင့် canonical `O-11` `applicationId` (`PENDING`, `APK-02`) သည် ဤဂိတ်၏ row များတွင် မပါဝင်သော်လည်း သက်ဆိုင်ရာ store/G8 အလုပ်များကို ပိတ်ထားသည်။
 
-> **လက်ရှိ evidence record (2026-12-16):** `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` (`7128610` တွင် tracked) သည် row 1/2/4/5 ကို PASS ဟု မှတ်ထားသော်လည်း ၎င်း၏ candidate SHA `aacdcce…` နှင့် CI run `49642488140` သည် အခြား repo (`cmasoftwarecom-cell/Nexus`) ၏ snapshot ဖြစ်သည် — ဤ repo တွင် ထို SHA မရှိသဖြင့် **provenance သာ**။ Row 3 နှင့် 6 သည် `OPEN`; row 7 သည် ဤ repo ၌ protection/rulesets API HTTP 403 (plan limitation) ကြောင့် unverified။ အသေးစိတ်ကို §1.1 တွင် ကြည့်ပါ။**
+> **လက်ရှိ evidence record (2026-12-16): `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` (`7128610` တွင် tracked) သည် row 1/2/4/5 ကို PASS ဟု မှတ်ထားသော်လည်း ၎င်း၏ candidate SHA `aacdcce…` နှင့် CI run `49642488140` သည် အခြား repo (`cmasoftwarecom-cell/Nexus`) ၏ snapshot ဖြစ်သည် — ဤ repo တွင် ထို SHA မရှိသဖြင့် provenance သာ။ Row 3 နှင့် 6 သည် `OPEN`; row 7 သည် ဤ repo ၌ protection/rulesets API HTTP 403 (plan limitation) ကြောင့် unverified။ အသေးစိတ်ကို §1.1 တွင် ကြည့်ပါ။**
 
 ## 10. အဆင့် ၈ — အခြေအနေ စာရွက်များ ပြင်ပါ
 
