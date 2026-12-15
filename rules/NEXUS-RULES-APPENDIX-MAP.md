@@ -1,20 +1,21 @@
 # NEXUS-RULES-APPENDIX-MAP — appendix → canonical map & conflict register
 
-**Map ID:** `NEXUS-RULES-APPENDIX-MAP-v1.6`
+**Map ID:** `NEXUS-RULES-APPENDIX-MAP-v1.7`
 **Appendix:** `rules/NEXUS-RULES-v1.0.md` (derived extract, non-normative — 194 `R-*` rules)
-**Canonical (read in full, hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK):** `RULES.md` v0.5 · `00-program-index.md` v0.4 · `01-project-governance.md` v0.1 · `02-architecture.md` v0.2 · `03-performance-engineering.md` v0.2 · `04-security-privacy.md` v0.3 · `05-testing-release.md` v0.1 · `06-repository-protection.md` v0.1 — **all `PROPOSED`** (in force as working rules; owner ratification pending). Owner decisions: `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-042`, 2026-12-15).
+**Canonical (read in full, hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK):** `RULES.md` v0.5 · `00-program-index.md` v0.4 · `01-project-governance.md` v0.1 · `02-architecture.md` v0.2 · `03-performance-engineering.md` v0.2 · `04-security-privacy.md` v0.3 · `05-testing-release.md` v0.1 · `06-repository-protection.md` v0.1 — **all `APPROVED`** (Owner-ratified 2026-12-15, KOMAW / Owner; rule text unchanged from the ratified versions; `SHA256SUMS` regenerated in the same working set). Owner decisions: `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-043`, 2026-12-15).
 **Baseline in scope:** root `NEXUS-BASELINE-v1.0.md` **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state until a corrected Rev 5 is issued). `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` (Rev 5 draft, `fc013ded…`, archived `[H]` at `d46365f`, bytes unchanged) is **not adopted** — see §7.3.
-**Status:** `PROPOSED`
+**Status:** `PROPOSED` (working map; derived from the canonical rules)
 **Date:** 2026-12-15
 
-> **Rule of this file.** `RULES.md` §3 precedence (v0.4, five layers — confirmed by `RD-026`, `rules/OWNER-DECISIONS.md`): *owner written decision > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification) > this program (`RULES.md` + 00–06, `PROPOSED`) > technical guide proposals (R2 numbered guide incl. `AGENTS.md`, blueprints, prototype) > repository code (evidence only, never authority).*
+> **Rule of this file.** `RULES.md` §3 precedence (five layers — confirmed by `RD-026`, `rules/OWNER-DECISIONS.md`): *owner written decision > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification) > this program (`RULES.md` + 00–06, `APPROVED`) > technical guide proposals (R2 numbered guide incl. `AGENTS.md`, blueprints, prototype) > repository code (evidence only, never authority).*
 > Where the appendix or the baseline disagrees with the canonical rules, **the canonical rules win** — the conflict is recorded in §4, not resolved silently.
-> **Owner-stated precedence** is confirmed by `RD-026` (2026-12-15) and is now the text of `RULES.md` §3 and `00`; the former `NEXUS baseline v2.0` layer is removed (`BL-GAP-021`). Sections 1–6 are the v1.2/Rev 4 record kept for history; §7 holds the v1.4 corrections; **§8 is the post-register state (v1.5) and controls where §7 is stale**.
+> **Owner-stated precedence** is confirmed by `RD-026` (2026-12-15) and is now the text of `RULES.md` §3 and `00`; the former `NEXUS baseline v2.0` layer is removed (`BL-GAP-021`; layer-3 slot declared empty by `RD-041`) and all eight rule files were Owner-ratified `APPROVED` on 2026-12-15. Sections 1–6 are the v1.2/Rev 4 record kept for history; §7 holds the v1.4 corrections; §8 (v1.5) and §9 (v1.6) are kept as history; **§10 (v1.7) is the current controlling state where earlier sections are stale**.
 
 ---
 
 ## 0. Change log
 
+- **v1.7 (2026-12-15)** — alignment to the ratified rules and `RD-043`: all eight canonical files `APPROVED` (Owner-ratified 2026-12-15, rule text unchanged; `SHA256SUMS` 8/8 OK); `RD-043` records Owner approval of the retention/deletion matrix (`O-2`/`O-4` purge/evidence periods; 3-year tier unbuilt pending legal opinion; `08-SECURITY-PRIVACY.md` not tracked); earlier `PROPOSED` / "still open" wording superseded (§10; §8–§9 kept as history; §3.1, `MAP-C09`, `MAP-C14`, §6 note, §7.3 and the §8–§9 "still open" lines updated or pointed to §10).
 - **v1.6 (2026-12-15)** — §2 open-items review: owner decisions `RD-030`…`RD-042` recorded in `rules/OWNER-DECISIONS.md` (App Attest provider, Location §8 residuals, max 10 sessions, gate names, O-1 Premium restore flow, cooldown device-only, iOS sequencing, layer-3 empty, preflight alignment); `00` v0.4 (gate names + preflight block = `RULES.md` §5, `MAP-C17` closed), `RULES.md` v0.5, `04` v0.3 aligned (§9).
 - **v1.5 (2026-12-15)** — state alignment after `rules/OWNER-DECISIONS.md` opened: `RD-025` confirmed and copied forward `[O]-01`…`[O]-11`; `RD-026` precedence confirmed and `00`/`RULES.md` §3 fixed; `RD-027` scope hold (Rev 4 §6 excluded from v1); `RD-028` email-OTP removed entirely; `RD-029` jitter period 1 week; rule pointers `[O]-01`/`[O]-03`/`[O]-04`–`05`/`[O]-10` and `RD-027` updated in 00, 02–04, RULES.md §9 and README (§8).
 - **v1.4 (2026-12-15)** — **withdraws the v1.3 addendum**; corrects the `[O]` mapping to `NEXUS-BASELINE-v2.0.md` §1A @ `150b52a`; records archived `[O]-08`…`[O]-11` (IDs taken); records the OTP/SMS ruling as `OPEN-RECORD` (no ID); corrects corpus/repo readability; resolves the Rev 4 ↔ Rev 5 file ambiguity (§7).
@@ -115,11 +116,11 @@
 - `REL-13` gate file **MUST** contain: candidate SHA · CI run link · migration version · automated evidence · manual device evidence · known issues · approvers. (Rev 3 template lacked `migration version` and `known issues` → fixed in Rev 4; MAP-C18.)
 - `05` §6: gate file per gate = one markdown file, only links and command outputs; a row without a link is an open row; evidence register index links every gate file.
 - `05` §9: identity tests **1–20 authoritative**; **21–35 `[GAP]`** — never invented (`REL-14`).
-- `06` §9 source note: `NEXUS-BASELINE-v2.0` Rev A §13 repository state — the layer-3 document named in `RULES.md` §3 is not a current file (MAP-C08 / `BL-GAP-021`).
+- `06` §9 source note: `NEXUS-BASELINE-v2.0` Rev A §13 repository state — the layer-3 document named in `RULES.md` §3 is not a current file; layer-3 slot declared **empty** by `RD-041` (`MAP-C08` / `BL-GAP-021` resolved).
 - `02` §9: `NEXUS-BASELINE-v2.0` Rev A §10 `C-01` stack conflict `OPEN` (closed by `[O]-01`, §7.1).
 - `04` §9: `NEXUS-BASELINE-v2.0` Rev A `C-06` attestation conflict `OPEN` (closed by `[O]-04`/`[O]-05`, §7.1).
 - `03` §9: R2 numbered guide (NFR/SLO set) vs baseline Rev A §10 `C-04` — **conflicting numeric sets, therefore `PENDING`**.
-- `00`: gate sequence Design → Build → Security → Performance → Release → Staged rollout — sequence **`APPROVED`**; names and thresholds **`PENDING`** (`C-04`, `O-6`).
+- `00`: gate sequence Design → Build → Security → Performance → Release → Staged rollout — sequence **`APPROVED`**; gate names ratified by `RD-037`; numeric thresholds are the owner targets only (`[O]-10`/`RD-025`, `PERF-02`, `PERF-15`).
 - `00` conflict matrix: 04 beats 03 (cache) · 03 beats 05 (test budget) · 06+01 beat 02 (rewrite vs protected files) · 01 beats 02 (no decision → `BLOCKED: decision required`) · two sources disagree → owner opens a conflict record.
 
 ---
@@ -153,7 +154,7 @@ Existing commits (`793b804`, `ee6dc82`, `1381ac5`) carry no rule citation; `RULE
 Precedence layer 3 names it; `Baseline/[H]/` holds v2.0 Rev A…Rev C.5, root `NEXUS-BASELINE-v2.0.md` deleted in `244d9a2`. → `BL-GAP-021`.
 
 ### MAP-C09 — Rule-set status vs appendix status
-Program rules `PROPOSED` (in force as working rules); appendix non-normative; canonical edits need owner approval + version bump + changelog + `SHA256SUMS` in same commit (`RULES.md` §8).
+Program rules `APPROVED` (Owner-ratified 2026-12-15, KOMAW / Owner; rule text unchanged — §10); appendix non-normative; canonical edits need owner approval + version bump + changelog + `SHA256SUMS` in same commit (`RULES.md` §8).
 
 ### MAP-C10 — Deliberate omissions (`RULES.md` §9)
 Numbers `C-04`, stack `C-01`, sequencing `C-03`, identity test cases 21–35 `[GAP]` — "the correct answer is the decision ID, not a number".
@@ -168,7 +169,7 @@ File as program defect → `BL-GAP-022`; Rev 4 uses the six-layer form. Owner-st
 `D-xx`, `RD-xx`, `C-xx`, `O-xx`, `GOV-xx`; rule IDs `<AREA>-nn`. `R-*`/`BL-*` internal only.
 
 ### MAP-C14 — `SEC-02` (no OTP/SMS) vs as-built email/OTP recovery
-`04` `SEC-02`: removed auth channels MUST stay removed — no OTP or SMS authentication path, no typed-code fallback, removed endpoints return not-found (`SEC-P1`). Rev 3 §4.2 records `handleRecover` email OTP as **`RV` (7/7 tests)** and `BL-IDN-010` codifies "Recovery OTP: 6 digits, 10-min TTL…". → conflict `OPEN`; `BL-GAP-020`; `BL-IDN-033`; canonical `SEC-02` wins until the owner rules.
+`04` `SEC-02`: removed auth channels MUST stay removed — no OTP or SMS authentication path, no typed-code fallback, removed endpoints return not-found (`SEC-P1`). Rev 3 §4.2 records `handleRecover` email OTP as **`RV` (7/7 tests)** and `BL-IDN-010` codifies "Recovery OTP: 6 digits, 10-min TTL…". → conflict `OPEN`; `BL-GAP-020`; `BL-IDN-033`; canonical `SEC-02` wins until the owner rules. **Resolved by `RD-028` (2026-12-15):** email-OTP recovery is excluded entirely with phone OTP/SMS; `SEC-02` stands.
 
 ### MAP-C15 — `SEC-12` attestation risk decision vs `D-023`
 `SEC-12` requires attestation be an explicit recorded risk decision (signal vs gate, blast radius, failure behaviour; `SEC-P5` forbids a gate without it). Rev 3 §14.5 / §3.3 cite `D-023` GCP KMS + Play Integrity as ratified but no risk-decision record is in evidence. → confirm the record exists; file `[GAP]` if not. Not a settled conflict — an evidence gap.
@@ -214,7 +215,7 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 
 ## 6. Next (historical — v1.4 list; current status in §8)
 
-> **v1.5:** items 1–2 are recorded in `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-029`); the §4–§7 re-derivation is `rules/REV5-RE-DERIVATION-DRAFT.md` (committed `a56e1fd`); remaining open items are in `OWNER-DECISIONS.md` §2. The v1.4 text below is kept as history.
+> **v1.5:** items 1–2 are recorded in `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-029`); the §4–§7 re-derivation is `rules/REV5-RE-DERIVATION-DRAFT.md` (committed `a56e1fd`); remaining open items are in `OWNER-DECISIONS.md` §2. **v1.7:** the remaining rulings (`RD-030`…`RD-043`) are recorded in the same register; the "still open" wording of item 1 is superseded by §10. The v1.4 text below is kept as history.
 
 1. Owner record: (a) OTP/SMS ruling → owner-dated record + free ID (`[O]-12`+ or `RD-`), stating whether email-OTP recovery is covered (phone OTP/SMS removal is already corpus-grounded — §7.2); (b) Owner-stated precedence → record ID/date; (c) reconcile archived `[O]-08`…`[O]-11` with `O-12`/`O-5`, `O-9`, `C-04`/`O-14`, `O-13`; still open: App Attest provider `[Q]`, `O-6`, `O-15`, `D-09`/`D-11`, `O-4`, `RD-021`, F-1 design (`D-1…D-3`), layer-3 file (`BL-GAP-021`).
 2. Program defect: fix the `00` vs `RULES.md` §3 precedence text (`BL-GAP-022`) and the preflight-block difference (`MAP-C17`) in the index first.
@@ -255,7 +256,7 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 - **Corpus is readable** — `Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md`, `Baseline/IDENTITY-TECH-SUMMARY.md` are tracked in the repo. `BL-GAP-009` is **not** "verbatim `[GAP]`"; baseline §4 must be re-derived with line references.
 - **Repository is readable** (owner working tree / SSH). `BL-GAP-014` ("repo unreadable") is a sandbox-session limitation only, not a repo fact.
 - **Rev 4 vs Rev 5** — root `NEXUS-BASELINE-v1.0.md` is **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state — identity from `AGENTS.md`, `C-01`/`C-03` marked `OPEN`). The Rev 5 draft (`fc013ded…`, formerly untracked `rules/NEXUS-BASELINE-v1.0.md`) is **not adopted**; it was archived unadopted as `[H]` to `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` (commit `d46365f`, `REPO-14`; owner instruction 2026-12-15, bytes unchanged). It uses the wrong `[O]` mapping and the non-existent `[O]-08` — do not cite. Rev 4 stays the tracked baseline of record only until a corrected Rev 5 is issued.
-- **Owner-stated precedence** (Owner decision > Owner corpus > program rules 00–06 `PROPOSED` > R2 proposals > code) — **confirmed by `RD-026` (2026-12-15)**; text now in `RULES.md` §3 (v0.4) and `00` (v0.3); former `NEXUS baseline v2.0` layer removed; `BL-GAP-022` precedence part closed; preflight-block difference (`MAP-C17`) remains open. (`rules/OWNER-DECISIONS.md`)
+- **Owner-stated precedence** (Owner decision > Owner corpus > program rules 00–06 > R2 proposals > code) — **confirmed by `RD-026` (2026-12-15)**; text now in `RULES.md` §3 and `00`; former `NEXUS baseline v2.0` layer removed (`RD-041`); `BL-GAP-022` precedence part closed; preflight-block difference (`MAP-C17`) closed by `RD-042`; all eight rule files `APPROVED` (Owner-ratified 2026-12-15) — §10. (`rules/OWNER-DECISIONS.md`)
 
 ### 7.4 Open list after reconcile (v1.4 snapshot — current list in §8 and `rules/OWNER-DECISIONS.md` §2)
 
@@ -274,11 +275,11 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 | `RD-026` | Precedence confirmed as the owner-stated five layers; `00` (v0.3) and `RULES.md` §3 (v0.4) fixed; `NEXUS baseline v2.0` layer removed; `BL-GAP-022` precedence part closed. The six-layer and "record pending" text in earlier sections is historical. |
 | `RD-027` | Rev 4 §6 ledger / points / vouchers / boosts / business posts / marketplace held — excluded from v1; not carried into corrected Rev 5; Premium (corpus) unaffected. |
 | `RD-028` | Email-OTP recovery excluded entirely (REMOVED) with phone OTP/SMS; `OPEN-RECORD` closed; `SEC-02` stands. |
-| `RD-029` | O-5 jitter period = 1 week; band count 5 + jitter 200–500 m per `LOCATION-NEARBY.md:76–78`; remaining Location §8 items (`:230`, `:232`, `:234`, `:235`, `:236`) stay `PENDING`. |
+| `RD-029` | O-5 jitter period = 1 week; band count 5 + jitter 200–500 m per `LOCATION-NEARBY.md:76–78`; remaining Location §8 items (`:230`, `:232`, `:234`, `:235`, `:236`) stay `PENDING` — superseded: resolved by `RD-031`…`RD-035` (§10). |
 
 **Stale pointers fixed in the v1.5 commit:** `RULES.md` §9 (`C-01`/`C-03`/`C-04` → `[O]-01`/`[O]-03`/`[O]-10`, plus `RD-027`); `00` gate line (`C-04` → `[O]-10`; gate names stay `PENDING` `O-6`); `02` §9 (`C-01` closed `[O]-01`); `03` §9 (`C-04` resolved `[O]-10`, targets only); `04` §9 (`C-06` closed `[O]-04`/`[O]-05`, App Attest `PENDING`); `rules/README.md` precedence; `rules/REV5-RE-DERIVATION-DRAFT.md` post-register update; `rules/APPENDIX-REMEDIATION.md` register/status.
 
-**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** App Attest provider `PENDING` (`O-16`); gate names `PENDING` (`O-6`, rules 00); store payments `OPEN` (`RD-021`/`[O]-07`); T-21…T-35 `[GAP]`; "max 10 sessions" `PROPOSED`/`[P]`; Location §8 residuals; Legal/Product items (`O-1`…`O-4`, `O-10`, `O-11`, `O-17`/`LEG-*`, D-09/D-11/D-12); Consolidated §9 `O-*`; F-1 design `D-1…D-3`; `MAP-C17` preflight-block difference; Location doc `:139` `phone(hash)` annotation request (A5 #1); `BL-GAP-021` layer-3 declaration.
+**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** *superseded by §10 — kept as the v1.5 snapshot.* App Attest provider `PENDING` (`O-16`); gate names `PENDING` (`O-6`, rules 00); store payments `OPEN` (`RD-021`/`[O]-07`); T-21…T-35 `[GAP]`; "max 10 sessions" `PROPOSED`/`[P]`; Location §8 residuals; Legal/Product items (`O-1`…`O-4`, `O-10`, `O-11`, `O-17`/`LEG-*`, D-09/D-11/D-12); Consolidated §9 `O-*`; F-1 design `D-1…D-3`; `MAP-C17` preflight-block difference; Location doc `:139` `phone(hash)` annotation request (A5 #1); `BL-GAP-021` layer-3 declaration.
 
 ---
 
@@ -298,4 +299,20 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 | `RD-041` | `BL-GAP-021`: layer-3 slot declared empty; `RULES.md` v0.5 §3 updated. |
 | `RD-042` | `MAP-C17` closed: `00` preflight block aligned to `RULES.md` §5 (`00` v0.4). |
 
-**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** `O-11` `applicationId` (`PENDING` — owner confirmed keep pending 2026-12-15; `APK-02` holds); store payments `RD-021`/`[O]-07` `OPEN`; tests T-21…T-35 `[GAP]`; Legal `O-2`/`O-4` (`D-09`/`D-11`)/`O-17` `PENDING`; Consolidated §9 `O-3`/`O-5`…`O-11` `PENDING`; F-1 design `D-1…D-3` `OPEN`; Location doc `:139` `phone(hash)` annotation request (A5 #1); appendix archive `[H]` / regenerate; corrected Rev 5.
+**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** *superseded by §10 — kept as the v1.6 snapshot.* `O-11` `applicationId` (`PENDING` — owner confirmed keep pending 2026-12-15; `APK-02` holds); store payments `RD-021`/`[O]-07` `OPEN`; tests T-21…T-35 `[GAP]`; Legal `O-2`/`O-4` (`D-09`/`D-11`)/`O-17` `PENDING`; Consolidated §9 `O-3`/`O-5`…`O-11` `PENDING`; F-1 design `D-1…D-3` `OPEN`; Location doc `:139` `phone(hash)` annotation request (A5 #1); appendix archive `[H]` / regenerate; corrected Rev 5.
+
+---
+
+## 10. v1.7 — ratification and `RD-043` (current controlling state, 2026-12-15)
+
+**Rule set:** all eight canonical files (`RULES.md` + `00`–`06`) are **`APPROVED`** — Owner-ratified 2026-12-15 by KOMAW / Owner; metadata only (status, Owner, ratification date), rule text unchanged; `rules/SHA256SUMS` regenerated and verified 8/8 OK. The derived map itself stays `PROPOSED` (non-canonical).
+
+**New register decision:**
+
+| Decision | Effect on this map / docs |
+|---|---|
+| `RD-043` | Owner approves the retention/deletion periods in `docs/NEXUS-RETENTION-MATRIX.md` v2 — personal-data purge within T0 + 30 days, backup purge ≤ T0 + 35 days, `FIN-01` 5-year financial-record preservation, `LEG-06` legal-hold suspension, no 3-year retention tier. Resolves the matrix/register conflict (`O-2`/`O-4` purge/evidence periods row in `OWNER-DECISIONS.md` §2). The legacy label `[O]-15` in the matrix/roadmap/protocol was not in the register and is replaced by `RD-043`. **Caveats:** 3-year tier must not be built pending written legal opinion (`O-17`/`LEG-01`–`LEG-03` remain `PENDING` counsel); `08-SECURITY-PRIVACY.md` is not tracked in this repo, so its quoted `FIN-01`/`LEG-06` text is carried as recorded pending source verification. |
+
+**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** `O-11` `applicationId` `PENDING` (owner confirmed keep pending); store payments `RD-021`/`[O]-07` `OPEN`; tests T-21…T-35 `[GAP]`; Legal `O-17`/`LEG-01`–`LEG-03` `PENDING` counsel; Consolidated §9 `O-*` `PENDING`; F-1 design `D-1…D-3` `OPEN`; Location doc `:139` `phone(hash)` annotation request (A5 #1); appendix archive `[H]` / regenerate; corrected Rev 5.
+
+**Closed since v1.6:** `RD-030` App Attest · `RD-031`…`RD-035` Location §8 residuals · `RD-036` max 10 sessions · `RD-037` gate names (`O-6` rules 00) · `RD-038` O-1 Premium restore · `RD-039` O-3/`D-12` cooldown device-only · `RD-040` O-10 iOS sequencing · `RD-041` `BL-GAP-021` layer-3 empty · `RD-042` `MAP-C17` preflight · `RD-043` retention matrix (`O-2`/`O-4` periods).

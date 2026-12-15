@@ -5,7 +5,7 @@ Two layers — **canonical** first, **derived appendix** second.
 | Layer | Files | Status |
 |---|---|---|
 | **Owner decisions** | `OWNER-DECISIONS.md` | Non-archived owner decisions register — highest precedence (`RD-026`) |
-| **Canonical** | `RULES.md` · `00-program-index.md` · `01-project-governance.md` · `02-architecture.md` · `03-performance-engineering.md` · `04-security-privacy.md` · `05-testing-release.md` · `06-repository-protection.md` · `SHA256SUMS` | **Normative** — this is what governs |
+| **Canonical** | `RULES.md` · `00-program-index.md` · `01-project-governance.md` · `02-architecture.md` · `03-performance-engineering.md` · `04-security-privacy.md` · `05-testing-release.md` · `06-repository-protection.md` · `SHA256SUMS` | **Normative** — this is what governs. All eight files `APPROVED` — Owner-ratified 2026-12-15 (KOMAW / Owner); rule text unchanged from the ratified versions |
 | **Derived appendix** | `NEXUS-RULES-v1.0.md` · this `README.md` | Non-normative lookup index (`R-<AREA>-<NNN>` → `BL-*`); the canonical files win on any difference |
 
 ## Read order
@@ -21,7 +21,7 @@ Owner-stated five-layer order (`RD-026`, `OWNER-DECISIONS.md`; `RULES.md` §3, `
 
 1. Owner written decision (`rules/OWNER-DECISIONS.md`)
 2. Owner source corpus (`Baseline/`: Identity v1.2/v1.3, Building Documents, Location/Nearby, Abuse/Offline, UX ratification)
-3. This program — `RULES.md` + `00`–`06` (`PROPOSED`)
+3. This program — `RULES.md` + `00`–`06` (`APPROVED`, Owner-ratified 2026-12-15)
 4. Technical guide proposals (R2 numbered guide including `AGENTS.md`, blueprints, prototype)
 5. Repository code — evidence only, never authority
 
