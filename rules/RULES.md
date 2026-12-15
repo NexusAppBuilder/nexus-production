@@ -6,7 +6,7 @@
 |---|---|
 | Program | NEXUS Global Production Engineering Program |
 | Direction | Performance First · Android + iOS · Global Grade · Staged Production |
-| Rule set version | `0.2` |
+| Rule set version | `0.3` |
 | Status | `PROPOSED` — in force as working rules for every session; owner ratification pending (see each file §10) |
 | Files | 8 (`RULES.md` + `00`…`06`) |
 | Integrity | `SHA256SUMS` in this directory |
@@ -49,13 +49,13 @@ Read in this order **once per session**. Do not read only the file that seems re
 
 ```
 Owner written decision
-  > this program (RULES.md + 00–06)
-    > NEXUS baseline v2.0
-      > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification)
-        > technical guide proposals (R2 numbered guide, blueprints, prototype)
-          > repository code
+  > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification)
+    > this program (RULES.md + 00–06, PROPOSED)
+      > technical guide proposals (R2 numbered guide, blueprints, prototype)
+        > repository code (evidence only)
 ```
 
+- Owner-stated five-layer order, confirmed by `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15). The former `NEXUS baseline v2.0` layer is removed from precedence — no live layer-3 file exists (`BL-GAP-021`).
 - A lower layer **MUST NOT** override a higher one.
 - Repository code is *evidence of what exists*, never *authority for what should be*.
 - Where two documents in the same layer disagree, the item is `OPEN` until the owner decides. Do not average, do not pick the newer.
@@ -140,7 +140,7 @@ A commit that cites no rule is rejected by review.
 - A change to `SHA256SUMS` in the same commit as the files it covers.
 - Rules are never edited to match an implementation. The implementation changes, or the owner amends the rule.
 - Superseded rule files are archived, never deleted.
-- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set.
+- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set · `0.3` §3 precedence rewritten to the owner-stated five-layer order — owner corpus above the program rules, `NEXUS baseline v2.0` layer removed (`RD-026`, 2026-12-15; `BL-GAP-022`).
 
 ---
 

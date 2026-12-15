@@ -3,7 +3,7 @@
 **Document class:** Governance spine — binds rules 01–06 into one system.
 **Status:** `PROPOSED` — requires owner ratification (§10 of each rule).
 **Applies to:** every human, agent, or CI job that touches NEXUS.
-**Precedence:** Owner decision > this program > baseline v2.0 > source corpus > repository code.
+**Precedence:** Owner written decision > owner source corpus > this program (`RULES.md` + `00`–`06`, `PROPOSED`) > R2 technical proposals > repository code (evidence only). Confirmed by `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15).
 
 ---
 
@@ -182,6 +182,6 @@ Program corpus (`[H]` where conflicting): `NEXUS-BASELINE-v2.0` Rev A; R2 number
 | Field | Value |
 |---|---|
 | Owner | ____________________ |
-| Version | 0.1 (`PROPOSED`) |
+| Version | 0.2 (`PROPOSED`) |
 | Ratified on | __________ |
-| Change log | 0.1 — initial spine, binds rules 01–06 |
+| Change log | 0.1 — initial spine, binds rules 01–06 · 0.2 — precedence aligned to the owner-stated five-layer order (`RD-026`, 2026-12-15); `baseline v2.0` layer removed (`BL-GAP-022`) |
