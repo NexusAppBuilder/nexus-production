@@ -72,14 +72,14 @@ nexus-production/
 │   ├── 12-operations-runbooks/ 10-OPERATIONS-RUNBOOKS.md
 │   ├── 13-launch-postlaunch/ 15-LAUNCH-POSTLAUNCH.md
 │   └── 14-perplexity-process/ 16-PERPLEXITY-GUIDE.md
-├── docs/production-guide/               # PROVENANCE COPIES ONLY (not the guide set) — see its README.md
+├── docs/production-guide/               # PROVENANCE RECORD ONLY (no copies kept) — see its README.md
 ├── Baseline/                              # layer 2 owner source corpus
 └── rules/                                 # layer 1 + layer 3 Owner-ratified rules program
 ```
 
 There is one `evidence/` folder only (repository root). Gate evidence and item evidence both go there — no nested duplicate.
 
-`docs/production-guide/` is **not** the guide set; it holds the eight removed files that `rules/` still cites as provenance (restored byte-for-byte from git history on owner instruction, 2026-12-15 — list and citation map in `docs/production-guide/README.md`).
+`docs/production-guide/` is **not** the guide set. On 2026-12-15 the eight rules-cited files were restored there as provenance copies, audited against the guide set in `project-building/`, and removed again because all eight contain content that conflicts with the guide set (guest accounts, GPS/geohash, iOS scope, precedence, OTP, gate names, held domains, retention values). Only the audit record `docs/production-guide/README.md` remains; the eight files stay in git history (`04ad6fd` / `04f8012`).
 
 ---
 
@@ -208,6 +208,6 @@ The guide set was authored before the repository's Owner-ratified rules program 
 | Archived commit plan | `docs/archive/` |
 | Rules appendix / draft files | `rules/NEXUS-RULES-v1.0.md`, `rules/NEXUS-RULES-APPENDIX-MAP.md`, `rules/APPENDIX-REMEDIATION.md`, `rules/REV5-RE-DERIVATION-DRAFT.md` |
 | Superseded baseline copy | `NEXUS-BASELINE-v1.0.md` |
-| Superseded guide location | `docs/production-guide/` — guide parts moved to `README.md` + `project-building/` + `evidence/` + `references/`; the folder now holds only provenance copies (see §2 and `docs/production-guide/README.md`) |
+| Superseded guide location | `docs/production-guide/` — guide parts moved to `README.md` + `project-building/` + `evidence/` + `references/`; the folder now holds only the provenance audit record (see §2 and `docs/production-guide/README.md`) |
 
-Tracked files that were removed remain in git history. `rules/OWNER-DECISIONS.md` (append-only) and `rules/README.md` still cite some of these removed files as historical sources; the eight files actually cited by `rules/` were restored as provenance copies in `docs/production-guide/`. Changing the rules documents is a separate owner decision (`rules/RULES.md` §8).
+Tracked files that were removed remain in git history. `rules/OWNER-DECISIONS.md` (append-only) and `rules/README.md` still cite some of these removed files as historical sources; the eight files actually cited by `rules/` were restored as provenance copies in `docs/production-guide/` on 2026-12-15, then removed after audit because their content conflicts with the guide set (0 kept, 8 removed — conflict table in `docs/production-guide/README.md`). Changing the rules documents is a separate owner decision (`rules/RULES.md` §8).
