@@ -5,6 +5,8 @@
 
 PostgreSQL 16 + PostGIS 3.4. This part is the **canonical schema**. It is written as forward-only migrations starting at `012` because `identity.schema_version = 11` is already applied.
 
+> **Canonical retention decision — `RD-043` (`APPROVED`, 2026-12-15):** personal-data purge within **T0 + 30 days** (T0 = account deletion request); backup purge no later than **T0 + 35 days**; `FIN-01` financial-record preservation **5 years** with a pseudonymous ID; `LEG-06` legal hold suspends completion/purge and is visible to the owner; **no 3-year retention tier** — do not build one pending written legal opinion (`O-17`/`LEG-01`–`LEG-03` `PENDING` counsel). The table in §13 and the backup policy in §15.1 remain guide-level `PROPOSED` text; where they conflict with `RD-043`, `RD-043` governs. Two retention-matrix v2 categories conflict with this guide set (`DC-05` location presence; `DC-10` report evidence) and remain recorded conflicts in `docs/production-guide/README.md` — they are not silently resolved here.
+
 ---
 
 ## 1. Principles
@@ -1487,8 +1489,12 @@ Implemented by `cmd/worker` job `retention` (hourly) with these rules:
 | Moderation actions | `created_at < now() - 24 months` | DELETE |
 | Audit log | `created_at < now() - 24 months` | Archive to R2, then DELETE |
 | Messages | user deletion | body → NULL, media unlinked |
-| Account deletion | 30 days after request | Anonymize (see below) |
-| Ledger | 5 years | Never deleted; pseudonymized owner |
+| Account deletion | Within T0 + 30 days of request (`RD-043`; grace T0 → T0 + 30, cancel allowed, no further 30-day extension) | Anonymize / purge (see below) |
+| Backup purge | No later than T0 + 35 days (`RD-043`) | Purge personal data from backups within the period — mechanism not yet designed (see §15.1 note) |
+| Ledger | 5 years (`FIN-01`; `RD-043`) | Never deleted; pseudonymized owner. Ledger/payments are held out of v1 by `RD-027` (README §6 C-03) — post-v1 reference only |
+| 3-year retention tier | Must not be built (`RD-043`) | None — pending written legal opinion (`O-17`/`LEG-01`–`LEG-03` `PENDING` counsel) |
+
+**Canonical periods (`RD-043`, `APPROVED`):** T0 is the account deletion request. Personal data is purged within T0 + 30 days; backups are purged no later than T0 + 35 days. `FIN-01` financial records (orders, ledger entries, receipts; post-v1 under `RD-027`) are retained 5 years with a pseudonymous ID and must not be deleted earlier. `LEG-06` legal hold blocks completion and is visible to the owner. No 3-year tier exists; do not build one.
 
 Account deletion (`identity.account_deletions` → `completed`):
 
@@ -1499,7 +1505,7 @@ Account deletion (`identity.account_deletions` → `completed`):
 5. Messages: body NULL.
 6. Keep `ledger` postings and `market.points_orders` (financial records) with the pseudonymous user id.
 7. Write `ops.audit_log` entry `user.delete_completed`.
-8. Legal hold (`ops.legal_holds.released_at IS NULL`) blocks steps 2–4 and records the hold.
+8. Legal hold (`ops.legal_holds.released_at IS NULL`; `LEG-06`) blocks steps 2–4, records the hold, and is visible to the owner.
 
 Retention SQL example (job):
 
@@ -1544,6 +1550,8 @@ Do **not** partition speculatively. Partitioning changes index/constraint behavi
 | Destination | S3-compatible bucket (R2), separate credentials |
 | Encryption | `repo-cipher-type=aes-256-cbc` with a passphrase stored in the secret manager |
 | Restore drill | monthly, into a throwaway instance, verified with row counts + ledger checksum |
+
+> **`RD-043` interaction (recorded — not resolved):** `RD-043` (`APPROVED`) requires personal data to be purged from backups no later than **T0 + 35 days** after the account deletion request. The draft policy above retains `14 daily, 8 weekly, 6 monthly`, so backup expiry alone cannot satisfy T0 + 35 for weekly or monthly copies. The per-subject backup-purge mechanism is **not designed here** (guide-level gap); do not claim `RD-043` backup-purge compliance from this policy until a mechanism is specified and verified.
 
 `/etc/pgbackrest/pgbackrest.conf`:
 

@@ -7,6 +7,8 @@ Security here is not a checklist bolted on at the end. The product's promise is 
 
 > **Recorded conflicts and scope hold (README §6):** **C-03** — ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 (`RD-027` `APPROVED`); SEC-04, the financial retention row, and the business-points abuse case remain as post-v1 design reference only. **C-05** — township-only location applies to the personal profile and content (`[O]-02`); Nearby Discovery is a separate retained module governed by `[O]-08` (`RD-029`, `RD-031`, `RD-032`). **C-06** — guest identity is `OPEN`: the sign-in model in this guide set is Google/Apple only, while the corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts and `POST /auth/guest`. Do not silently resolve.
 
+> **Canonical retention decision — `RD-043` (`APPROVED`, 2026-12-15):** personal-data purge within **T0 + 30 days** (T0 = account deletion request); backup purge no later than **T0 + 35 days**; `FIN-01` financial-record preservation **5 years** with a pseudonymous ID; `LEG-06` legal-hold suspension, visible to the owner; **no 3-year retention tier** — do not build one pending written legal opinion (`O-17`/`LEG-01`–`LEG-03` `PENDING` counsel). Where this part's `PROPOSED` text differs, `RD-043` governs. The retention-matrix v2 categories that conflict with this guide set (`DC-05` location presence; `DC-10` report evidence) remain recorded conflicts in `docs/production-guide/README.md` and are not silently resolved here.
+
 ---
 
 ## 1. Security invariants
@@ -22,7 +24,7 @@ Security here is not a checklist bolted on at the end. The product's promise is 
 | SEC-07 | Staff actions are audited, and audit rows are immutable | DB trigger |
 | SEC-08 | Production secrets live in environment files (`600`) or the CI secret store, never in git | process |
 | SEC-09 | A revoked session stops working within one access-token lifetime (≤ 15 min) or immediately via the denylist | auth |
-| SEC-10 | Deleting an account removes or anonymizes personal data within 30 days, except legally retained financial records | retention job |
+| SEC-10 | Deleting an account removes or anonymizes personal data within 30 days of request (T0 + 30 — `RD-043`), except legally retained financial records (`FIN-01`, 5 years, pseudonymous ID — `RD-043`); backups are purged no later than T0 + 35 days (`RD-043`); legal holds (`LEG-06`) suspend completion and are visible to the owner | retention job |
 
 ---
 
@@ -144,7 +146,7 @@ allow = authenticated
 | **Secret** | passwords (hash), refresh hashes, TOTP secrets, device key hashes, JWT private key | DB/app secret store | auth service only | account life |
 | **Sensitive personal** | custom ID, display name, bio, avatar, township, dating profile | app DB | user + staff with reason | account life |
 | **Content** | posts, comments, messages, media | app DB + R2 | participants/public per product | until delete/retention |
-| **Financial** | orders, ledger entries, receipts | DB | finance/owner | 5 years |
+| **Financial** | orders, ledger entries, receipts | DB | finance/owner | 5 years (`FIN-01`; `RD-043`; post-v1 scope — `RD-027` / README §6 C-03) |
 | **Operational** | IP hash, UA hash, request IDs, logs | DB/logs | on-call | 30–90 days |
 | **Analytics** | pseudonymous events, counts | DB/warehouse | owner | 25 months |
 
@@ -296,10 +298,12 @@ Priority:
 
 - In-app: Settings → Account → Delete account.
 - Web: `https://nexus.mm/delete-account` (store requirement) with the same flow.
-- 30-day grace; cancel anytime before completion.
+- Grace runs T0 → T0 + 30 (T0 = deletion request); cancel anytime before completion; no further 30-day extension (`RD-043`).
+- Personal data is purged within T0 + 30 days; backups are purged no later than T0 + 35 days (`RD-043`; backup-purge mechanism is a guide-level gap, see Part 03 §15.1).
 - Completion anonymizes the user, deletes OAuth identities, devices, sessions, dating data, likes/comments; posts/messages become `[deleted]`.
-- Financial records retained 5 years with a pseudonymous ID.
-- Legal holds block completion and are visible to the owner.
+- Financial records (`FIN-01`) retained 5 years with a pseudonymous ID (`RD-043`); post-v1 scope under `RD-027` (README §6 C-03).
+- Legal holds (`LEG-06`) block completion and are visible to the owner.
+- No 3-year retention tier: do not build one pending written legal opinion (`O-17`/`LEG-01`–`LEG-03` `PENDING` counsel — `RD-043`).
 
 ### 10.2 Export
 
@@ -309,7 +313,7 @@ Priority:
 
 ### 10.3 Retention summary
 
-See Part 03 §13. Security-relevant points: IP hashes 30 days, logs 30 days (90 for security events), audit 24 months, reports 12 months, financial 5 years.
+See Part 03 §13. Security-relevant points: IP hashes 30 days, logs 30 days (90 for security events), audit 24 months, reports 12 months, financial 5 years. Owner decision `RD-043` (`APPROVED`): personal-data purge within T0 + 30 days, backup purge ≤ T0 + 35 days, `FIN-01` financial records 5 years (pseudonymous ID), `LEG-06` legal hold, no 3-year retention tier. Backup-policy gap noted in Part 03 §15.1; the `DC-05`/`DC-10` retention-matrix conflicts remain recorded in `docs/production-guide/README.md`.
 
 ---
 
@@ -501,7 +505,7 @@ The published policy must cover, in plain Myanmar and English:
 2. What we do **not** collect: raw GPS, contacts, precise profile location. Township-only profile/content (`[O]-02`); Nearby Discovery uses device location only with consent per `[O]-08`/`RD-032` (README §6 C-05).
 3. Why (provide the service, safety, payments, abuse prevention).
 4. Sharing (hosting, CDN, push, moderation vendor; no sale of personal data).
-5. Retention and deletion (30-day deletion, financial records 5 years).
+5. Retention and deletion (personal-data purge within T0 + 30 days of request, backups no later than T0 + 35 days, financial records 5 years with a pseudonymous ID — `RD-043`; legal holds suspend completion).
 6. Security measures (encryption, access control).
 7. Children (app 13+, Dating 18+).
 8. Contact and complaint path.
@@ -530,6 +534,7 @@ Store forms must match the policy and the actual manifest:
 - [ ] Admin MFA enforced; Cloudflare Access verified.
 - [ ] Audit rows exist for every staff mutation in the test run.
 - [ ] Backup restore drill passed within the last 30 days.
+- [ ] Retention checks cover `RD-043`: personal data purged within T0 + 30 days, backups purged no later than T0 + 35 days, `FIN-01` financial records kept 5 years (pseudonymous ID), legal holds (`LEG-06`) block completion, and no 3-year retention tier exists.
 - [ ] Pentest critical/high closed (S4).
 - [ ] Privacy policy live and linked in-app and in stores.
 - [ ] Incident contact and escalation doc printed/shared with the on-call.

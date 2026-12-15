@@ -323,7 +323,7 @@ The outbox publisher emits `user.suspended` only after `COMMIT`; no notification
 | NFR-08 | RTO | ≤ 60 min | Restore drill |
 | NFR-09 | Media upload success | ≥ 99% | Metrics |
 | NFR-10 | Moderation first response | ≤ 4 h (P1), ≤ 24 h (P2) | Dashboard SLA timer |
-| NFR-11 | Data deletion completion | ≤ 30 days | Job audit |
+| NFR-11 | Data deletion completion | ≤ 30 days (T0 + 30 — `RD-043`; backups ≤ T0 + 35) | Job audit |
 | NFR-12 | Accessibility | WCAG 2.1 AA for core flows | Manual + automated checks |
 | NFR-13 | Localization | 100% of UI strings in ARB, my/en parity | CI check |
 | NFR-14 | Security | No high/critical findings at launch | Pentest report |

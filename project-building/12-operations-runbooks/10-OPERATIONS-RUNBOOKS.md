@@ -794,6 +794,8 @@ $PG -c "copy (select * from ops.audit_log where created_at > now()-interval '24 
 
 **Trigger:** In-app deletion, email request, or support ticket. Legally the clock starts at receipt.
 
+**Canonical periods (`RD-043`, `APPROVED`):** T0 = deletion request; personal data purged within T0 + 30 days (grace T0 → T0 + 30, cancel allowed, no further 30-day extension); backups purged no later than T0 + 35 days; `FIN-01` financial records kept 5 years with a pseudonymous ID (post-v1 scope under `RD-027`); `LEG-06` legal hold blocks completion and is visible to the owner; **no 3-year retention tier**. The per-subject backup-purge mechanism is a guide-level gap (Part 03 §15.1) — do not claim it from the draft backup policy.
+
 **Procedure**
 
 ```bash
@@ -810,7 +812,7 @@ $PG -c "update identity.sessions set revoked_at=now(), revoke_reason='deletion'
 At execution time (worker job, daily):
 
 - Anonymize or delete according to Part 08 §retention: profile, posts (delete or tombstone per policy), messages (delete content, keep thread shell if the other party needs continuity? — follow the signed policy), media objects in R2 (delete), dating profile/photos (delete).
-- Keep ledger entries (financial records) and moderation/audit records required by law, detached from the person where possible (pseudonymized).
+- Keep ledger entries (financial records, `FIN-01` 5 years) and moderation/audit records required by law, detached from the person where possible (pseudonymized).
 - Write the completion row: `deleted_at`, counts purged, and the legal basis retained.
 
 **Verify** — login with the account fails with `account.deleted`, search by custom ID returns nothing, R2 objects gone, retention report updated.
