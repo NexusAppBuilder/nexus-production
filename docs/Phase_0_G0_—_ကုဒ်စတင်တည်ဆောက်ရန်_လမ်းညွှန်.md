@@ -49,7 +49,7 @@ G0 ပိတ်ပြီးမှသာ Phase 1 (identity) ကို စတင�
 | CI run `49642488140` | repo `cmasoftwarecom-cell/Nexus` တွင် ရှိသည် — workflow `verify`, conclusion `success`, headSha `aacdcce…` (gh verified); ဤ repo ၏ Actions တွင် HTTP 404 |
 | "PR #1 draft — `docs/rules-v1`" | ဤ repo ၏ PR #1 သည် `ci/g0-supply-chain` (`MERGED`) — မကိုက်ညီပါ |
 | Evidence row 1/2/4/5 (`PASS`) | အခြား repo snapshot အတွက် **provenance သာ** — ဤ repo ၏ tracked tree တွင် `backend/`, `scripts/backup-restore-drill.sh`, `.github/workflows/verify.yml`, `.gitleaks.toml` မရှိသဖြင့် ဤ repo ၏ ဂိတ်အထောက်အထားအဖြစ် မမှတ်ရ (`GOV-09`) |
-| Evidence row 3, 6 | `OPEN` — Docker host / staging host မရှိသေးပါ |
+| Evidence row 3, 6 | evidence record အရ `OPEN` (Docker host / staging host မရှိသေးဟု ဆို) — ဤ repo တွင် `docker-compose.dev.yml`/staging artifact မရှိသဖြင့် ဤ repo ၌ သီးခြား စစ်ဆေးထားခြင်း မရှိပါ (`[H]` unverified) |
 | Evidence row 7 | `OPEN`/unverified — ဤ repo ၌ protection/rulesets API သည် HTTP 403 (plan limitation: "Upgrade to GitHub Pro or make this repository public") ပြန်သည်; ဖိုင်ပါ `404 Branch not protected`/`[]` နှင့် မတူပါ |
 | Local secret scan "23 commits" | ထို snapshot အတွက်သာ — ဤ repo တွင် commits 43 at `7128610` (41 at `9ff8e45`; 2026-12-16); ဤ repo အတွက် gitleaks output မှတ်ထားခြင်း မရှိပါ |
 | ဂိတ်အခြေအနေ | **G0 မပိတ်သေးပါ။** Row တစ်ခု ပိတ်မည်ဆိုလျှင် ဤ repo ၏ လက်ရှိ SHA ပေါ်တွင် ပြန်လည် run ပြီး commit SHA + CI run URL + artifact ကို ဤ repo အတွင်း မှတ်ရမည်; sign-off ကို Engineering/Product/Owner ကိုယ်တိုင် ဖြည့်ရမည် (`GOV-04`) |
@@ -195,8 +195,8 @@ G0 ပိတ်သောအခါ `EXECUTION-PLAN.md` နှင့် `SESSION-S
 | `Makefile` | `up/down/status/psql/roles/migrate/migrate-fresh/test/open-items` (`PROPOSED`) | မတွေ့ရ — `[H]` unverified |
 | `.github/workflows/verify.yml` | `docs`+`security` အမြဲ၊ ကုဒ် job များ guard ဖြင့် (`PROPOSED`) | မတွေ့ရ — `[H]` unverified |
 | `docs/production-guide/evidence/G0.md` | ဂိတ်အထောက်အထား ဇယား (`PROPOSED`; `13-QA-RELEASE-GATES.md:471` က ဤလမ်းကြောင်းကို ဖော်ပြသည်) | မတွေ့ရ (`docs/production-guide/` ၌ `README.md` သာ) |
-| `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` | guide-local evidence record (canonical-aligned 2026-12-16; `PROPOSED`) — §1.1 verified findings ပါ | tracked (PR #5, `7128610`); row 1/2/4/5 သည် အခြား repo snapshot ၏ provenance သာ |
 | `.gitleaks.toml` | default rule များ + API ဥပမာ string နှစ်ခုအတွက် ကျဉ်းမြောင်းသော allowlist (`PROPOSED`) | မတွေ့ရ — `[H]` unverified |
+| `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` | guide-local evidence record (canonical-aligned 2026-12-16; `PROPOSED`) — §1.1 verified findings ပါ | tracked (PR #5, `7128610`); row 1/2/4/5 သည် အခြား repo snapshot ၏ provenance သာ |
 
 ## 12. မလုပ်ရမည့်အရာများ
 
