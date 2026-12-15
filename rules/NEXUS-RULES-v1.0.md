@@ -3,13 +3,18 @@
 **Rules ID:** `NEXUS-RULES-v1.0`
 **Parent baseline:** `NEXUS-BASELINE-v1.0` (Revision 3)
 **Normative sources:** `AGENTS.md` (owner-controlled, 2026-12-05) · `docs/production-guide/13-QA-RELEASE-GATES.md` · `NEXUS-BASELINE-v1.0` §§3–15
-**Status:** `FROZEN`
+**Status:** `DERIVED EXTRACT — APPENDIX (non-normative)`
+**Canonical rules:** `rules/RULES.md` + `rules/00-program-index.md` … `rules/06-repository-protection.md`
 **Date:** 2026-12-15
 **Owner:** Nexus Platform — Engineering
 **Applies to:** every commit, PR, migration, CI job, release and agent session in `NexusAppBuilder/nexus-production`
 
+> **STATUS — DERIVED EXTRACT / APPENDIX.** The canonical repository rules are `rules/RULES.md` and `rules/00-program-index.md` … `rules/06-repository-protection.md`. This file is a **derived index** of the baseline (rule IDs `R-<AREA>-<NNN>`, mapped to `BL-*` lines) kept for lookup. Where this file and the canonical files differ, **the canonical files win** — report the mismatch, never resolve it silently.
+>
+> **Topic → canonical file.** program → `00-program-index.md` · governance → `01-project-governance.md` · architecture → `02-architecture.md` · performance → `03-performance-engineering.md` · security/privacy → `04-security-privacy.md` · testing/release → `05-testing-release.md` · repository protection → `06-repository-protection.md`
+>
 > **What this is.** The short, checkable form of the baseline: every rule has an ID, a MUST / MUST NOT, its source, and where it is enforced.
-> **What it is not.** A replacement for `AGENTS.md` or the baseline. If this file and `AGENTS.md` / `NEXUS-BASELINE-v1.0` disagree, **the baseline + AGENTS.md win** — report the mismatch (§17), never resolve it silently.
+> **What it is not.** A replacement for `AGENTS.md`, the canonical rules, or the baseline.
 
 ---
 
