@@ -3,7 +3,7 @@
 **Map ID:** `NEXUS-RULES-APPENDIX-MAP-v1.4`
 **Appendix:** `rules/NEXUS-RULES-v1.0.md` (derived extract, non-normative — 194 `R-*` rules)
 **Canonical (read in full, hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK):** `RULES.md` v0.2 · `00-program-index.md` v0.1 · `01-project-governance.md` v0.1 · `02-architecture.md` v0.1 · `03-performance-engineering.md` v0.1 · `04-security-privacy.md` v0.1 · `05-testing-release.md` v0.1 · `06-repository-protection.md` v0.1 — **all `PROPOSED`** (in force as working rules; owner ratification pending)
-**Baseline in scope:** root `NEXUS-BASELINE-v1.0.md` **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state until a corrected Rev 5 is issued). `rules/NEXUS-BASELINE-v1.0.md` (Rev 5 draft, `fc013ded…`) is untracked and **not adopted** — see §7.3.
+**Baseline in scope:** root `NEXUS-BASELINE-v1.0.md` **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state until a corrected Rev 5 is issued). `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` (Rev 5 draft, `fc013ded…`, archived `[H]` at `d46365f`, bytes unchanged) is **not adopted** — see §7.3.
 **Status:** `PROPOSED`
 **Date:** 2026-12-15
 
@@ -250,7 +250,7 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 
 - **Corpus is readable** — `Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md`, `Baseline/IDENTITY-TECH-SUMMARY.md` are tracked in the repo. `BL-GAP-009` is **not** "verbatim `[GAP]`"; baseline §4 must be re-derived with line references.
 - **Repository is readable** (owner working tree / SSH). `BL-GAP-014` ("repo unreadable") is a sandbox-session limitation only, not a repo fact.
-- **Rev 4 vs Rev 5** — root `NEXUS-BASELINE-v1.0.md` is **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state — identity from `AGENTS.md`, `C-01`/`C-03` marked `OPEN`). `rules/NEXUS-BASELINE-v1.0.md` (Rev 5 draft, `fc013ded…`) is **untracked and not adopted**; it uses the wrong `[O]` mapping and the non-existent `[O]-08` — do not commit it as-is. Rev 4 stays the tracked baseline of record only until a corrected Rev 5 is issued.
+- **Rev 4 vs Rev 5** — root `NEXUS-BASELINE-v1.0.md` is **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state — identity from `AGENTS.md`, `C-01`/`C-03` marked `OPEN`). The Rev 5 draft (`fc013ded…`, formerly untracked `rules/NEXUS-BASELINE-v1.0.md`) is **not adopted**; it was archived unadopted as `[H]` to `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` (commit `d46365f`, `REPO-14`; owner instruction 2026-12-15, bytes unchanged). It uses the wrong `[O]` mapping and the non-existent `[O]-08` — do not cite. Rev 4 stays the tracked baseline of record only until a corrected Rev 5 is issued.
 - **Owner-stated precedence** (Owner decision > Owner corpus > program rules 00–06 `PROPOSED` > R2 proposals > code) was stated in chat 2026-12-15 with no record ID/date yet → cite as "owner statement 2026-12-15 — record pending"; not `APPROVED` (`GOV-02`).
 
 ### 7.4 Open list after reconcile

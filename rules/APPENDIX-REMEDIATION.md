@@ -34,7 +34,7 @@
 |---|---|---|
 | root `NEXUS-RULES-APPENDIX-MAP.md` | **removed** (was untracked stale v1.3 copy `06fae807…`; no longer present) | done per owner instruction; `rules/` copy kept |
 | `rules/NEXUS-RULES-APPENDIX-MAP.md` | tracked, **v1.4** (`e064431d…`), committed `9340b03` | no further action; §7 controls over §1–§6 |
-| `rules/NEXUS-BASELINE-v1.0.md` | untracked Rev 5 draft (`fc013ded…`) | **do not commit as-is** — wrong `[O]-05/-06/-07` mapping + non-existent `[O]-08` (OTP/SMS) + false corpus-readability claims; keep aside until a corrected Rev 5 is issued, or archive/remove on owner instruction |
+| `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` | Rev 5 draft (`fc013ded…`), **archived unadopted** `[H]` at `d46365f` (was untracked `rules/NEXUS-BASELINE-v1.0.md`; bytes unchanged, moved on owner instruction 2026-12-15) | not adopted; do not cite — wrong `[O]-05/-06/-07` mapping + non-existent `[O]-08` (OTP/SMS) + false corpus-readability claims; superseded by a corrected Rev 5 when issued |
 | root `NEXUS-BASELINE-v1.0.md` | tracked Rev 4 (`2eff379d…`), `PROPOSED` — **not ratified**, §4/§8.1/§15.2 still pre-`[O]` | remains the baseline of record until a corrected Rev 5 is issued |
 | `rules/NEXUS-RULES-v1.0.md` | tracked, modified — pointer line 15 → `MAP-C01…C18` / map v1.4 (row 2) | remaining rows of §1 open; recommend archive as `[H]` per §1 |
 | `rules/APPENDIX-REMEDIATION.md` | this file, tracked (committed same day) | register only |
