@@ -12,6 +12,7 @@
 > **STATUS — DERIVED EXTRACT / APPENDIX.** The canonical repository rules are `rules/RULES.md` and `rules/00-program-index.md` … `rules/06-repository-protection.md`. This file is a **derived index** of the baseline (rule IDs `R-<AREA>-<NNN>`, mapped to `BL-*` lines) kept for lookup. Where this file and the canonical files differ, **the canonical files win** — report the mismatch, never resolve it silently.
 >
 > **Topic → canonical file.** program → `00-program-index.md` · governance → `01-project-governance.md` · architecture → `02-architecture.md` · performance → `03-performance-engineering.md` · security/privacy → `04-security-privacy.md` · testing/release → `05-testing-release.md` · repository protection → `06-repository-protection.md`
+> **Map + conflicts:** `rules/NEXUS-RULES-APPENDIX-MAP.md` — appendix group → canonical file, and the Rev 3 vs `RULES.md` v0.2 conflict register (MAP-C01…C18; map v1.4). Read it before citing any `R-*` ID.
 >
 > **What this is.** The short, checkable form of the baseline: every rule has an ID, a MUST / MUST NOT, its source, and where it is enforced.
 > **What it is not.** A replacement for `AGENTS.md`, the canonical rules, or the baseline.
