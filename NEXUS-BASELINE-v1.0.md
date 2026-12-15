@@ -1,14 +1,17 @@
-# NEXUS-BASELINE-v1.0 — Frozen Engineering Baseline (Revision 3)
+# NEXUS-BASELINE-v1.0 — Engineering Baseline (Revision 4)
 
 **Baseline ID:** `NEXUS-BASELINE-v1.0`
-**Revision:** 3 — bound to target repository `NexusAppBuilder/nexus-production`, with the authoritative spec texts attached
+**Revision:** 4 — aligned to the NEXUS program rules (`rules/RULES.md` v0.2 + `00`–`06`); bound to target repository `NexusAppBuilder/nexus-production`
 **Target repository:** `https://github.com/NexusAppBuilder/nexus-production.git`
-**Status:** `FROZEN` (ratification pending — see §20)
+**Status:** `PROPOSED` — subordinate to the program rules; owner ratification pending (§20). Per-claim states follow `RULES.md` §4 (`APPROVED` · `PROPOSED` · `PENDING` · `OPEN` · `[GAP]` · `[H]`)
 **Effective date:** 2026-12-15
 **Owner:** Nexus Platform — Engineering
-**Program:** NEXUS Production Upgrade — Global Production Engineering Program
-**Priority:** Performance First · **Platforms:** Android + iOS (program header) · **Quality target:** Global Grade · **Release strategy:** Staged Production
+**Program:** NEXUS Global Production Engineering Program
+**Priority:** Performance First · **Platforms:** Android + iOS (both in scope; Android ships first — `00` Program Direction) · **Quality target:** Global Grade · **Release strategy:** Staged Production
+
 **Primary objective:** Build a fast, smooth, reliable, secure and commercially scalable Nexus platform **without sacrificing the existing product design and functionality.**
+
+**Authority (Rev 4).** This baseline is subordinate to the NEXUS program rules: `rules/RULES.md` v0.2 + `rules/00-program-index.md` … `rules/06-repository-protection.md` (all `PROPOSED`; read and hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK). Precedence (`RULES.md` §3, six layers): owner written decision > program rules > NEXUS baseline v2.0 > owner source corpus > technical guide proposals (R2 numbered guide including `AGENTS.md`, blueprints, prototype) > repository code (evidence only). Where this file disagrees with the program rules, the program rules win; the conflict is recorded in `rules/NEXUS-RULES-APPENDIX-MAP.md` (MAP-C01…C18).
 
 **Evidence snapshots used:**
 
@@ -18,7 +21,7 @@
 | S2 | Spec repository `NexusAppBuilder/Nexus-Platform-9a304783` @ `691f456` **fetched live** — `AGENTS.md` (615 lines), `00-INDEX.md`, `02-DEVELOPMENT.md`, `13-QA-RELEASE-GATES.md`, `15-LAUNCH-POSTLAUNCH.md`, `Nexus Production Upgrade Plan — Premium Android.md`, `README.md` | 2026-12-15 |
 | S3 | **Target repo `NexusAppBuilder/nexus-production` — NOT READABLE** (see §1.2.1) | attempted 2026-12-15, 404 |
 
-> **What this document is.** A *baseline* freezes three things: (a) the **as-is state** of the implementation as the latest evidence records it; (b) the **approved contracts** (invariants, decisions, gates, performance budgets) the repository must satisfy; and (c) the **rules of evidence** that decide when "done" is admissible. It governs every PR, migration, CI job and release of the **target repository**.
+> **What this document is.** A *baseline* records three things (each claim carries a canonical state — §0.4.1): (a) the **as-is state** of the implementation as the latest evidence records it; (b) the **contracts** (invariants, decisions, gates, performance budgets) the repository must satisfy — `PROPOSED` unless an owner decision ID makes them `APPROVED`; and (c) the **rules of evidence** that decide when "done" is admissible. It governs every PR, migration, CI job and release of the **target repository**, under the program rules (`RULES.md` + `00`–`06`).
 >
 > **What this document is not.** It does not invent values absent from the sources. Where a value is needed for a gate but missing, it appears in §19 **Gap register** with status `OPEN`.
 >
@@ -74,7 +77,7 @@ Source identifiers are cited as-is and never renumbered: `INV-nn`, `S-nn`, `D-nn
 | **MAY** | Genuinely optional. | None |
 | **OPEN** | Value/decision not present in any approved source; placeholder until resolved (§19/§20). | Gate cannot be declared green |
 
-### 0.4 Status legend
+### 0.4 Measurement-status legend (S1 evidence codes — a sub-column, not a claim state)
 
 | Code | Meaning |
 |---|---|
@@ -84,18 +87,36 @@ Source identifiers are cited as-is and never renumbered: `INV-nn`, `S-nn`, `D-nn
 | `U` | Unverified — code path exists but the enforcement point could not be confirmed |
 | `M` | Missing — no implementation found |
 | `V` | Violated — implementation contradicts a normative rule |
-| `UNMEASURED` | A target exists and is frozen, but no measurement has been recorded |
+| `UNMEASURED` | A target exists but no measurement has been recorded (`PERF-15`: never PASS without an artifact) |
 
 > Status columns are as recorded in S1 (2026-12-09). No row is `RV` without an executed command in §12.6. **No CI run exists for the R1 tree.**
+
+### 0.4.1 Canonical claim states (`RULES.md` §4, `00` "Decision states")
+
+Every claim in this baseline carries exactly one canonical state. The S1 codes in §0.4 (`RV`, `IS`, `P`, `U`, `M`, `V`) are **measurement codes** recorded per row; they are not claim states. The word "frozen" used descriptively in older headings (e.g. §3) is superseded terminology: the claim's state is the one in §20.1 (`PROPOSED` until the owner ratifies).
+
+| State | Meaning | May an agent act on it? |
+|---|---|---|
+| `APPROVED` | Owner ratified, in writing (name the decision ID) | Yes |
+| `PROPOSED` | Written recommendation, not ratified | **No** — behind a flag or not at all |
+| `PENDING` | Owner asked to decide; decision not received | No |
+| `OPEN` | Two sources disagree; a conflict record exists | No |
+| `[GAP]` | Source does not exist | **No — never invent** |
+| `[H]` | Historical / superseded | No — reference only |
+
+**Aliases** (`RULES.md` §4.1, display only): `[O]` → `APPROVED` · `[Q]` → `PENDING`/`OPEN` · `[P]` → `PROPOSED` · `[H]` → `[H]` · `[GAP]` → `[GAP]`. If an alias and a canonical state disagree in the same sentence, the **more restrictive** wins (`[Q]` beats `[O]`; `[GAP]` beats everything). An `[O]` without a named owner decision ID is treated as `PROPOSED`.
+
+**Default state in this baseline:** a claim whose only source is a technical guide proposal (`AGENTS.md`, `docs/production-guide/` Parts 00–15, the upgrade plan, the prototype) is `PROPOSED`. It is `APPROVED` only where an owner decision ID is cited.
 
 ### 0.5 Target-repository binding
 
 | ID | Rule |
 |---|---|
 | `BL-REPO-001` | This file is the governing baseline for `https://github.com/NexusAppBuilder/nexus-production.git` and **MUST** be committed at that repository's root as `NEXUS-BASELINE-v1.0.md` (a copy in `docs/` is optional). |
-| `BL-REPO-002` | Every PR in that repository **MUST** state which `BL-*` lines it touches; the §Appendix A checklist is the merge checklist. |
+| `BL-REPO-002` | Every plan or PR in that repository **MUST** state which program rule (01–06) governs each change (`GOV-08`) and which `BL-*` lines it touches; the Appendix A checklist is the merge checklist. |
 | `BL-REPO-003` | The repository layout expected by the specs is `AGENTS.md §5`: `go.work`, `backend/cmd/{bff,social,dating,worker,admin,migrate,seed,vouchers}`, `backend/internal/{auth,identity,feed,posts,chat,media,ledger,market,dating,moderation,outbox,config}`, `backend/migrations/`, `backend/graphql/`, `apps/mobile/`, `apps/dashboard/`, `contracts/`, `deploy/`, `scripts/`, `docs/production-guide/evidence/`, `.github/workflows/`. Any other layout in the target repo is a Phase 0 finding, not a licence to diverge. |
 | `BL-REPO-004` | Because the target repo could not be read (§1.2.1), the "as-is" columns in §§4–12 describe **R1** (`C:\Users\KoMaw\Documents\nexus`) — the only implementation snapshot that exists in evidence. If `nexus-production` already contains code, its first act is a Phase 0 audit (NX-06) against this baseline. |
+| `BL-REPO-005` | This baseline is subordinate to the program rules: `rules/RULES.md` v0.2 + `rules/00`–`06` (all `PROPOSED`, hash-verified 2026-12-15). Where this file disagrees, the program rules win (see §2.1; `rules/NEXUS-RULES-APPENDIX-MAP.md` MAP-C01…C18). |
 
 ---
 
@@ -112,6 +133,7 @@ Source identifiers are cited as-is and never renumbered: `INV-nn`, `S-nn`, `D-nn
 | R2 — specs (worktree snapshot) | `main` @ `691f456` + 14 uncommitted guide edits (as recorded 2026-12-09) |
 | R3 — reports / context package | `main` @ `c7d79fa`; remote = the public `cmasoftwarecom-cell/Nexus` (40 files, scaffolds + reports, **no source**) |
 | CI | **No CI run exists for the R1 tree.** No run ID is associated with the current source state |
+| Program rules (2026-12-15) | `rules/RULES.md` v0.2 + `rules/00`…`06` v0.1 — all `PROPOSED`; `rules/SHA256SUMS` verified 8/8 OK; recorded in §20.4 |
 
 #### 1.2.1 The target repo is not readable — statement of fact
 
@@ -184,7 +206,7 @@ Staged deletions in R1 — **do not unstage, no `git reset`/`restore`/`clean`**:
 |---|---|
 | `BL-INV-001` | **Performance First** — no design may be accepted that trades a §13 budget for convenience; a slower path requires a ratified §17 amendment. |
 | `BL-INV-002` | **No functionality regression** — existing product design and functionality are preserved; the baseline is corrective, not a redesign. |
-| `BL-INV-003` | **Android is the launch platform** (`AGENTS.md §0`, §14) — iOS builds out of scope until the owner reopens them (see `BL-GAP-008` for the program header's "Android + iOS"). |
+| `BL-INV-003` | **Both platforms are in scope; Android ships first** (`GOV-01`; `00` Program Direction). `AGENTS.md §0` "Android-only" is a technical-guide proposal (layer 5) and is superseded — sequencing is `C-03 OPEN` (`BL-GAP-008`). |
 | `BL-INV-004` | **Global Grade** — the §12 gate ladder applies from the first production release, not "later". |
 | `BL-INV-005` | **Staged Production** — staged rollout within G8: e.g. Play 5% → 25% → 100% with 24 h observation each (Part 13 §10.2 sign-off template). |
 | `BL-INV-006` | **Server authority** — tier, cost, balance, privacy, block/report, 18+ gates are enforced server-side; the client is never the enforcement point (`AGENTS.md §4`). |
@@ -195,13 +217,30 @@ Staged deletions in R1 — **do not unstage, no `git reset`/`restore`/`clean`**:
 
 ## 2. Normative language, precedence & ID scheme
 
-### 2.1 Precedence order (`AGENTS.md §0` — frozen, top wins)
+### 2.1 Precedence order (`RULES.md` §3 — six layers, higher wins)
 
-1. Explicit instruction in the current task from the owner.
-2. `AGENTS.md` — for build, behaviour and process rules.
-3. `docs/production-guide/` (Parts 00–15) — design detail and rationale.
-4. The actual repository source, contracts and migrations — what exists today (wins on **facts**).
-5. Prototype (`nexus-social-shell-v16.html`) and older spec papers — UX intent only.
+```
+Owner written decision
+  > program rules (RULES.md + 00–06)
+    > NEXUS baseline v2.0
+      > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification)
+        > technical guide proposals (R2 numbered guide incl. AGENTS.md, blueprints, prototype)
+          > repository code
+```
+
+| Layer | What belongs there | In this baseline |
+|---|---|---|
+| 1 | Owner written decision | `D-nnn` in §3.3; older `C-nn` from the bundle |
+| 2 | Program rules — `RULES.md` v0.2 + `00`–`06` (all `PROPOSED`) | governs this file; `GOV-xx`, `ARC-nn`, `PERF-nn`, `SEC-nn`, `REL-nn`, `REPO-nn` |
+| 3 | `NEXUS-BASELINE-v2.0` (cited by `02` §9, `03` §9, `04` §9, `05` §9, `06` §9) | **not present as a current file** → `BL-GAP-021` |
+| 4 | Owner source corpus — Identity v1.2/v1.3, Building Documents v1.0, Location / Nearby, Abuse & Offline-First | not readable in this session (`[GAP]`); identity rulings open → `BL-GAP-009` |
+| 5 | Technical guide proposals — R2 numbered guide 00–16 (incl. `AGENTS.md`), blueprints, prototype | most of §4–§16; therefore `PROPOSED` |
+| 6 | Repository code | evidence of what exists (S1 `as-built` columns); **never** authority for what should be |
+
+- A lower layer **MUST NOT** override a higher one. Repository code is evidence, never authority.
+- Within one layer two sources disagree → the item is `OPEN`, a conflict record is filed, no averaging, no silent pick (`RULES.md` §3).
+- `AGENTS.md §0` precedence (Rev 3 §2.1) is superseded: it placed `AGENTS.md` at layer 2. `AGENTS.md` is a technical guide proposal (layer 5) under the program rules.
+- `00` states "Owner decision > this program > baseline v2.0 > source corpus > repository code" (five layers, no technical-guide layer). `RULES.md` §3 is the fuller text; the difference is filed as a program defect (`BL-GAP-022`). This baseline uses the six-layer form.
 
 | ID | Rule |
 |---|---|
@@ -209,6 +248,13 @@ Staged deletions in R1 — **do not unstage, no `git reset`/`restore`/`clean`**:
 | `BL-CHG-011` | Never silently resolve a conflict — state it, cite both sources, ask for a decision. |
 | `BL-CHG-012` | An `OPEN` decision (e.g. D-021) is not a default; do not proceed on a guess. |
 | `BL-CHG-013` | Never invent endpoints, GraphQL fields, tables, columns, env vars, CLI flags, feature flags or error codes (`AGENTS.md §11`). |
+| `BL-CHG-014` | Every claim carries one canonical state (§0.4.1); a sentence without a state is a defect (`RULES.md` §4). |
+| `BL-CHG-015` | An agent **MUST NOT** promote `PROPOSED` to `APPROVED` (`GOV-04`); an `OPEN` decision **MUST NOT** be used as resolved (`GOV-10`). |
+| `BL-CHG-016` | Two conflicting authorities: report `BLOCKED: decision required — <ID>` (`GOV-05`); do not choose. |
+| `BL-CHG-017` | A conflict record has two outcomes only: an owner decision, or `PENDING` (`01` §6). |
+| `BL-CHG-018` | Missing information is `[GAP]` plus a question — never a plausible value (`GOV-09`). |
+| `BL-CHG-019` | Stop conditions (`00` "Universal stop conditions", `RULES.md` §6): unavailable source · `PENDING`/`OPEN` decision the work depends on · a value to invent · a secret entering repo/log/chat · history rewrite · editing an applied migration or running an unverified one on production · exceeded authorization · PASS without evidence. Nothing else is a valid reason to stop. |
+| `BL-CHG-020` | Commit / PR message format (`RULES.md` §7): `<type>(<area>): <what> [<RULE-ID>] [<decision-or-state>]` — a commit that cites no rule is rejected by review. |
 
 ### 2.2 Source-ID → baseline-ID map
 
@@ -273,7 +319,7 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 | ID | Supersession |
 |---|---|
 | `BL-INV-020` | **Super Dashboard is Flutter Web** in `apps/dashboard` (D-022, owner directive 2026-12-05). The React/Vite/TS stack in Part 07 and the `npm` dashboard commands in the upgrade plan are superseded. **Do not run `npm`, do not create a React app, do not use Playwright.** |
-| `BL-INV-021` | **Android is the launch platform.** iOS builds are out of scope until the owner reopens them. |
+| `BL-INV-021` | **Both platforms are in scope** (`GOV-01`; `00` Program Direction): **Android ships first**; iOS sequencing is `C-03 OPEN`; an iOS deferral is a recorded owner decision, never a default (`01` §3). (`AGENTS.md §0` "Android-only" is a technical-guide proposal, superseded by the program direction.) |
 | `BL-INV-022` | **Backend is Go + PostgreSQL/PostGIS + Redis + R2.** The Firebase/Firestore option (v7 gap report B3) is void (D-004). |
 | `BL-INV-023` | **The HTML prototype is a UX reference.** Never ship it, embed it in a WebView, or port its `localStorage`/DOM logic as production code. |
 | `BL-INV-024` | A ratified decision is frozen; changing one is a class-A amendment (§17). A `PROPOSED` decision is not a mandate until ratified. |
@@ -283,7 +329,7 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 
 ## 4. Identity, onboarding & session baseline
 
-### 4.1 Approved model (normative text)
+### 4.1 Identity model recorded in this baseline — `PROPOSED` (owner ruling `BL-GAP-009` open)
 
 | Rule | Source |
 |---|---|
@@ -294,6 +340,8 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 | Google ID tokens and Apple identity tokens verified server-side (issuer, audience, expiry, signature) | `AGENTS.md §9` |
 | Device key hash binds the session | S-03 |
 | Staff access: separate identity, **argon2id + TOTP**, HttpOnly cookie + CSRF, Cloudflare Access in front | `AGENTS.md §9` |
+
+> **State:** `PROPOSED`. Per `RULES.md` §3 the owner source corpus — Identity v1.2 / Detailed Technical Summary (v1.2 + v1.3) — outranks the technical guide (`AGENTS.md §1/§9`) from which these rows were taken. That corpus is not readable in this session (`[GAP]`), and `02` §9 / `04` §9 cite it as the identity architecture. Nothing in this table is `APPROVED` until the owner rules on `BL-GAP-009`.
 
 ### 4.2 As-built (R1) vs approved
 
@@ -329,6 +377,7 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 | `BL-IDN-030` | Every dating mutation **MUST** be behind a server-verified 18+ gate (INV-12; D-012 self-declaration at launch; D-005 dating isolation/18+). |
 | `BL-IDN-031` | Onboarding **MUST** issue a unique **custom ID** (4–16 chars, lowercase alnum, reserved list rejected); duplicate under concurrency must yield exactly one success and `register.id_taken` for the loser (Part 13 §2.2). |
 | `BL-IDN-032` | Staff/admin identities are separate from user identities (argon2id + TOTP, HttpOnly cookie + CSRF, Cloudflare Access) — never reusable as user login. |
+| `BL-IDN-033` | Conflict with canonical `SEC-02` ("no OTP or SMS authentication path, removed endpoints return not-found"): the as-built email/OTP recovery path (§4.2, `RV` 7/7) and `BL-IDN-010` are recorded, not ratified. State: `OPEN` → `BL-GAP-020`; canonical `SEC-02` wins until the owner decides. |
 
 ---
 
@@ -416,7 +465,7 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 
 ## 8. Client, realtime & dashboard baseline
 
-### 8.1 Target stack (`AGENTS.md §1`)
+### 8.1 Target stack (`AGENTS.md §1` — `PROPOSED`; stack selection `C-01 OPEN`)
 
 | Layer | Technology |
 |---|---|
@@ -427,6 +476,8 @@ A requirement is **met** only when its status is `RV`, or `IS` with a rationale 
 | Data | PostgreSQL 16 + PostGIS 3.4, Redis 7, Cloudflare R2 + CDN |
 | Edge | Nginx, Cloudflare (origin cert, WAF/rate limits), systemd, blue/green deploy |
 | CI/CD | GitHub Actions, GHCR, signed AAB |
+
+> **State:** `PROPOSED`. Stack selection is an owner decision (`C-01 OPEN`, `RULES.md` §9); `ARC-P6` prohibits choosing a stack a pending decision has not settled. This table is the R2 guide's proposal, not an approved selection.
 
 ### 8.2 As-built mobile (R1 `mobile/`, 17 Dart lib files, 5 test files)
 
@@ -639,7 +690,7 @@ bash scripts/check-generated.sh
 
 ## 12. Quality gates & evidence baseline
 
-### 12.1 Gate ladder G0–G8 — **exit criteria** (Part 13 §9.1, frozen)
+### 12.1 Gate ladder G0–G8 — **exit criteria** (Part 13 §9.1 — `PROPOSED`; gate names `PENDING` `O-6`; numeric thresholds `C-04 OPEN`)
 
 | Gate | Theme | Exit criteria (evidence required) | Approver |
 |---|---|---|---|
@@ -659,6 +710,8 @@ bash scripts/check-generated.sh
 | `BL-QA-002` | The upgrade plan's **9-item checklist (G1–G9) is a checklist, not a second gate system** — it maps onto G0–G8; never report "G9 passed". |
 | `BL-QA-003` | A gate can be reopened if a post-release incident reveals a gap (recorded in the same evidence file, with a regression test). |
 | `BL-QA-004` | Dating may remain behind a flag past G8 if moderation staffing is not ready (signed "deferred in writing" note in the G7 evidence file; flag tested at G6). |
+
+> **State (`00` "Gate sequence"):** the sequence Design → Build → Security → Performance → Release → Staged rollout is `APPROVED`; gate **names and numeric thresholds are `PENDING` owner ratification (`C-04`, `O-6`)**. The `G0–G8` names and exit criteria above come from Part 13 (technical guide) and are `PROPOSED`; the mapping of `G0–G8` onto the canonical six-stage sequence is a proposal, not ratified. A gate closes only on evidence that is (a) produced by a command or device run, (b) reproducible, and (c) linked from the gate file (`REL-13`); an unmeasurable target **MUST NOT** be marked PASS (`REL-P2`).
 
 ### 12.2 Gate execution procedure (Part 13 §9.2)
 
@@ -696,9 +749,11 @@ Violations requiring owner action: INV-08/S-02 geo (C-15), S-02 email (C-5), S-0
 - Item / PR:
 - Commit SHA:
 - CI run:
+- Migration version:
 - Commands + result:
 - Tests added:
 - Manual verification:
+- Known issues:
 - Rollback note:
 - Docs updated:
 - Approver / date:
@@ -739,11 +794,11 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 
 ---
 
-## 13. Performance baseline (targets **frozen**; all `UNMEASURED` on the R1 tree)
+## 13. Performance baseline (targets `PROPOSED` — `C-04 OPEN`; all `UNMEASURED` on the R1 tree)
 
-> **Source:** `AGENTS.md §13` and Part 13 §6.1, §3.3, §6.3. The upgrade plan §4.2 notes these are **proposed release targets** — not measured performance of the current app. Status column = measurement state.
+> **Source:** `AGENTS.md §13` and Part 13 §6.1, §3.3, §6.3. The upgrade plan §4.2 notes these are **proposed release targets** — not measured performance of the current app. Status column = measurement state. **Claim state:** `PROPOSED` — `PERF-02`: budget values MUST come from an `APPROVED` decision; the numeric sets conflict (`C-04 OPEN`), so no number here is approved and none may be used as a gate target until the owner ratifies.
 
-### 13.1 Release targets (frozen)
+### 13.1 Release targets (proposed values — `C-04 OPEN`)
 
 | ID | Metric | Release target | Measured? |
 |---|---|---|---|
@@ -781,6 +836,7 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | `BL-PERF-013` | A change to a performance-sensitive path attaches before/after measurements + EXPLAIN for the query. |
 | `BL-PERF-014` | Release targets are stricter than steady-state alert thresholds; both are tracked (Part 13). |
 | `BL-PERF-015` | No number may be quoted as achieved performance until measured; the `UNMEASURED` state is the baseline today. |
+| `BL-PERF-016` | `PERF-02`: a budget value **MUST** come from an `APPROVED` decision — today none is; every §13 number is `PROPOSED`. The measurement obligation (`PERF-01`, `PERF-03`, `PERF-04`, `PERF-15`) is independent of the numbers and remains binding: both platforms (`PERF-04`; `PERF-P7` prohibits deferring iOS measurement), device profiles, artifacts with device/build SHA/date. |
 
 ### 13.4 Accessibility / localization thresholds (Part 13 §3.3)
 
@@ -796,6 +852,8 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 ---
 
 ## 14. Security baseline
+
+> **Rule 04 governs.** The canonical security rules are `rules/04-security-privacy.md` (`SEC-01`…`SEC-20`, `SEC-P1`…`SEC-P8`; `PROPOSED`). This section restates the `AGENTS.md §9` proposal; where the two differ, `04` wins. Recorded conflicts: `SEC-02` (no OTP/SMS authentication path) vs the as-built email/OTP recovery — `BL-GAP-020`; `SEC-12` (attestation as a recorded risk decision: signal vs gate, blast radius, failure behaviour) — confirm the record behind `D-023` (GCP KMS + Play Integrity) exists.
 
 ### 14.1 Rules (normative — `AGENTS.md §9`)
 
@@ -881,15 +939,18 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 
 **Phase 0 deliverables (must exist before any feature code, `AGENTS.md §14`):** `PRODUCTION-AUDIT.md`, `ARCHITECTURE-GAP-ANALYSIS.md`, `IMPLEMENTATION-ROADMAP.md`, `PERFORMANCE-BUDGET.md`, `RELEASE-GATES.md`, `evidence/phase0-baseline.md` — with SHA, commands, raw results, explicit failure list.
 
-### 15.2 Platform scope
+### 15.2 Platform scope (`GOV-01`, `00` Program Direction — direction `APPROVED`; sequencing `C-03 OPEN`)
 
-| Item | Normative (`AGENTS.md §0/§14`) | Program header (Master Plan) |
+| Source | Text | State |
 |---|---|---|
-| Platform | **Android is the launch platform**; iOS builds out of scope until the owner reopens them | "Platforms: Android + iOS" |
+| `00` Program Direction | **Android + iOS** — both in scope; Android ships first | `APPROVED` (program direction, `GOV-01`) |
+| `01` §3 | Both platforms are in scope at decision level; deferral of iOS is a recorded decision, never a default | `APPROVED` |
+| `RULES.md` §9 | Platform sequencing details — owner decision | `C-03 OPEN` |
+| `AGENTS.md §0/§14` | Android is the launch platform; iOS builds out of scope until reopened | `PROPOSED` (technical guide — superseded by the program direction) |
 
 | ID | Requirement |
 |---|---|
-| `BL-REL-001` | Android is the only release target until the owner reopens iOS in writing (`BL-GAP-008`). |
+| `BL-REL-001` | **Android and iOS are both in scope** (`GOV-01`; `00` Program Direction). **Android ships first**; sequencing details are `C-03 OPEN`. An iOS deferral **MUST** be a recorded owner decision, never a default (`01` §3). `PERF-04` / `REL-05`: both platforms measured/tested on devices before a production rollout. |
 | `BL-REL-002` | Release proceeds only through G0 → G8; G8 requires D-021 resolved, store listings approved, staged rollout plan, status page, support macros, privacy policy, go/no-go signed, rollback rehearsed. |
 | `BL-REL-003` | Launch timeline: Part 15 `T−21 → T+30` with go/no-go (text fetched at `15-LAUNCH-POSTLAUNCH.md`). |
 | `BL-REL-004` | **Staged rollout** inside G8: e.g. Play 5% → 25% → 100% with 24 h observation each (Part 13 §10.2); internal testers → limited rollout → monitor crash / API latency / login failure / chat delivery / payment-ledger metrics → raise only if stable; error rate rising → stop rollout and roll back (Upgrade Plan §6.2). |
@@ -909,7 +970,7 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | `BL-OOS-002` | Actual contents of `nexus-production` repository | unreadable → `BL-GAP-018` |
 | `BL-OOS-003` | Pricing catalogue of Part 11 beyond D-008/D-009 values | separate baseline |
 | `BL-OOS-004` | SLO / alert thresholds of Part 10 | separate baseline |
-| `BL-OOS-005` | iOS build and App Store work | out of scope per `AGENTS.md §0` |
+| `BL-OOS-005` | iOS release *sequencing* (timing of App Store work) | both platforms are in scope (`GOV-01`); sequencing `C-03 OPEN` — undecided, not excluded |
 | `BL-OOS-006` | Admin RBAC matrix detail (Part 07 modules) | not built (NX-10) |
 | `BL-OOS-007` | Infrastructure sizing, DR topology, backup policy detail | Part 09/10 not fetched |
 | `BL-OOS-008` | Analytics event catalogue / KPI definitions (Part 12) | not fetched |
@@ -919,6 +980,8 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 ---
 
 ## 17. Change control & re-baseline
+
+> **Program change control also applies** (`RULES.md` §8, `00` "Change control for this program"): a change to any `MUST` line requires owner approval + version bump + changelog; `SHA256SUMS` changes in the same commit as the files it covers; rules are never edited to match an implementation; superseded files are archived, never deleted (`REPO-14`).
 
 ### 17.1 Change classes
 
@@ -1036,6 +1099,10 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | D-1…D-3 | F-1 design options (A/B/C; **A2 recommended**) | **OPEN** | Shapes NX-02 and the rotation blast-radius note |
 | C-1 / C-2 | API contract (REST vs GraphQL BFF) | **OPEN** in the bundle; `AGENTS.md §4` says GraphQL only | Blocks NX-08, NX-10, NX-13 refactors |
 | C-14 | Keep Caddy or move to Nginx | **OPEN** | NX-14 |
+| C-01 | Stack selection | **OPEN** (`RULES.md` §9) | §8.1 is `PROPOSED`; blocks stack-level code (`ARC-P6`) |
+| C-03 | Platform sequencing (Android first; iOS timing) | **OPEN** (`RULES.md` §9) | Both platforms in scope; sequencing undecided |
+| C-04 | Numeric performance targets (conflicting sets) | **OPEN** (`RULES.md` §9; `PERF-02`) | §13 numbers `PROPOSED`; no gate may use them until ratified |
+| O-6 | Gate names and numeric thresholds | **PENDING** (`00`) | §12.1 `G0–G8` labels `PROPOSED` |
 
 ### 19.3 Gap register
 
@@ -1047,9 +1114,9 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | `BL-GAP-004` | F-1 design undecided (D-1…D-3) | Account takeover remains live | Owner decision (NX-02) |
 | `BL-GAP-005` | **No CI run for any current SHA** | S-08, G0 unprovable | NX-11 |
 | `BL-GAP-006` | Only the 7 auth tests have been executed; 51 of 54 matrix rows are not `RV` | G1–G8 unprovable | NX-06 Phase 0 baseline |
-| `BL-GAP-007` | Performance targets are **frozen and known now** (§13), but **no measurement exists** on this tree — every metric `UNMEASURED` | §13 cannot be reported as met | NX-16, on a named physical device |
-| `BL-GAP-008` | **Program header says "Android + iOS"; `AGENTS.md §0` says Android is the launch platform and iOS is out of scope until the owner reopens it** | Platform scope | Owner confirmation in writing; baseline follows AGENTS.md |
-| `BL-GAP-009` | **Cross-bundle conflict:** the Identity System v1.2/v1.3 summary + `02-DEVELOPMENT.md` (previous round) describe a provider-only identity model (Google/Apple/guest, device_hash HMAC, QR transfer 120 s, premium owned by `account_id`, "no phone OTP / no phone-number login", sessions 15 min / 720 h) that contradicts `AGENTS.md §1/§9` (Google/Apple only **no guest**; one phone = one account; EdDSA 15 min / opaque rotating 30 d) and INV-10 / D-010 | Two source families cannot both be the identity baseline | Owner must rule whether Identity v1.2/v1.3 supersedes D-010 / INV-10. Until then this baseline follows AGENTS.md |
+| `BL-GAP-007` | Performance targets in §13 are `PROPOSED` values (`C-04 OPEN` — conflicting numeric sets); **no measurement exists** on this tree — every metric `UNMEASURED` | §13 cannot be reported as met; no budget can be used as a gate target until the owner ratifies the numbers | Owner closes `C-04`; NX-16 on named physical devices, both platforms (`PERF-04`) |
+| `BL-GAP-008` | **Platform direction resolved by `00`/`01`:** Android + iOS both in scope, Android ships first (`GOV-01`); `AGENTS.md §0` (Android-only) is a technical-guide proposal and is superseded | Sequencing only (`C-03 OPEN`) | Owner decides sequencing (`C-03`); baseline follows `00`/`01` |
+| `BL-GAP-009` | **Cross-bundle conflict:** the Identity System v1.2/v1.3 summary + `02-DEVELOPMENT.md` (previous round) describe a provider-only identity model (Google/Apple/guest, device_hash HMAC, QR transfer 120 s, premium owned by `account_id`, "no phone OTP / no phone-number login", sessions 15 min / 720 h) that contradicts `AGENTS.md §1/§9` (Google/Apple only **no guest**; one phone = one account; EdDSA 15 min / opaque rotating 30 d) and INV-10 / D-010 | Two source families cannot both be the identity baseline | Per `RULES.md` §3 the owner corpus outranks `AGENTS.md`; the corpus is not readable in this session (`[GAP]`), so §4 stays `PROPOSED` until the owner rules |
 | `BL-GAP-010` | Applied migration state **unknown** on any shared DB | Migration safety | NX-09 with owner DB access |
 | `BL-GAP-011` | Rotations C-01 JWT, C-02 payment, C-03/C-04 DB open; PAT revoked but present in `.git/config`; NexusHub repo state unknown | Credential exposure | NX-05, owner window |
 | `BL-GAP-012` | `ops` schema absent → no `ops.remote_config` (INV-11) | Dating limits not remote-configurable | NX-09/NX-03 |
@@ -1060,6 +1127,9 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | `BL-GAP-017` | `docs/production-guide/evidence/` absent in R2; historical gate claims (READINESS.md) not re-verified | Historical claims not admissible | NX-06 |
 | `BL-GAP-018` | **Hash drift S2 vs manifest:** public specs repo @ `691f456` holds older AGENTS.md (`88d62b4aa375…`), 02-DEVELOPMENT (`4ea87011b732…`), 13-QA (`d41aebcce792…`) than the 2026-12-09 worktree manifest (`950016dfd910…`, `4d959a6279e8…`, `cdae8b83a9a1…`) | The later worktree edits are not attachable; baseline uses the public text | Owner to commit the worktree versions into the specs repo |
 | `BL-GAP-019` | Part 13 §4 still says dashboard tests use **Playwright**; D-022 / `AGENTS.md §6.5` supersede it (Flutter widget + `integration_test` on Chrome) | Doc drift in an approved part | Amend Part 13 §4 |
+| `BL-GAP-020` | **`SEC-02` vs as-built email/OTP recovery:** `04` says removed auth channels (OTP/SMS/typed codes) MUST stay removed; R1 `handleRecover` email OTP is `RV` (7/7) and `BL-IDN-010` codifies it | Identity: canonical `SEC-02` wins until the owner rules | Record as conflict (`C-xx`); owner decision; then NX-02/NX-07 |
+| `BL-GAP-021` | **"NEXUS baseline v2.0"** is precedence layer 3 (`RULES.md` §3, `00`) but no current file carries that name in the repo listing (v2.0 Rev A…Rev C.5 archived under `Baseline/[H]/`; root `NEXUS-BASELINE-v2.0.md` deleted in `244d9a2`) | Layer-3 authority unresolved | Owner names the file, or the layer is empty (`[GAP]`) |
+| `BL-GAP-022` | **Program documentation discrepancy:** `00` states five precedence layers (no technical-guide layer); `RULES.md` §3 states six | Which precedence text controls | File a program defect (`00` "Change control": contradiction fixed in the index first) |
 
 ### 19.4 What the baseline explicitly does **not** claim
 
@@ -1067,7 +1137,8 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 - It does not claim anything about the contents of `nexus-production` (unreadable).
 - It does not claim the REST API is the target contract.
 - It does not claim any performance number is met — all §13 metrics are `UNMEASURED`.
-- It does not claim iOS is in scope.
+- It does not claim any platform sequencing beyond "Android ships first" — sequencing is `C-03 OPEN` — and it does not claim any §13 number is `APPROVED` (`C-04 OPEN`).
+- It is not authority above the program rules; where it differs from `RULES.md` + `00`–`06`, the program rules win.
 
 ---
 
@@ -1075,13 +1146,13 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 
 ### 20.1 Status of each block
 
-| Block | Status | Blocker |
+| Block | State | Blocker |
 |---|---|---|
-| §1–§3 (declaration, invariants) | **FROZEN — ready to ratify** | acknowledgement of `BL-GAP-008`, `009`, `014` |
-| §4–§10 (identity, privacy, money, domains, data, API) | **FROZEN — ready to ratify** | `BL-GAP-004`, `003`, `010` as accepted exceptions |
-| §11–§12, §15 (build, gates, release) | **FROZEN — ready to ratify** | `BL-GAP-005` |
-| §13 (performance) | **FROZEN — targets known; measurement `UNMEASURED`** | `BL-GAP-007` |
-| §14 (security) | **FROZEN — ready to ratify** | `BL-GAP-002`, `011` as accepted exceptions |
+| §1–§3 (declaration, invariants) | `PROPOSED` — ready for owner ratification | acknowledgement of `BL-GAP-008`, `009`, `014`, `021` |
+| §4–§10 (identity, privacy, money, domains, data, API) | `PROPOSED` — ready for owner ratification | `BL-GAP-004`, `003`, `009`, `010`, `020` as accepted exceptions |
+| §11–§12, §15 (build, gates, release) | `PROPOSED` — gate names `PENDING` (`O-6`), sequencing `C-03 OPEN` | `BL-GAP-005` |
+| §13 (performance) | `PROPOSED` — values `C-04 OPEN`; measurement `UNMEASURED` | `BL-GAP-007` |
+| §14 (security) | `PROPOSED` — ready for owner ratification | `BL-GAP-002`, `011`, `020` as accepted exceptions |
 
 ### 20.2 Sign-off block
 
@@ -1099,6 +1170,7 @@ Stop work and report immediately if: about to violate an invariant or §9; a com
 | v1.0 | 1 | 2026-12-14 | Engineering | Initial freeze — built from the Identity System v1.2/v1.3 summary + Part 02 only (superseded). |
 | v1.0 | 2 | 2026-12-15 | Engineering | Re-based on the 2026-12-09 handoff bundle (18 docs). |
 | v1.0 | 3 | 2026-12-15 | Engineering | **Bound to target repo `NexusAppBuilder/nexus-production` (not readable → `BL-GAP-014`).** Attached the authoritative spec texts from `NexusAppBuilder/Nexus-Platform-9a304783` @ `691f456`: `AGENTS.md` (normative — precedence, invariants, layout, commands, security, DoD, gates, budgets), `13-QA-RELEASE-GATES.md` (G0–G8 exit criteria, test/load/security matrices, evidence templates), `Nexus Production Upgrade Plan` (Phases 0–8, performance budget §4.2), `00-INDEX`, `02-DEVELOPMENT`, `15-LAUNCH`. §13 performance targets now **frozen values** (previously `OPEN`); §12 gates now have exit criteria and approvers; §4/§11/§14 rewritten to AGENTS.md wording (EdDSA 15-min access, opaque rotating 30-day refresh, no guest, custom ID, NEXUS_ secrets, prohibited actions). Real spec supersessions recorded (D-022 Flutter Web / no npm-Playwright; Android-only; no Firebase; prototype = UX only). New gaps: `BL-GAP-014`…`019`. |
+| v1.0 | 4 | 2026-12-15 | Engineering | **Aligned to the NEXUS program rules** (`rules/RULES.md` v0.2 + `00`–`06`, all `PROPOSED`, SHA-256 verified 8/8). §2.1 replaced by the six-layer precedence; canonical claim states + aliases added (§0.4.1); stack §8.1 → `PROPOSED` `C-01 OPEN`; gates §12.1 → `PROPOSED`, names `PENDING` `O-6`; performance §13 → `PROPOSED` `C-04 OPEN`, `BL-PERF-016`; platform §15.2 corrected — Android + iOS in scope, Android ships first, `C-03 OPEN`; identity §4.1 → `PROPOSED` (owner corpus outranks `AGENTS.md`, `BL-GAP-009`), `BL-IDN-033`; `BL-REPO-002` → `GOV-08`; `BL-REPO-005`; `BL-CHG-014`…`020`; gaps `BL-GAP-020`…`022`; evidence template gains `Migration version` + `Known issues` (`REL-13`); Appendix A checklist + glossary updated; all `FROZEN` statuses replaced. |
 
 ### 20.4 Provenance hashes (S2 — verified 2026-12-15)
 
@@ -1114,12 +1186,25 @@ source: github.com/NexusAppBuilder/Nexus-Platform-9a304783 @ 691f456927 (2026-12
 target: github.com/NexusAppBuilder/nexus-production → HTTP 404 (not readable)
 ```
 
+**Program rules read (2026-12-15; `rules/SHA256SUMS` verified 8/8 OK):**
+
+```
+8d131ffb51201ee57cdedccf5f278ac07353f39f889517210b544f25b75ee875  RULES.md
+240083cbafe6d10e7910fc791787998494711ecc240f3d5532910b535b844383  00-program-index.md
+2422e28c40c61e9140926ad2a028aa36289abe677b0957a23593aaa0ba2241a0  01-project-governance.md
+1d35ace377f9356be0a3fb301ee3cf9ea7c9805edddf8c56668ef0b02a82f91b  02-architecture.md
+7e9859912ebefcdd789ed6f6c61ce28b1f0b9c338f55fa5f4fa5a81e8ea56d6b  03-performance-engineering.md
+5f64341be9f1f65ce11c5e923c046e234d20e648ae743eed9a2b9b96b48870a9  04-security-privacy.md
+dbb3f77523db0df74f6d459d256d6775969b630fcd14ff5058109fdba82a7666  05-testing-release.md
+d99e8051d5fd1b23ae0278585755debe80f874ee62f10a5934181bac42f53579  06-repository-protection.md
+```
+
 ---
 
 ## Appendix A — Baseline conformance checklist (paste into a PR)
 
 ```markdown
-### Baseline conformance — NEXUS-BASELINE-v1.0 (Rev 3) · repo NexusAppBuilder/nexus-production
+### Baseline conformance — NEXUS-BASELINE-v1.0 (Rev 4) · repo NexusAppBuilder/nexus-production
 - [ ] No INV-01…INV-12 or S-01…S-08 contradicted (cite BL-INV-xx)
 - [ ] No ratified decision altered (D-001…D-023); D-021 respected (no new IAP UI / store build)
 - [ ] Conflict C-nn touched → reported, not silently resolved
@@ -1133,19 +1218,24 @@ target: github.com/NexusAppBuilder/nexus-production → HTTP 404 (not readable)
 - [ ] Generated code committed; check-generated.sh no diff
 - [ ] Tests at required level executed; evidence/<item>.md filled with SHA + CI run ID
 - [ ] No "done" claim without SHA + CI run; no gate claim without evidence file
-- [ ] Performance-sensitive path: budget check per §13 (targets frozen)
+- [ ] Performance-sensitive path: budget check per §13 (values `PROPOSED` — `C-04 OPEN`; the measurement obligation `PERF-01`/`PERF-15` applies)
 - [ ] Rollback note for schema / infra / money / auth
+- [ ] Every claim carries a canonical state (`APPROVED`/`PROPOSED`/`PENDING`/`OPEN`/`[GAP]`/`[H]`); no `PROPOSED` item implemented without a flag (`GOV-04`, `GOV-10`)
+- [ ] Commit / PR cites the rule (01–06) that governs each change (`GOV-08`) in the `RULES.md` §7 format
+- [ ] Both platforms are in scope; Android ships first; no iOS deferral assumed (`GOV-01`, `C-03 OPEN`)
 ```
 
-## Appendix B — Evidence file template (frozen)
+## Appendix B — Evidence file template
 
 ```markdown
 # evidence/<item-id>.md
 - Item / PR:
 - Commit SHA:
 - CI run:
+- Migration version:
 - Commands + result:
 - Tests added:
+- Known issues:
 - Manual verification:
 - Rollback note:
 - Docs updated:
@@ -1166,12 +1256,13 @@ Naming: `evidence/nx-01.md` … `evidence/nx-16.md`, `evidence/phase0-baseline.m
 | G0–G8 | Release gates (Part 13) — canonical; the upgrade plan's G1–G9 checklist is not a second gate system |
 | Phase 0–8 | Upgrade program phases (Phase 0 = baseline audit) |
 | RV / IS / P / U / M / V | Verification status legend (§0.4) |
-| `UNMEASURED` | Target frozen, no measurement recorded |
+| `UNMEASURED` | Target exists, no measurement recorded (measurement code, not a claim state) |
+| Canonical states | `APPROVED` · `PROPOSED` · `PENDING` · `OPEN` · `[GAP]` · `[H]` — `RULES.md` §4; display aliases `[O]` `[Q]` `[P]` (§0.4.1) |
 | F-1 | Device-auth flaw: login by `device_id` alone |
 | D-021 | Open store-payments decision that blocks G8 |
 | `BLOCKED: source not accessible at a stable SHA` | Required exact answer when the repo cannot be read at a named commit |
-| Baseline | This frozen document — as-is state + approved contracts + evidence rules |
+| Baseline | This document — as-is state + contracts + evidence rules; subordinate to the program rules; every claim carries a canonical state |
 
 ---
 
-**Next:** Owner (1) makes `nexus-production` readable or confirms its state; (2) rules on D-021, C-1/C-2, F-1 (D-1…D-3), C-14; (3) rules on `BL-GAP-008` (iOS) and `BL-GAP-009` (Identity v1.2/v1.3 vs AGENTS.md); (4) commits this file at the target repo root. Then NX-01 → NX-06 Phase 0 baseline → `NEXUS-BASELINE-v1.1`.
+**Next:** Owner (1) ratifies the program rules (`rules/RULES.md` v0.2 + `00`–`06`, all `PROPOSED`); (2) rules on the open items — `D-021`, `C-01`, `C-03`, `C-04`, `O-6`, `C-1/C-2`, `F-1` (`D-1…D-3`), `C-14`, `BL-GAP-009`, `BL-GAP-020`; (3) names the file that is precedence layer 3 (`BL-GAP-021`); (4) makes `nexus-production` readable or confirms its state; (5) commits this Rev 4 at the target repo root. Then NX-01 → NX-06 Phase 0 baseline → `NEXUS-BASELINE-v1.1`.
