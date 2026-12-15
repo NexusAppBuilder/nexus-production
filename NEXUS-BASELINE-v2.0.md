@@ -1,19 +1,20 @@
-# NEXUS-BASELINE-v2.0 — Baseline of Record (Rev C.2)
+# NEXUS-BASELINE-v2.0 — Baseline of Record (Rev D)
 
-**Baseline ID:** `NEXUS-BASELINE-v2.0` · **Revision:** **Rev C.2** · **အခြေအနေ:** `DRAFT` (လက်မှတ် `[O]-01…11` ပြီး၊ `[Q]` ၁၀ ခု ကျန်)
-**အခြေခံ:** Owner ကိုယ်တိုင် ပေးထားသော corpus ဖိုင် ၈ ခု
-**အစားထိုးသည်:** `NEXUS-BASELINE-v1.0.md` (Rev A–E) နှင့် `NEXUS-BASELINE-v2.0.md` (English, ၇၀၇ လိုင်း) — နှစ်ခုလုံး `[H]`
-**နေ့စွဲ:** 2026-12-14 · **အခြေအနေ:** **`DRAFT — Owner အတည်ပြုရန် PENDING`**
+**Baseline ID:** `NEXUS-BASELINE-v2.0` · **Revision:** **Rev D (consolidated)** · **အခြေအနေ:** `DRAFT`
+**အခြေခံ:** Owner ကိုယ်တိုင် ပေးထားသော corpus ဖိုင် ၈ ခု (`Baseline/`)
+**အစားထိုးသည်:** `NEXUS-BASELINE-v1.0.md` (Rev A–E) · `NEXUS-BASELINE-v2.0.md` (English, ၇၀၇ လိုင်း) · Rev C.1–C.8 drafts — အားလုံး `[H]`
+**နေ့စွဲ:** 2026-12-15
 
-> **FROZEN မဟုတ်။** §15 လက်မှတ်ဇယား မပြည့်မချင်း ဤစာရွက်ကို အတည်ပြုပြီးဟု မကိုးကားရ။ အတည်ပြုပြီးမှ `FROZEN` သို့ ပြောင်းမည်။
+> **အခြေအနေ:** `DRAFT` — ဆုံးဖြတ်ချက် `[O]-01…12` လက်မှတ်ပြီး။ `FROZEN` **မဟုတ်** — ဖြေရန် ၈ ခု (`§18`) နှင့် Legal (`§14`, `LEG-01…05`) ကျန်။
+> **Rev D သည် Rev C.1–C.8 ၏ content အားလုံးကို တစ်စာရွက်တည်း ပေါင်းစည်းထားသည်** — အပိုင်း နံပါတ်များကို အစမှ ပြန်စီထားသည်။
 
 ---
 
-## §0. ဖတ်နည်းနှင့် ID စည်းမျဉ်း
+## §1. ဖတ်နည်းနှင့် ID စည်းမျဉ်း
 
 | Prefix | အဓိပ္ပာယ် | ဥပမာ |
 |---|---|---|
-| `D-01…D-16` | **Owner ဆုံးဖြတ်ချက်** (Building Documents §1) | `D-03` logout = session သာ |
+| `D-01…D-16` | **Owner ဆုံးဖြတ်ချက်** (Building Documents §2) | `D-03` logout = session သာ |
 | `RD-xx` | ယခင် recorded decisions (R2 corpus `D-001…D-024`) — အများစု `[H]` | `RD-001` Go |
 | `INV-xx` | ချိုးဖောက်လို့ မရသော စည်းမျဉ်း (မူရင်းမှ ဆင်းသက်သည်) | `INV-01` phone column မရှိ |
 | `UX-xx` | အတည်ပြုပြီး UX စည်းမျဉ်း | `UX-03` carousel |
@@ -25,7 +26,9 @@
 | `[GAP]` | မူရင်းအဓိပ္ပာယ် မရှိ — ဖန်တီး၍ မရ | T-21…T-35 |
 | `[H]` | Historical / superseded — ကိုးကားခွင့် မရ | Build Guide v1.0 Draft |
 
-### §0.1 အခွင့်အာဏာ အဆင့်
+> **`[O]-nn` နှင့် `O-n` ကို ရောနှောလို့ မရ။** `[O]-11` (owner decision — host region) နှင့် `O-11` (open question — applicationId) သည် **မတူညီသော အရာ** ဖြစ်သည်။ ရှာဖွေရာတွင် `[O]-` ကို escape လုပ်ပါ။
+
+### §1.1 အခွင့်အာဏာ အဆင့်
 
 1. **ဤစာရွက်** — Owner လက်မှတ်ပြီးမှ။ လက်မှတ်မပြီးမချင်း `DRAFT`။
 2. **Owner corpus** — အောက်ပါအစီအစဥ်ဖြင့်:
@@ -41,7 +44,7 @@
 
 ---
 
-## §1. Corpus အခြေအနေ
+## §2. Corpus အခြေအနေ
 
 | ဖိုင် | အဆင့် | မှတ်ချက် |
 |---|---|---|
@@ -58,7 +61,7 @@
 
 ---
 
-## §1A. Owner Decisions — SIGNED (`[O]`, KOMAW / Owner, 2026-12-15)
+## §3. Owner Decisions — SIGNED (`[O]`, KOMAW / Owner, 2026-12-15)
 
 | ID | ကိစ္စ | ဆုံးဖြတ်ချက် | လက်မှတ် |
 |---|---|---|---|
@@ -71,8 +74,11 @@
 | `[O]-07` | Store payments (`RD-021`) | **OPEN ဆက်ထား** | ✅ KOMAW (Owner) 2026-12-15 |
 | `[O]-08` | Nearby Discovery (`O-12`, `C-02`) | **ဆက်ထားမည်** — A1–A3 (`INV-18…25`) binding | ✅ KOMAW (Owner) 2026-12-15 |
 | `[O]-09` | Session policy (`O-13`) | access **၁၅ မိနစ်** / refresh **၃၀ ရက်** / absolute **၉၀ ရက်** | ✅ KOMAW (Owner) 2026-12-15 |
-| `[O]-10` | NFR + RTO/RPO (`O-14`, `C-04`) | §10A ဇယားအတိုင်း (p95 300 ms၊ 99.5%၊ RPO 5 min၊ RTO 60 min) | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-10` | NFR + RTO/RPO (`O-14`, `C-04`) | §16 ဇယားအတိုင်း (p95 300 ms၊ 99.5%၊ RPO 5 min၊ RTO 60 min) | ✅ KOMAW (Owner) 2026-12-15 |
 | `[O]-11` | Host region (`O-9`) | **Singapore (`asia-southeast1`)** — Bangkok (`asia-southeast3`) ကို latency option အဖြစ် နောက်ပိုင်း စစ်ဆေးနိုင် | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-12` | iOS attestation (`O-16`) | **Apple App Attest ကို risk signal အဖြစ် ထည့်** — hard gate မဟုတ် (`ATT-01…03`) | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-14` | Device limit (Owner policy 2026-12-15) | **အကောင့်တစ်ခုလျှင် Active Device အများဆုံး ၃ ခု** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-15` | `O-2` / `LEG-03` Deletion & Retention | Personal data purge **≤ T0+30**, backup **≤ T0+35**, **no 3-year tier**, aggregate = not a tier, `FIN-01` 5y + `LEG-06` legal hold kept separate | ✅ KOMAW (Owner) 2026-12-15 |
 
 **ဤ ၁၁ ခုသည် `RULES.md §4.1` အရ `APPROVED` အခြေအနေသို့ ရောက်ပြီ။** `[O]-01…07` ကို Rev B မှ ဆက်ခံပြီး ၂၀၂၆-၁၂-၁၅ တွင် Owner က အတည်ပြုသည်။
 
@@ -80,35 +86,35 @@
 
 **`[O]-05` ရှင်းလင်းချက်:** Play Integrity ကို Risk Signal အဖြစ် သုံးခြင်းသည် **GCP KMS သို့မဟုတ် Play Integrity ကို ဖယ်ရှားခြင်း မဟုတ်ပါ**။ ပြောင်းလဲသည်မှာ **attestation မအောင်မြင်တိုင်း အကောင့်အသစ် ဖွင့်ခြင်းကို အလိုအလျောက် ပိတ်ပင်သည့် hard gate ကိုသာ**။ GCP KMS နှင့် Play Integrity ကို ဆက်သုံးသည်။
 
-**`[O]-11` ရှင်းလင်းချက်:** Singapore ရွေးခြင်းသည် **data residency ကတိ မဟုတ်**။ မြန်မာ Cybersecurity Law သည် ယခု data localization ကို မတောင်းသေးသည် (§9A)၊ သို့သော် ဌာနက သတ်မှတ်ချက် ထုတ်ပြန်လာလျှင် **ပြန်စစ်ရမည်** (`LEG-02`)။
+**`[O]-11` ရှင်းလင်းချက်:** Singapore ရွေးခြင်းသည် **data residency ကတိ မဟုတ်**။ မြန်မာ Cybersecurity Law သည် ယခု data localization ကို မတောင်းသေးသည် (§14)၊ သို့သော် ဌာနက သတ်မှတ်ချက် ထုတ်ပြန်လာလျှင် **ပြန်စစ်ရမည်** (`LEG-02`)။
 
-- **App Attest** — အတည်ပြုထားသည်မှာ **Risk Signal မူဝါဒသာ**။ App Attest ကို provider အဖြစ် သီးခြား အတည်ပြုထားခြင်း မရှိ → **`[Q]`** (`O-16`)။
+- **App Attest** — `[O]-12` (2026-12-15) အရ **risk signal အဖြစ် ထည့်မည်** ဟု အတည်ပြုပြီ။ သို့သော် **hard gate မဟုတ်** (`[O]-04`/`[O]-05` အတိုင်း) → §5။
 - `RD-023` ၏ hard-gate clause ကို superseded အဖြစ် **မှတ်တမ်းတင်**သည် — ယခင် decision ကို တိတ်ဆိတ် မဖျက်ပစ်ရ (`REPO-14`)။
 
 
 ---
 
-## §2. Identity — အတည်ပြု (Authoritative)
+## §4. Identity — အတည်ပြု (Authoritative)
 
 ### §2.1 Invariants
 
 | ID | စည်းမျဉ်း | မူရင်း |
 |---|---|---|
-| `INV-01` | **Phone OTP၊ SMS၊ phone login၊ phone change၊ phone visibility လုံးဝ မရှိ။** `users.phone` အပါအဝင် phone column အားလုံး မရှိ။ | v1.2 §8 |
-| `INV-02` | `/auth/otp/send`, `/auth/otp/verify` → **404**။ SMS provider၊ OTP hash table၊ OTP env/budget အားလုံး ဖယ်။ | v1.2 §8, T-20 |
-| `INV-03` | Login method = **Google**၊ **Apple** (iOS)၊ **Guest** သာ။ | v1.2 §3 |
-| `INV-04` | Email သည် identity မဟုတ်။ **Hide-My-Email relay ကို identity အဖြစ် မသုံး**။ Notification အတွက် လိုအပ်မှသာ သိမ်း။ | v1.2 §3 (line 88) |
+| `INV-01` | **Phone OTP၊ SMS၊ phone login၊ phone change၊ phone visibility လုံးဝ မရှိ။** `users.phone` အပါအဝင် phone column အားလုံး မရှိ။ | v1.2 §12 |
+| `INV-02` | `/auth/otp/send`, `/auth/otp/verify` → **404**။ SMS provider၊ OTP hash table၊ OTP env/budget အားလုံး ဖယ်။ | v1.2 §12, T-20 |
+| `INV-03` | Login method = **Google**၊ **Apple** (iOS)၊ **Guest** သာ။ | v1.2 §6 |
+| `INV-04` | Email သည် identity မဟုတ်။ **Hide-My-Email relay ကို identity အဖြစ် မသုံး**။ Notification အတွက် လိုအပ်မှသာ သိမ်း။ | v1.2 §6 (line 88) |
 | `INV-05` | Identity သုံးလွှာ: **Device binding** / **Provider identity** / **Nexus Account**။ | Summary |
-| `INV-06` | `H = HMAC-SHA256(server_pepper, raw_device_id)`။ Raw D ကို client၊ log၊ analytics၊ API response တွင် မထည့်။ Pepper သည် Secret Manager တွင်သာ၊ rotate ရန် migration plan ရှိရမည်။ | v1.2 §2 (line 27) |
-| `INV-07` | **Device hash သည် pseudonymous sensitive data — ownership proof မဟုတ်။** ၎င်းတစ်ခုတည်းဖြင့် sign-in / "ဒီအကောင့်က ငါ့ဟာ" ကို သက်သေပြ၍ မရ။ Ownership proof = provider `sub` (verified)။ | v1.2 §2, §10 |
-| `INV-08` | ဖုန်း ၁ = active binding ၁ (`device_bindings` PK)။ Provider identity ၁ = အကောင့် ၁ (`auth_identities` PK)။ `UNIQUE(account_id, provider)`။ | v1.2 §2 |
+| `INV-06` | `H = HMAC-SHA256(server_pepper, raw_device_id)`။ Raw D ကို client၊ log၊ analytics၊ API response တွင် မထည့်။ Pepper သည် Secret Manager တွင်သာ၊ rotate ရန် migration plan ရှိရမည်။ | v1.2 §4 (line 27) |
+| `INV-07` | **Device hash သည် pseudonymous sensitive data — ownership proof မဟုတ်။** ၎င်းတစ်ခုတည်းဖြင့် sign-in / "ဒီအကောင့်က ငါ့ဟာ" ကို သက်သေပြ၍ မရ။ Ownership proof = provider `sub` (verified)။ | v1.2 §4, §15 |
+| `INV-08` | ဖုန်း ၁ = active binding ၁ (`device_bindings` PK)။ Provider identity ၁ = အကောင့် ၁ (`auth_identities` PK)။ `UNIQUE(account_id, provider)`။ | v1.2 §4 |
 | `INV-09` | **Logout = session ဖျက်သာ၊ binding မထိ။** | `D-03` |
 | `INV-10` | "အခြား device မှ ထွက်" = session revoke + အခြား binding များ `resume_allowed=false`။ Google/Apple ချိတ်ထားသူသာ ရ။ | `D-04` |
-| `INV-11` | အကောင့်ဖျက် = session revoke + identity/binding ဖြုတ် + **ထိုဖုန်းတွင် အကောင့်အသစ် ၃၀ ရက် ပိတ်**။ ရှိပြီးသား provider အကောင့်ဖြင့် ဝင်ခြင်းကို မထိခိုက်။ | `D-05`, v1.2 §6 |
-| `INV-12` | iOS တွင် Google ပါလျှင် **Sign in with Apple မဖြစ်မနေ**။ | v1.2 §3 |
+| `INV-11` | အကောင့်ဖျက် = session revoke + identity/binding ဖြုတ် + **ထိုဖုန်းတွင် အကောင့်အသစ် ၃၀ ရက် ပိတ်**။ ရှိပြီးသား provider အကောင့်ဖြင့် ဝင်ခြင်းကို မထိခိုက်။ | `D-05`, v1.2 §9 |
+| `INV-12` | iOS တွင် Google ပါလျှင် **Sign in with Apple မဖြစ်မနေ**။ | v1.2 §6 |
 | `INV-13` | Identity ဆုံးဖြတ်ချက်အားလုံး **server-side**။ Flutter client ကို မယုံ။ | v1.2 rule 15 |
-| `INV-14` | **Guest ကန့်သတ်ချက်:** Premium မဝယ်နိုင်၊ link မပို့နိုင်၊ stranger DM မရ၊ sign-out-others မရ၊ **account transfer ကို independent recovery အဖြစ် မသုံးနိုင်ဘဲ ဖုန်းအသစ်တွင် ineligible Guest ရှိလျှင် transfer ပယ်ခံရသည်**။ Guest မှ Google/Apple သို့ ကူးခြင်းသည် **link/upgrade လမ်းကြောင်း** ဖြင့်သာ (အကောင့်အသစ် ဖွင့်ခြင်းမဟုတ်)။ Guest ကို accidental deletion / account switching မှ ကာကွယ်ရမည်။ | v1.2 §12, Summary §2.3, §5.4 |
-| `INV-15` | Cooldown သည် **သက်သေ မဟုတ်၊ friction** သာ။ Factory reset ဖြင့် ကျော်နိုင်သည်။ | v1.2 §6 |
+| `INV-14` | **Guest ကန့်သတ်ချက်:** Premium မဝယ်နိုင်၊ link မပို့နိုင်၊ stranger DM မရ၊ sign-out-others မရ၊ **account transfer ကို independent recovery အဖြစ် မသုံးနိုင်ဘဲ ဖုန်းအသစ်တွင် ineligible Guest ရှိလျှင် transfer ပယ်ခံရသည်**။ Guest မှ Google/Apple သို့ ကူးခြင်းသည် **link/upgrade လမ်းကြောင်း** ဖြင့်သာ (အကောင့်အသစ် ဖွင့်ခြင်းမဟုတ်)။ Guest ကို accidental deletion / account switching မှ ကာကွယ်ရမည်။ | v1.2 §18, Summary §2.3, §5.4 |
+| `INV-15` | Cooldown သည် **သက်သေ မဟုတ်၊ friction** သာ။ Factory reset ဖြင့် ကျော်နိုင်သည်။ | v1.2 §9 |
 | `INV-16` | Abuse log = `device_hash` သာ၊ `account_id` မပါ၊ raw device ID မပါ။ | `D-13` |
 
 ### §2.2 ဇယား ၇ ခု (Summary §4.2)
@@ -142,7 +148,19 @@
 
 ---
 
-## §3. QR Phone Transfer (v1.3) — အတည်ပြု
+## §5. Attestation — `[O]-04` · `[O]-12`
+
+| ID | စည်းမျဉ်း |
+|---|---|
+| `ATT-01` | Android = **Play Integrity**၊ iOS = **App Attest**။ နှစ်ခုလုံး **risk signal** သာ — မအောင်မြင်လျှင် အကောင့်ဖွင့်ခွင့် အလိုအလျောက် ပိတ်ပင်လို့ မရ (`[O]-04`)။ |
+| `ATT-02` | Verify ကို **server-side** လုပ်ရမည်။ Client က "attested" လို့ ပြောတာကို မယုံရ။ Verification key / nonce ကို server က ထုတ်ရမည်။ |
+| `ATT-03` | မအောင်မြင်လျှင် **risk score တင် + rate limit** သာ။ UI တွင် အကြောင်းပြချက် မဖော်ရ (attack surface)။ |
+| `ATT-04` | Android + iOS နှစ်ခုလုံးတွင် တူညီသော risk policy ကို သုံးရမည် — OS အလိုက် ကွဲပြားသော ခွင့်ပြုချက် မရ။ |
+
+
+---
+
+## §6. QR Phone Transfer (v1.3) — အတည်ပြု
 
 | အင်္ဂါရပ် | သတ်မှတ်ချက် |
 |---|---|
@@ -164,7 +182,7 @@
 
 ---
 
-## §4. Premium — အတည်ပြု
+## §7. Premium — အတည်ပြု
 
 | စည်းမျဉ်း | အနှစ်ချုပ် |
 |---|---|
@@ -178,9 +196,9 @@
 
 ---
 
-## §5. Session & Token
+## §8. Session & Token
 
-**မူရင်းတွင် ပြတ်သားသည် (v1.2 §10):**
+**မူရင်းတွင် ပြတ်သားသည် (v1.2 §15):**
 
 | အချက် | သတ်မှတ်ချက် |
 |---|---|
@@ -205,15 +223,15 @@
 
 ---
 
-## §6. Location & Nearby — DECIDED (`C-02`)
+## §9. Location & Nearby — DECIDED (`C-02`)
 
-### §6.1 Personal Profile Location — `[O]-02`
+### §9.1 Personal Profile Location — `[O]-02`
 
 | ID | စည်းမျဉ်း |
 |---|---|
 | `INV-17` | **Township-only** — persistent precise coordinates (lat/lng) ကို မသိမ်းရ၊ profile တွင် မြို့နယ်အဆင့်သာ ပြ။ |
 
-### §6.2 Nearby Discovery — `[O]-08` (2026-12-15, binding)
+### §9.2 Nearby Discovery — `[O]-08` (2026-12-15, binding)
 
 | ID | စည်းမျဉ်း |
 |---|---|
@@ -230,7 +248,7 @@
 
 ---
 
-## §7. Offline-First & Abuse Logging — အတည်ပြု
+## §10. Offline-First & Abuse Logging — အတည်ပြု
 
 | အကြောင်းအရာ | သတ်မှတ်ချက် | မူရင်း |
 |---|---|---|
@@ -245,7 +263,37 @@
 
 ---
 
-## §8. UX — အတည်ပြု
+## §11. Cooldown Policy — `D-12` / `O-3` (`[P]` — အတည်ပြုရန် စောင့်)
+
+**အခြေအနေ:** corpus `CONSOLIDATED-BUILD.md` လိုင်း ၂၁၈ တွင် `D-12` ကို **ဆိုင်းငံ့** ထားသည် ("abuse data ရှိမှ ဆုံးဖြတ်")။ ဤကဏ္ဍသည် ဆိုင်းငံ့မှုကို **မဖျက်ဘဲ** v1 မူဝါဒကို သတ်မှတ်သည်။ `[O]-13` ကို ဤကိစ္စအတွက် ချန်ထားသည် — **၂၀၂၆-၁၂-၁၅ စစ်ဆေးချက်အရ အခြားနေရာတွင် မသုံးရသေး။**
+
+| ID | စည်းမျဉ်း | အဆင့် |
+|---|---|---|
+| `COOL-01` | **v1 = device hash သာ** (ရွေးချယ်စရာ က)။ Provider sub မပါ၊ IP မပါ။ | `[P]` |
+| `COOL-02` | Device hash သိမ်းကာလ **၉၀ ရက်**၊ ကုန်လျှင် aggregated count သို့ ပြောင်း (corpus `ABUSE-OFFLINE.md` လိုင်း ၇)။ | `[P]` |
+| `COOL-03` | Cooldown **၃၀ ရက်**၊ **အကောင့်အသစ် ဖွင့်ခြင်းကိုသာ** ပိတ်။ ရှိပြီးသား Google/Apple အကောင့်ဖြင့် ဝင်ခြင်း မထိခိုက်။ | `[P]` |
+| `COOL-04` | **Factory reset ဖြင့် ကျော်နိုင်သည်** — cooldown သည် friction သာ၊ သက်သေ မဟုတ် (corpus `IDENTITY-DESIGN-GUIDE-v1.2` လိုင်း ၁၀၀)။ | `[P]` |
+| `COOL-05` | **Provider sub ကို ချက်ချင်း မသိမ်းရ။** Delete flow နှင့် `LEG-03` (ဥပဒေဆိုင်ရာ သိမ်းဆည်းမှု) ကို အတူ စစ်ပြီးမှ။ | `[P]` |
+| `COOL-06` | **IP ကို မထည့်ရ။** မြန်မာ CGNAT ကြောင့် သက်ဆိုင်မှုမရှိသူပါ ပိတ်ခံရနိုင်။ | `[P]` |
+| `COOL-07` | **ပြန်လည်သုံးသပ်ရန် trigger:** launch ပြီး **ရက် ၃၀**။ မက်ထရစ် = "ဖျက်ပြီး guest အသစ်ဖွင့်" အကြိမ်ရေ (`ABUSE-OFFLINE` ဇယား)။ | `[P]` |
+| `COOL-08` | `D-12` ၏ **ဆိုင်းငံ့ အခြေအနေကို မဖျက်ရ**။ ရွေးချယ်စရာ ခ/ဂ ကို ဒေတာ + Privacy/Legal review အပေါ် မူတည်ပြီး **နောက်မှ** ဆုံးဖြတ်။ | `[P]` |
+
+### §11.1 Prototype စစ်ဆေးမှု (၂၀၂၆-၁၂-၁၅, `attach/v16.html`)
+
+| တွေ့ရှိချက် | သက်သေ |
+|---|---|
+| Prototype တွင် cooldown ကို **device-scoped UX** အဖြစ် ပြထားသည် ("Cooldown applies only to new accounts on this device") | `data-auth-view="cooldown"` + toast စာသား |
+| `device_hash` / `provider_sub` / `HMAC` သည် client တွင် **မပါ** | ၀ ကြိမ် (မျှော်မှန်းအတိုင်း — server-side ဖြစ်ရမည်) |
+| "30 days" ၉ ကြိမ် ပါသည် — **`COOL-03` နှင့် ကိုက်** | `grep -c` |
+| `MIG_HOURS` ထဲက `cooldown` တန်ဖိုးသည် **နမူနာ (demo) သာ** — သဘောတရားကို သာ အခြေခံရမည်။ ကိန်းဂဏန်းကို requirement အဖြစ် **မယူရ**၊ စည်းမျဉ်းအဖြစ် **မှတ်တမ်းမတင်ရ**။ | `MIG_HOURS` |
+| **`GAP-P1`:** `nexus-v15-production-blueprint.md` တွင် "cooldown" **၀ ကြိမ်** — blueprint သည် identity cooldown ကို လုံးဝ မဖော်ပြ | `grep -c` = 0 |
+
+> `COOL-01…08` သည် **`[P]`** ဖြစ်သည်။ `[O]-13` အဖြစ် အတည်ပြုရန် Owner ၏ ပြတ်သားသော အတည်ပြုချက် လိုသည် — ဤစာရွက်တွင် အလိုအလျောက် `APPROVED` မပြောင်းရ။
+
+
+---
+
+## §12. UX — အတည်ပြု
 
 | ID | စည်းမျဉ်း |
 |---|---|
@@ -266,11 +314,11 @@
 
 ---
 
-## §9. Data Lifecycle
+## §13. Data Lifecycle
 
 | ID | ကိစ္စ | အခြေအနေ |
 |---|---|---|
-| `D-09` | Purge = T0 နှင့် T0+30၊ backup ၃၅ ရက် | ⏳ **Legal `[Q]`** (`O-4`) — အဆိုပြုချက်သာ |
+| `D-09` | Purge = T0+30၊ backup ≤ T0+35 | ✅ `[O]-15` (Owner, 2026-12-15) |
 | `D-10` | Drive backup = client-encrypted၊ key ကို server သို့ မပို့ | ✅ (Drive scope ကျန်) |
 | `D-11` | Report evidence = restricted vault၊ ၃၀ ရက် | ⏳ **Legal hold `[Q]`** ကျန် |
 | `D-12` | Cooldown = device သာ | ⏳ ဆိုင်းငံ့ |
@@ -283,7 +331,42 @@
 
 ---
 
-## §9A. ဥပဒေ သက်ရောက်မှု — မြန်မာ Cybersecurity Law No. 1/2025
+### §13.1 `[O]-15` — O-2 / LEG-03 Personal Data Deletion & Retention
+
+**Owner Decision: Approved** (KOMAW / Owner, 2026-12-15)
+
+1. **Personal Data Deletion**
+   - **T0** = အကောင့်ဖျက်ရန် တောင်းဆိုသည့် အချိန် (deletion request)။
+   - သက်ဆိုင်ရာ Personal Data အားလုံးကို **T0 + 30 days** အတွင်း purge ပြီးစီးရမည်။
+   - Backup ထဲရှိ သက်ဆိုင်ရာ Personal Data ကို **T0 + 35 days** ထက် နောက်မကျဘဲ purge ပြီးစီးရမည်။
+   - Purge job သည် သတ်မှတ် deadline အတွင်း အလိုအလျောက် လုပ်ဆောင်နိုင်ရမည်။
+   - **Grace window:** cancel လုပ်ခွင့်သည် T0 မှ purge ပြီးစီးသည့်အထိ (T0+30) ဖြစ်သည်။ ထို ၃၀ ရက်သည် grace ကာလပင် — **နောက်ထပ် ၃၀ ရက် purge window မထပ်ရ**။ (08-SECURITY-PRIVACY §10.1 "30-day grace; cancel anytime before completion" နှင့် ကိုက်ညီသည်။)
+2. **Three-year Retention**
+   - ယခုအချိန်တွင် သီးခြား **3-year retention tier ကို အကောင်အထည် မဖော်ရ**။ ထိုအတွက် ဒေတာ မသိမ်းရ။
+   - ရှေ့နေက သက်ဆိုင်ရာ Data Category နှင့် မူရင်းဥပဒေအထောက်အထား တင်ပြမှသာ ပြန်လည် သုံးသပ်မည်။
+   - ထိုအတည်ပြုချက် မရမီ 3-year statutory exception ရှိသည်ဟု မယူဆရ။
+3. **Aggregate / Non-PII**
+   - လူတစ်ဦးချင်းကို ပြန်လည်ဖော်ထုတ်၍မရသော Aggregate Data ကို Personal Data Retention Tier အဖြစ် မသတ်မှတ်ရ။
+   - ထို Data အတွက် Personal Data Retention Period သီးခြား မသတ်မှတ်ရ။
+4. **Legal Exception**
+   - `LEG-03` အောက်တွင် 3-year statutory exception ကို ယခုအချိန်တွင် အတည်ပြုထားခြင်း **မရှိ**။
+   - ရှေ့နေ၏ **Written Legal Opinion** မရမီ ထိုသို့သော exception ကို အသစ် မထည့်ရ။
+   - **သို့သော်** ရှိပြီးသား သီးခြားသတ်မှတ်ချက်များကို `LEG-03` နှင့် မရောထွေးရ — `FIN-01` နှင့် `LEG-06` ကို သက်ဆိုင်ရာ Data Category အလိုက် သီးခြား စစ်ဆေးရမည်။ **ဖျက်ပစ်ခြင်း မပြုရ။**
+5. **Implementation**
+   - Data Category ၁၃ ခုကို **Developer Implementation Checklist** အဖြစ်သာ ထိန်းသိမ်းမည် — governance decision အသစ် မဟုတ်။
+   - Category တစ်ခုချင်းစီအတွက် Database Table, Storage Location, Purge Trigger, Deletion Job, Verification Evidence ကို ချိတ်ဆက်မည်။
+   - 3-year retention tier ကို ကြိုတင် တည်ဆောက်ခြင်း မပြုရ။
+
+| ID | ကိစ္စ | ဇာတ်မြစ် |
+|---|---|---|
+| `FIN-01` | **Financial records** (orders, ledger entries, receipts) ကို **၅ နှစ်** သိမ်း၊ pseudonymous ID ဖြင့် | `08-SECURITY-PRIVACY` §10.1, §10.3, `SEC-10` — သီးခြားသတ်မှတ်ချက်၊ `LEG-03` မဟုတ် |
+| `LEG-06` | **Legal hold** ရှိလျှင် deletion completion ကို ရပ်ဆိုင်း၊ owner မြင်နိုင်ရမည် | `08-SECURITY-PRIVACY` §10.1 ("Legal holds block completion and are visible to the owner") |
+
+**Status:** Owner Policy Approved. Legal Exception Review remains conditional on written legal evidence.
+
+---
+
+## §14. ဥပဒေ သက်ရောက်မှု — မြန်မာ Cybersecurity Law No. 1/2025
 
 ပြဋ္ဌာန်း ၂၀၂၅-၀၁-၀၁၊ အာဏာတည် **၂၀၂၅-၀၇-၃၀**။ **မြန်မာ user များသို့ ဝန်ဆောင်မှုပေးသမျှ သက်ရောက်သည် — host ဘယ်မှာထားထ။**
 
@@ -291,7 +374,7 @@
 |---|---|---|---|
 | `LEG-01` | **User ၁၀၀,၀၀၀** ကျော်လျှင် မြန်မာကုမ္ပဏီ အဖြစ် မှတ်ပုံတင်ပြီး **service registration** (၃–၁၀ နှစ်) လိုသည်။ မတင်လျှင် ဒဏ်ငွေ **MMK ၁ ဘီလီယံ (≈ USD ၅၀၀,၀၀၀)** အနည်းဆုံး | **ကြီးမားသည်** — ၁၀၀k မတိုင်ခင် ကြိုတင် စီစဉ်ရမည် | `[Q]` — ရှေ့နေ |
 | `LEG-02` | Data storage device ကို **data classification အလိုက်** ထိန်းရမည်။ အသေးစိတ် **မသတ်မှတ်ရသေး** → နောက်ပိုင်း **localization** ဖြစ်လာနိုင် | `[O]-11` (Singapore) ကို ပြန်စစ်ရနိုင်သည့် trigger | `[Q]` — စောင့်ကြည့် |
-| `LEG-03` | Personal data + usage record ကို ဌာန သတ်မှတ်ချက်အတိုင်း **၃ နှစ်အထိ** သိမ်းရန် | §9 deletion (၃၀ ရက်) နှင့် **ပဋိပက္ခ ဖြစ်နိုင်** — ဘယ်အချက်အလက်ကို ဘယ်ခက် သိမ်းမလဲ ခွဲရမည် | `[Q]` — Legal |
+| `LEG-03` | Personal data + usage record ကို ဌာန သတ်မှတ်ချက်အတိုင်း **၃ နှစ်အထိ** သိမ်းရန် | §13 deletion (၃၀ ရက်) နှင့် **ပဋိပက္ခ ဖြစ်နိုင်** — ဘယ်အချက်အလက်ကို ဘယ်ခက် သိမ်းမလဲ ခွဲရမည် | `[Q]` — Legal |
 | `LEG-04` | VPN **ဝန်ဆောင်မှု ပေးခြင်း** ကို ခွင့်ပြုချက် လိုသည် (သုံးခြင်း မဟုတ်) | သင့် app သည် VPN မဟုတ် → သက်ရောက်မှု မရှိ | ✅ ရှင်းပြီး |
 | `LEG-05` | ဥပဒေတွင် **hosting location** တောင်းဆိုချက် မပါ | မြန်မာ/နိုင်ငံခြား ဘယ်မှာမဆို ထားနိုင် | ✅ ရှင်းပြီး |
 
@@ -300,22 +383,25 @@
 
 ---
 
-## §10. ကွဲလွဲမှု မှတ်တမ်း
+## §15. ကွဲလွဲမှု မှတ်တမ်း
 
 | ID | ကွဲလွဲမှု | အခြေအနေ |
 |---|---|---|
 | `C-01` | **Stack**: NestJS/AWS vs Go/Flutter Web/GCP KMS | **DECIDED** — `[O]-01` |
 | `C-02` | **Location**: `RD-006` township-only vs Location doc geohash-7 | **DECIDED** — `[O]-02` (personal) + `[O]-08` (Nearby) |
 | `C-03` | **Platform**: "Android First" vs iOS ၃ ခလုတ် vs `RD-024` | **DECIDED** — `[O]-03` (Android + iOS, Global) |
-| `C-04` | **NFR / RTO / RPO**: ကိန်းစု ၃ ခု ကွဲ | **DECIDED** — `[O]-10` (§10A) |
+| `C-04` | **NFR / RTO / RPO**: ကိန်းစု ၃ ခု ကွဲ | **DECIDED** — `[O]-10` (§16) |
 | `C-05` | **T-21…T-35** — group ၁၉ ခုသာ | **`[GAP]`** — မဖန်တီးရ (`O-15`) |
 | `C-06` | **Attestation**: risk signal vs hard gate | **DECIDED** — `[O]-04`, `[O]-05` |
 | `C-07` | **`018` migration** အမည် ထပ်နေ | **`[H]`** — repo အသစ်တွင် migration မရှိ |
 | `C-08` | **ID namespace**: `D-01…16` vs `D-001…024` | **DECIDED** — `[O]-06` (`RD-` prefix) |
+| `C-09` | `O-12` Nearby A1–A3 — အခြား register တွင် `[Q]`၊ ဤ baseline တွင် `[O]-08` | **`[C]` — `[O]-08` ကို ကိုင်** |
+| `C-10` | `O-13` Refresh TTL — register တွင် `[Q]`၊ ဤ baseline တွင် `[O]-09` = ၁၅ မိ / ၃၀ ရက် / ၉၀ ရက် | **`[C]` — `[O]-09` ကို ကိုင်** |
+| `C-11` | `O-14` NFR — register တွင် `[P]/[Q]`၊ ဤ baseline တွင် `[O]-10` = §16 ၁၇ မက်ထရစ် | **`[C]` — `[O]-10` ကို ကိုင်** |
 
 ---
 
-## §10A. Performance & Reliability Targets — `[O]-10` (2026-12-15)
+## §16. Performance & Reliability Targets — `[O]-10` (2026-12-15)
 
 ကိန်းစု ၃ ခု ကွဲနေရာမှ တစ်ခုတည်း ရွေးသည်။ **ဤတန်ဖိုးများသည် ပစ်မှတ် (TARGET) ဖြစ်သည်၊ တိုင်းတာပြီး မဟုတ်သေး** — `PERF-15` အရ artifact မရှိဘဲ PASS မသတ်မှတ်ရ။
 
@@ -337,47 +423,49 @@
 | Data | **RPO** | **≤ 5 min** | WAL archiving / PITR |
 | Data | **RTO** | **≤ 60 min** | restore drill |
 | Moderation | first response | P1 **≤ 4 h** / P2 ≤ 24 h | SLA timer |
-| Privacy | deletion completion | **≤ 30 ရက်** | job audit |
+| Privacy | deletion completion (T0 → purge) | **≤ 30 ရက်** | job audit |
+| Privacy | backup purge (T0 → backup) | **≤ 35 ရက်** | backup expiry audit |
 
 **အခြေခံကျကျ ရှင်းလင်းချက်:** 99.5% သည် single-VPS + blue/green အဆင့်အတွက် ရနိုင်သော်လည်း 99.9% မဟုတ်။ HA မရှိဘဲ 99.9% ကတိမပေးရ။ RPO 5 မိနစ်သည် PITR အပေါ် မူတည်သည် — backup မစစ်ဆေးရင် ဤကတိ မတည်ဘူး။
 
 ---
 
-## §11. Test Baseline
+## §17. Test Baseline
 
 | အစု | အခြေအနေ |
 |---|---|
-| **T-1…T-20** (v1.2 §13) | ✅ ရှိ — `Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md` §၁၃ ဇာတ်ကွက်အတိုင်း အတိအကျ။ ဤစာရွက်တွင် ပြန်မရေးပါ |
+| **T-1…T-20** (v1.2 §19) | ✅ ရှိ — `Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md` §၁၃ ဇာတ်ကွက်အတိုင်း အတိအကျ။ ဤစာရွက်တွင် ပြန်မရေးပါ |
 | **T-21…T-35** (v1.3) | **`[GAP]` + `[Q]` (`O-15`)** — နံပါတ်မပါ၊ အဓိပ္ပာယ်လည်း မပါ။ **မဖန်တီးရ။** မူရင်းရလာမှ ထည့်မည် |
 | QR (v1.3 corpus) | expiry / replay / old-device confirm fail / new device guest → reject |
 | **Premium** | **`[P]`/`[Q]`** — `RD-021` OPEN ဖြစ်သောကြောင့် **အတည်ပြုထားသော requirement အဖြစ် မဖော်ပြ**။ `[P]` = receipt server validate / restore / duplicate account / refund / cancel |
 | Identity DoD | T-1…T-20 အားလုံး၊ HMAC hash စစ်၊ Google/Apple token verify၊ privacy policy |
+| **Deletion & Retention** (`[O]-15`) | T0 → purge ≤ T0+30 · backup ≤ T0+35 · financial ၅ နှစ် ကျန် · legal hold ရပ်ဆိုင်း · 3-year tier မရှိ |
 
 ---
 
-## §12. ပွင့်နေသော မေးခွန်း
+## §18. ပွင့်နေသော မေးခွန်း
 
 | ID | မေးခွန်း | အခြေအနေ |
 |---|---|---|
-| `O-1` | Premium restore ↔ ဖုန်းပြောင်းခြင်း ဆက်စပ်မှု | `[Q]` — Product |
-| `O-2` | Data purge ကာလ + evidence ထိန်းသိမ်းမှု | `[Q]` — Legal |
-| `O-3` | Cooldown ကို provider identity အပေါ် ထည့်မလား | `[Q]` — Owner |
-| `O-4` | `D-09` ကာလ ၃ ခု legal အတည်ပြုချက် | `[Q]` — Legal |
-| `O-5` | Location doc O-1…O-7 အတွင်း ကျန်စရာ | `[Q]` — Product + Eng |
-| `O-6` | Store payments (Play Billing / StoreKit / counsel B/C) | `[Q]` — `[O]-07` အရ OPEN ဆက် |
-| `O-7` | T-21…T-35 မူရင်း ရှိမရှိ | `[GAP]` — Owner |
+| `O-1` | Premium restore | `[Q]` — **ကျန်: grace period** (§18.2) |
+| `O-2` | Data purge ကာလ | `[Q]` — **ကျန်: `D-09` legal** (§18.2) |
+| `O-3` | Cooldown ကို provider identity အပေါ် ထည့်မလား (`D-12`) | `[Q]` — **ဆိုင်းငံ့**၊ `[P]-O13` (§11) အတည်ပြုရန် စောင့် |
+| `O-4` | `D-09` ကာလ ၃ ခု | `[Q]` — **ကိန်း ထုတ်ပြီး၊ legal စစ်ရန်** (§18.2) |
+| `O-5` | Location residual | `[Q]` — **ကျန် ၄ ခု** (§18.2) |
+| `O-6` | Store payments | `[Q]` — **ကျန်: billing path** (§18.2) |
+| `O-7` | T-21…T-35 | `[GAP]` — **corpus တွင် မရှိ** (§18.2) |
 | `O-8` | Dashboard runtime | ✅ `[O]-01` |
 | `O-9` | Host region | ✅ **`[O]-11`** — Singapore |
 | `O-10` | iOS ထွက်ရှိချိန် | `[O]-03` အရ scope ပြီး၊ **အစီအစဥ်သာ** ကျန် |
 | `O-11` | `applicationId` ↔ Play Console | `[Q]` — Owner၊ **domain ချိတ်ပြီးမှ** |
 | `O-12` | Nearby Discovery A1–A3 | ✅ `[O]-08` — ဆက်ထားမည် |
 | `O-13` | Session refresh TTL | ✅ `[O]-09` — ၃၀ ရက် / absolute ၉၀ ရက် |
-| `O-14` | NFR + RTO/RPO | ✅ `[O]-10` — §10A |
-| `O-15` | T-21…T-35 scope | `[GAP]` — Owner |
-| `O-16` | App Attest ကို provider အဖြစ် အတည်ပြုမလား | `[Q]` — Owner |
+| `O-14` | NFR + RTO/RPO | ✅ `[O]-10` — §16 |
+| `O-15` | T-21…T-35 scope | `[GAP]` — **`O-7` နှင့် တူညီသည်**၊ ပေါင်းစည်းထား |
+| `O-16` | App Attest ကို provider အဖြစ် အတည်ပြုမလား | ✅ **`[O]-12`** — ထည့်မည် (risk signal) |
 | `O-17` | မြန်မာ Cybersecurity Law မှတ်ပုံတင်ခြင်း (`LEG-01`) | `[Q]` — ရှေ့နေ |
 
-### §12A. `applicationId` ဆိုင်ရာ စည်းမျဉ်း (`O-11`)
+### §18.1 `applicationId` ဆိုင်ရာ စည်းမျဉ်း (`O-11`)
 
 **Domain ချိတ်ဆက်မှု မလိုအပ်ပါ** — Google သည် package name အတွက် domain ပိုင်ဆိုင်မှု မစစ်ပါ။ လိုအပ်သည်မှာ **ကမ္ဘာ့အဆင့် uniqueness** နှင့် **developer identity verification** သာ။ [Registering Play package names](https://support.google.com/googleplay/android-developer/answer/16984799?hl=en)
 
@@ -390,7 +478,25 @@
 
 ---
 
-## §13. Repository အခြေအနေ (2026-12-15 10:54)
+### §18.2 Corpus Reconciliation — ဖြေပြီးသားကို ပြန်မမေးရ
+
+**မူဝါဒ:** အောက်ပါ ၆ ခုကို **အစမှ ပြန်မေးမည် မဟုတ်**။ Corpus က ဖြေပြီးသားကို အခြေခံပြီး **ကျန်တာသာ** ဖော်ပြသည်။
+
+| ID | Corpus က ဖြေပြီး (အထောက်အထား) | ကျန်တာ (residual) | ဘယ်သူ |
+|---|---|---|---|
+| `O-1` | `D-07` (entitlement = `account_id`၊ receipt ကို server verify)။ `IDENTITY-TECH-SUMMARY.md` §6.5 Restore Purchases။ `CONSOLIDATED-BUILD.md` လိုင်း ၂၃၄ — `appAccountToken` / `obfuscatedAccountId`၊ `UNIQUE (store, store_txn_hash)`၊ "merge မလုပ်"။ လိုင်း ၆၇ — cross-platform Premium **v1 တွင် မပါ** | **Grace period ပြန်ရုပ်သိမ်းခွင့်** တစ်ခုသာ (လိုင်း ၂၃၄ အဆုံးတွင် "ဆုံးဖြတ်ရန် ကျန်") | Product |
+| `O-2` | `D-05` (binding + identity ဖြုတ်၊ ထိုဖုန်းတွင် ၃၀ ရက် ကန့်သတ်)။ §5.2 purge အဆင့်: T0 / T0+30 / backup ≤ 35 ရက်။ `D-11` evidence vault ၃၀ + appeal ၃၀ | `D-09` ကို **Legal အတည်ပြုချက်** သာ | Legal |
+| `O-4` | ကာလ ၃ ခု **မူရင်းမှ ထုတ်ယူပြီး**: ① T0 (ချက်ချင်း) ② T0+30 (hard purge) ③ backup ≤ 35 ရက် — `CONSOLIDATED-BUILD.md` လိုင်း ၂၁ နှင့် ၂၅၁–၂၅၂ | ကိန်း ၃ ခုကို **Legal စစ်** သာ | Legal |
+| `O-5` | `[O]-08` က `LOCATION-NEARBY.md` §12 ကွက် ၁ (geohash vs H3)၊ ၂ (jitter ၁ ပတ်)၊ ၄ (band ၅ ခု) ကို **ဖြေပြီး** | **ကွက် ၃၊ ၅၊ ၆၊ ၇** — background location၊ P2P "10 GB" ကတိ၊ transfer history သိမ်းမလား၊ Radar ကို Social တွင် မြင်စေမလား | Owner |
+| `O-6` | `D-07` + လိုင်း ၂၃၄: server verify၊ `appAccountToken`/`obfuscatedAccountId`၊ UNIQUE txn၊ cross-platform မပါ၊ cancel ကို **user ကိုယ်တိုင်** လုပ် | **billing path** (Play Billing vs StoreKit) + business policy | Owner + counsel |
+| `O-7` | **corpus ၈ ဖိုင်ထဲ T-21…T-35 မရှိ** (စစ်ပြီး)။ `IDENTITY-TECH-SUMMARY.md` လိုင်း ၅၃၃ တွင် **ရည်ညွှန်းချက်သာ** ရှိ | မူရင်းဖိုင်။ **မရှိလျှင် ဖန်တီးလို့ မရ** (`REL-14`) | Owner |
+
+**`RD-021` မှတ်ချက်:** ဤ ID သည် corpus ၈ ဖိုင်ထဲ **မပါ** (စစ်ပြီး) — R2 corpus တွင်သာ ရှိသည်။ ကိုးကားရာတွင် ထို corpus ကို စစ်ရမည်။
+
+
+---
+
+## §19. Repository အခြေအနေ (2026-12-15 10:54)
 
 | အချက် | အခြေအနေ |
 |---|---|
@@ -405,11 +511,11 @@
 | Archive | `Baseline/[H]/` — v1.0, Rev A, Rev C, Rev C.1 (၄ ဖိုင်) + `recovery/` zip |
 | Archive (old repo) | `C:\Users\KoMaw\Documents\nexus-archive\nexus-production_1def493_2026-12-14` — မထိရ |
 
-**နောက်အဆင့် (ခွင့်ပြုပြီးမှသာ):** Rev C ကို `NEXUS-BASELINE-v2.0.md` အဖြစ် commit → Rev A/Rev B ကို `[H]` → `[Q]` များ ဖြေ → §15 လက်မှတ် → `FROZEN` → push (သီးခြားခွင့်ပြုချက်)။
+**နောက်အဆင့် (ခွင့်ပြုပြီးမှသာ):** Rev C ကို `NEXUS-BASELINE-v2.0.md` အဖြစ် commit → Rev A/Rev B ကို `[H]` → `[Q]` များ ဖြေ → §21 လက်မှတ် → `FROZEN` → push (သီးခြားခွင့်ပြုချက်)။
 
 ---
 
-## §14. ဆုံးဖြတ်ချက် အခြေအနေ
+## §20. ဆုံးဖြတ်ချက် အခြေအနေ
 
 | # | ကိစ္စ | အခြေအနေ |
 |---|---|---|
@@ -417,23 +523,24 @@
 | 2 | Location (`C-02`) | ✅ `[O]-02` + `[O]-08` — township-only profile / Nearby geohash-7 |
 | 3 | Platform (`C-03`) | ✅ `[O]-03` — Android + iOS, Global |
 | 4 | Session (`O-13`) | ✅ `[O]-09` — ၁၅ မိနစ် / ၃၀ ရက် / ၉၀ ရက် absolute |
-| 5 | Attestation (`C-06`) | ✅ `[O]-04` + `[O]-05`; App Attest `[Q]` (`O-16`) |
-| 6 | NFR (`C-04`) | ✅ `[O]-10` — §10A |
+| 5 | Attestation (`C-06`) | ✅ `[O]-04` + `[O]-05` + `[O]-12` (§5) |
+| 6 | NFR (`C-04`) | ✅ `[O]-10` — §16 |
 | 7 | Store payments (`RD-021`) | `[Q]` — OPEN ဆက် (`[O]-07`) |
 | 8 | T-21…T-35 | `[GAP]` — `O-15` |
 | 9 | Legal (`D-09`, `D-11`) | `[Q]` — `O-4` |
 | 10 | ID namespace (`C-08`) | ✅ `[O]-06` — `RD-` prefix |
 | 11 | Host region (`O-9`) | ✅ `[O]-11` — Singapore (`asia-southeast1`) |
 | 12 | `applicationId` (`O-11`) | `[Q]` — **Play upload မလုပ်ရ** ဆဲ (`APK-02`) |
-| 13 | App Attest provider | `[Q]` — `O-16` |
+| 13 | App Attest provider | ✅ `[O]-12` — risk signal |
 | 14 | မြန်မာ Cyber Law မှတ်ပုံတင်ခြင်း | `[Q]` — `LEG-01` / `O-17` |
+| 15 | Cooldown (`O-3` / `D-12`) | `[Q]` ဆိုင်းငံ့ — `[P]-O13` (§11) |
 
-**`[O]-01…11` လက်မှတ်ထိုးပြီး (`KOMAW / Owner`, 2026-12-15)။** `[Q]`/`[GAP]` ၁၀ ခု ကျန် — အားလုံး ဖြေပြီးမှ `FROZEN`။
+**`[O]-01…12` လက်မှတ်ထိုးပြီး (`KOMAW / Owner`, 2026-12-15)။** ဖြေရန် ၉ ခု ကျန် (`O-10` အစီအစဥ်အပါ) — အားလုံး ဖြေပြီးမှ `FROZEN`။
 
 
 ---
 
-## §15. Ratification
+## §21. Ratification
 
 | ကဏ္ဍ | ဆုံးဖြတ်ချက် | အတည်ပြုသူ | နေ့စွဲ |
 |---|---|---|---|
@@ -449,10 +556,74 @@
 | Session | `[O]-09` | KOMAW (Owner) | 2026-12-15 |
 | NFR / RTO / RPO | `[O]-10` | KOMAW (Owner) | 2026-12-15 |
 | Host region | `[O]-11` | KOMAW (Owner) | 2026-12-15 |
+| Device limit | `[O]-14` | KOMAW (Owner) | 2026-12-15 |
+| iOS attestation | `[O]-12` | KOMAW (Owner) | 2026-12-15 |
 | Legal | `D-09`, `D-11` | — | — |
 
-**လက်မှတ် ပြီးသမျှ:** `[O]-01…11`၊ `INV-01…25`၊ `UX-01…14`။ **ကျန်သည်:** Legal (`O-4`), `O-11`, `O-15`, `O-16`, `O-17`, premium/store payments။
+**လက်မှတ် ပြီးသမျှ:** `[O]-01…12`၊ `INV-01…25`၊ `UX-01…14`။ **ကျန်သည်:** Legal (`O-4`), `O-11`, `O-15` (= `O-7`), `O-17`, premium/store payments။
 
+
+---
+
+## §21.1 Revision Log
+
+| Rev | အကြောင်းအရာ | အခြေအနေ |
+|---|---|---|
+| Rev A–C.8 | drafts — `[O]-01…12`၊ §5 attestation၊ §11 cooldown၊ §14 legal၊ §16 NFR၊ §18.1/18.2 | `[H]` |
+| **Rev D** | **consolidated** — section အားလုံး အစမှ ပြန်စီ၊ content မပြောင်း | **current** |
+| 2026-12-15 12:58 | `[O]-15` — O-2/LEG-03 Deletion & Retention (Owner). §13.1 အသစ် · `D-09` ✅ · §16 backup purge row · §17 test row · §22.1/§22.2 ပြင်ဆင် · `FIN-01` ၅ နှစ် + `LEG-06` legal hold သီးခြားထား |
+
+> Rev C.1–C.8 ဖိုင်များကို `Baseline/[H]/` ထဲတွင် ထားနိုင်သည်၊ သို့မဟုတ် ဖျက်နိုင်သည် — **ကိုးကားရမည့်အရာက Rev D သာ**။
+
+---
+
+## §22. အတည်ပြုချက် အမျိုးအစား — Owner / Legal / Source / Technical
+
+**မူဝါဒ:** ဤ ၄ မျိုး မတူညီပါ။ Owner ဆုံးဖြတ်ပြီးသားကို ထပ်မမေးရ။ Legal အထောက်အထား မရှိသေးတာကို အတည်ပြုပြီးဟု မရေးရ။ Source မရှိတာကို ဖန်တီးရ မဟုတ် — `[GAP]` သာ။
+
+### §22.1 Owner အတည်ပြုပြီး — ထပ်မံ အတည်ပြုခိုင်းရန် မလို
+
+| ID | အတည်ပြုပြီး အကြောင်းအရာ | အခြေခံ |
+|---|---|---|
+| `O-1` | Premium = `account_id`၊ **Active ၃ device**၊ QR ၁၂၀ စက္ကန့် single-use + biometric၊ server receipt validate၊ subscription တစ်ခု အကောင့် ၂ ခု မတွဲ၊ refund → revoke၊ cancel → verified expiry | `[O]-07`, `[O]-14` |
+| `O-2` | Personal location = **township-level** သာ | `[O]-02` |
+| `O-5` | Township-only + Myanmar-first/Global-ready + Android/iOS + Radar privacy message | `[O]-02`, `[O]-03` |
+| `O-6` | Android = Google Play၊ iOS = App Store၊ server validation၊ `account_id` | `[O]-07` (RD-021 OPEN ဆက်) |
+| `O-9` | Singapore `asia-southeast1` | `[O]-11` |
+| `O-12` | Nearby A1–A3 ဆက်ထားမည် | `[O]-08` |
+| `O-13` | ၁၅ မိနစ် / ၃၀ ရက် / ၉၀ ရက် | `[O]-09` |
+| `O-14` | NFR ၁၇ မက်ထရစ် (§16) | `[O]-10` |
+| `O-16` | App Attest = risk signal | `[O]-12` |
+| `O-2` / `O-4` | Personal Data purge T0+30, backup ≤ T0+35, 3-year tier မရှိ | `[O]-15` |
+
+### §22.2 Legal ကျန် — Owner ထံ မတင်ရ
+
+| ID | လိုအပ်သည် | ဘယ်သူ |
+|---|---|---|
+| `O-17` | `LEG-01…05` — မူရင်းဥပဒေ + နည်းဥပဒေ | ရှေ့နေ |
+| `LEG-W1` | **3-year exception** ရှိမရှိ — written legal opinion (data category + legal basis + period) | ရှေ့နေ — မရမချင်း 3-year tier မဆောက်ရ |
+
+**`O-2` နှင့် `O-4` ပိတ်ပြီ** — `[O]-15` (Owner, 2026-12-15)။ Legal ကျန်သည် **အသစ်ထည့်လိုလျှင်** လိုအပ်သည့် အထောက်အထားသာ။
+
+### §22.3 Source ကျန် — ဖန်တီးလို့ မရ
+
+| ID | လိုအပ်သည် | အခြေအနေ |
+|---|---|---|
+| `O-7` | T-21…T-35 မူရင်း (file + version + date + provenance) | `[GAP]` — corpus ၈ ဖိုင်တွင် မရှိ (စစ်ပြီး) |
+
+### §22.4 Technical ကျန်
+
+| ID | လိုအပ်သည် | Gate |
+|---|---|---|
+| `O-11` | `applicationId` / bundle ID — uniqueness + conflict စစ်ပြီး **ပထမ upload မတိုင်မီ** Owner ဆုံးဖြတ်ရမည် | `APK-01`, `APK-02` |
+
+### §22.5 ကွဲလွဲမှု — အခြား register vs လက်မှတ်ပါ `[O]`
+
+အခြား register တွင် `O-12`/`O-13`/`O-14` ကို မဖြေရသေးဟု ပြသည်။ ဤ baseline တွင် ၃ ခုလုံး `[O]-08/09/10` ဖြင့် **2026-12-15 လက်မှတ်တပ်ပြီး** → `C-09`/`C-10`/`C-11`။ **လက်မှတ်ပါ baseline ကို ကိုင်သည်။** သင့်ညွှန်ကြားချက် ရှိမှ ပြောင်းမည်။
+
+### §22.6 Premium Owner Policy — ၁၃ ချက်
+
+1. Entitlement = `account_id` · 2. Active device ≤ ၃ · 3. Phone OTP/SMS/phone-login/phone-change လုံးဝ မပါ · 4. Google / Apple / Guest (platform အလိုက်) · 5. ဖုန်းပြောင်း = QR transfer · 6. QR token single-use၊ ၁၂၀ စက္ကန့် · 7. ဖုန်းဟောင်းမှ biometric/passcode authorization · 8. transfer ပြီး ဖုန်းဟောင်း binding + sessions ပယ်၊ ဖုန်းအသစ် binding · 9. Android = Play၊ iOS = App Store · 10. server-side receipt validation · 11. subscription တစ်ခု အကောင့် ၂ ခု မတွဲ · 12. refund/revocation → entitlement ရုပ် · 13. cancel → renewal ရပ်၊ verified expiry အထိ သုံးခွင့်
 
 ---
 
@@ -486,4 +657,4 @@
 
 ---
 
-**Next:** `[O]-01…07` လက်မှတ် (သို့မဟုတ် ပြင်ဆင်) → `[Q]` (`O-9`, `O-11`, `O-12`…`O-16`, Legal) ဖြေ → §15 လက်မှတ် → `FROZEN` → push။
+**Next:** `[P]-O13` အတည်ပြု → ဖြေရန် ကျန် ၈ ခု (`O-1`,`O-2`,`O-4…O-7`,`O-11`,`O-17`) → Legal `LEG-01…05` → `FROZEN`။
