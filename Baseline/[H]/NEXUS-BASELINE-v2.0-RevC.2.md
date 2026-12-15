@@ -1,6 +1,6 @@
-# NEXUS-BASELINE-v2.0 — Baseline of Record (Rev A)
+# NEXUS-BASELINE-v2.0 — Baseline of Record (Rev C.2)
 
-**Baseline ID:** `NEXUS-BASELINE-v2.0` · **Revision:** **Rev A (DRAFT)**
+**Baseline ID:** `NEXUS-BASELINE-v2.0` · **Revision:** **Rev C.2** · **အခြေအနေ:** `DRAFT` (လက်မှတ် `[O]-01…11` ပြီး၊ `[Q]` ၁၀ ခု ကျန်)
 **အခြေခံ:** Owner ကိုယ်တိုင် ပေးထားသော corpus ဖိုင် ၈ ခု
 **အစားထိုးသည်:** `NEXUS-BASELINE-v1.0.md` (Rev A–E) နှင့် `NEXUS-BASELINE-v2.0.md` (English, ၇၀၇ လိုင်း) — နှစ်ခုလုံး `[H]`
 **နေ့စွဲ:** 2026-12-14 · **အခြေအနေ:** **`DRAFT — Owner အတည်ပြုရန် PENDING`**
@@ -58,30 +58,35 @@
 
 ---
 
-## §1A. Owner Decisions Recorded (`[O]` — လက်မှတ် စောင့်ဆဲ)
+## §1A. Owner Decisions — SIGNED (`[O]`, KOMAW / Owner, 2026-12-15)
 
-Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတိုင်း ထိန်းသိမ်းသည်။ **လက်မှတ်/နေ့စွဲ မပါသေးလို့ `RULES.md §4.1` အရ `PROPOSED` အဆင့်တွင်သာ ရှိသည်။**
-
-| ID | ကိစ္စ | မှတ်တမ်းတင်ထားသည့် ဆုံးဖြတ်ချက် | လက်မှတ်/နေ့စွဲ |
+| ID | ကိစ္စ | ဆုံးဖြတ်ချက် | လက်မှတ် |
 |---|---|---|---|
-| `[O]-01` | Stack (`C-01`) | **Go + GraphQL BFF + Flutter Web + GCP KMS** | — မပါ |
-| `[O]-02` | Personal Profile Location (`C-02` အစိတ်အပိုင်း) | **Township-only** — persistent precise coordinates မသိမ်း | — မပါ |
-| `[O]-03` | Platform (`C-03`) | **Android + iOS, Global** | — မပါ |
-| `[O]-04` | Attestation (`C-06`) | **Risk Signal** (hard gate မဟုတ်) | — မပါ |
-| `[O]-05` | `RD-023` hard-gate clause | **Supersede** — အောက်ပါ ရှင်းလင်းချက်အတိုင်း | — မပါ |
-| `[O]-06` | ID namespace (`C-08`) | **`RD-` prefix** | — မပါ |
-| `[O]-07` | Store payments (`RD-021`) | **OPEN ဆက်ထား** | — မပါ |
-| `[O]-08` | Nearby Discovery (`O-12`, `C-02`) | **ဆက်ထားမည်** — A1–A3 (`INV-18…23`) binding ဖြစ်လာ | ✅ 2026-12-15 |
-| `[O]-09` | Session policy (`O-13`) | access **၁၅ မိနစ်** / refresh **၃၀ ရက်**၊ rotation + reuse detection + family revoke | ✅ 2026-12-15 (ကိန်း ရွေးချယ်မှု လွှဲအပ်) |
-| `[O]-10` | NFR + RTO/RPO (`O-14`, `C-04`) | §10A ဇယားအတိုင်း (p95 300ms၊ 99.5%၊ RPO 5min၊ RTO 60min) | ✅ 2026-12-15 (ကိန်း ရွေးချယ်မှု လွှဲအပ်) |
+| `[O]-01` | Stack (`C-01`) | **Go + GraphQL BFF + Flutter Web + GCP KMS** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-02` | Personal Profile Location (`C-02` အစိတ်အပိုင်း) | **Township-only** — persistent precise coordinates မသိမ်း | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-03` | Platform (`C-03`) | **Android + iOS, Global** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-04` | Attestation (`C-06`) | **Risk Signal** (hard gate မဟုတ်) | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-05` | `RD-023` hard-gate clause | **Supersede** — အောက်ပါ ရှင်းလင်းချက်အတိုင်း | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-06` | ID namespace (`C-08`) | **`RD-` prefix** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-07` | Store payments (`RD-021`) | **OPEN ဆက်ထား** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-08` | Nearby Discovery (`O-12`, `C-02`) | **ဆက်ထားမည်** — A1–A3 (`INV-18…25`) binding | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-09` | Session policy (`O-13`) | access **၁၅ မိနစ်** / refresh **၃၀ ရက်** / absolute **၉၀ ရက်** | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-10` | NFR + RTO/RPO (`O-14`, `C-04`) | §10A ဇယားအတိုင်း (p95 300 ms၊ 99.5%၊ RPO 5 min၊ RTO 60 min) | ✅ KOMAW (Owner) 2026-12-15 |
+| `[O]-11` | Host region (`O-9`) | **Singapore (`asia-southeast1`)** — Bangkok (`asia-southeast3`) ကို latency option အဖြစ် နောက်ပိုင်း စစ်ဆေးနိုင် | ✅ KOMAW (Owner) 2026-12-15 |
+
+**ဤ ၁၁ ခုသည် `RULES.md §4.1` အရ `APPROVED` အခြေအနေသို့ ရောက်ပြီ။** `[O]-01…07` ကို Rev B မှ ဆက်ခံပြီး ၂၀၂၆-၁၂-၁၅ တွင် Owner က အတည်ပြုသည်။
 
 **`[O]-08` ရှင်းလင်းချက်:** Personal profile location သည် **township-only** (`[O]-02`) ဆက်ဖြစ်သည်။ Nearby Discovery သည် **သီးခြား module** ဖြစ်ပြီး geohash-7 (၁၅၃ မီတာ) + jitter ၂၀၀–၅၀၀ မီတာ + `ST_SnapToGrid` + band/bearing သာ client သို့ ပို့သည်။ **raw GPS သည် memory-only၊ DB သို့ မရောက်။** ဤနှစ်ခုကို ရောနှောလို့ မရ။
 
 **`[O]-05` ရှင်းလင်းချက်:** Play Integrity ကို Risk Signal အဖြစ် သုံးခြင်းသည် **GCP KMS သို့မဟုတ် Play Integrity ကို ဖယ်ရှားခြင်း မဟုတ်ပါ**။ ပြောင်းလဲသည်မှာ **attestation မအောင်မြင်တိုင်း အကောင့်အသစ် ဖွင့်ခြင်းကို အလိုအလျောက် ပိတ်ပင်သည့် hard gate ကိုသာ**။ GCP KMS နှင့် Play Integrity ကို ဆက်သုံးသည်။
 
-- **App Attest** — အတည်ပြုထားသည်မှာ **Risk Signal မူဝါဒသာ**။ App Attest ကို provider အဖြစ် သီးခြား အတည်ပြုထားခြင်း မရှိ → **`[Q]`** (`O-16` အသစ်)။
+**`[O]-11` ရှင်းလင်းချက်:** Singapore ရွေးခြင်းသည် **data residency ကတိ မဟုတ်**။ မြန်မာ Cybersecurity Law သည် ယခု data localization ကို မတောင်းသေးသည် (§9A)၊ သို့သော် ဌာနက သတ်မှတ်ချက် ထုတ်ပြန်လာလျှင် **ပြန်စစ်ရမည်** (`LEG-02`)။
+
+- **App Attest** — အတည်ပြုထားသည်မှာ **Risk Signal မူဝါဒသာ**။ App Attest ကို provider အဖြစ် သီးခြား အတည်ပြုထားခြင်း မရှိ → **`[Q]`** (`O-16`)။
 - `RD-023` ၏ hard-gate clause ကို superseded အဖြစ် **မှတ်တမ်းတင်**သည် — ယခင် decision ကို တိတ်ဆိတ် မဖျက်ပစ်ရ (`REPO-14`)။
 
+
+---
 
 ## §2. Identity — အတည်ပြု (Authoritative)
 
@@ -278,6 +283,23 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 ---
 
+## §9A. ဥပဒေ သက်ရောက်မှု — မြန်မာ Cybersecurity Law No. 1/2025
+
+ပြဋ္ဌာန်း ၂၀၂၅-၀၁-၀၁၊ အာဏာတည် **၂၀၂၅-၀၇-၃၀**။ **မြန်မာ user များသို့ ဝန်ဆောင်မှုပေးသမျှ သက်ရောက်သည် — host ဘယ်မှာထားထ။**
+
+| ID | အချက် | သက်ရောက်မှု | အခြေအနေ |
+|---|---|---|---|
+| `LEG-01` | **User ၁၀၀,၀၀၀** ကျော်လျှင် မြန်မာကုမ္ပဏီ အဖြစ် မှတ်ပုံတင်ပြီး **service registration** (၃–၁၀ နှစ်) လိုသည်။ မတင်လျှင် ဒဏ်ငွေ **MMK ၁ ဘီလီယံ (≈ USD ၅၀၀,၀၀၀)** အနည်းဆုံး | **ကြီးမားသည်** — ၁၀၀k မတိုင်ခင် ကြိုတင် စီစဉ်ရမည် | `[Q]` — ရှေ့နေ |
+| `LEG-02` | Data storage device ကို **data classification အလိုက်** ထိန်းရမည်။ အသေးစိတ် **မသတ်မှတ်ရသေး** → နောက်ပိုင်း **localization** ဖြစ်လာနိုင် | `[O]-11` (Singapore) ကို ပြန်စစ်ရနိုင်သည့် trigger | `[Q]` — စောင့်ကြည့် |
+| `LEG-03` | Personal data + usage record ကို ဌာန သတ်မှတ်ချက်အတိုင်း **၃ နှစ်အထိ** သိမ်းရန် | §9 deletion (၃၀ ရက်) နှင့် **ပဋိပက္ခ ဖြစ်နိုင်** — ဘယ်အချက်အလက်ကို ဘယ်ခက် သိမ်းမလဲ ခွဲရမည် | `[Q]` — Legal |
+| `LEG-04` | VPN **ဝန်ဆောင်မှု ပေးခြင်း** ကို ခွင့်ပြုချက် လိုသည် (သုံးခြင်း မဟုတ်) | သင့် app သည် VPN မဟုတ် → သက်ရောက်မှု မရှိ | ✅ ရှင်းပြီး |
+| `LEG-05` | ဥပဒေတွင် **hosting location** တောင်းဆိုချက် မပါ | မြန်မာ/နိုင်ငံခြား ဘယ်မှာမဆို ထားနိုင် | ✅ ရှင်းပြီး |
+
+**အရေးကြီးသည့် နိဂုံး:** VPN မလိုအပ်ရေး ဆိုသည်မှာ **host ရွေးချယ်မှုနှင့် မဆိုင်ပါ**။ သင့် API သည် geo-block မရှိသော HTTPS ဖြစ်လျှင် Singapore ဖြစ်စေ Bangkok ဖြစ်စေ **user သည် VPN မခံရ**။
+
+
+---
+
 ## §10. ကွဲလွဲမှု မှတ်တမ်း
 
 | ID | ကွဲလွဲမှု | အခြေအနေ |
@@ -341,18 +363,30 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 | `O-2` | Data purge ကာလ + evidence ထိန်းသိမ်းမှု | `[Q]` — Legal |
 | `O-3` | Cooldown ကို provider identity အပေါ် ထည့်မလား | `[Q]` — Owner |
 | `O-4` | `D-09` ကာလ ၃ ခု legal အတည်ပြုချက် | `[Q]` — Legal |
-| `O-5` | Location doc O-1…O-7 အတွင်း ကျန်စရာ (radius၊ refresh၊ dating-only) | `[Q]` — Product + Eng |
+| `O-5` | Location doc O-1…O-7 အတွင်း ကျန်စရာ | `[Q]` — Product + Eng |
 | `O-6` | Store payments (Play Billing / StoreKit / counsel B/C) | `[Q]` — `[O]-07` အရ OPEN ဆက် |
 | `O-7` | T-21…T-35 မူရင်း ရှိမရှိ | `[GAP]` — Owner |
 | `O-8` | Dashboard runtime | ✅ `[O]-01` |
-| `O-9` | Host region | `[Q]` — Owner + Eng |
+| `O-9` | Host region | ✅ **`[O]-11`** — Singapore |
 | `O-10` | iOS ထွက်ရှိချိန် | `[O]-03` အရ scope ပြီး၊ **အစီအစဥ်သာ** ကျန် |
-| `O-11` | `applicationId` ↔ Play Console | `[Q]` — Owner |
-| `O-12` | Nearby Discovery A1–A3 | ✅ **`[O]-08`** — ဆက်ထားမည် |
-| `O-13` | Session refresh TTL | ✅ **`[O]-09`** — ၃၀ ရက် / absolute ၉၀ ရက် |
-| `O-14` | NFR + RTO/RPO | ✅ **`[O]-10`** — §10A |
+| `O-11` | `applicationId` ↔ Play Console | `[Q]` — Owner၊ **domain ချိတ်ပြီးမှ** |
+| `O-12` | Nearby Discovery A1–A3 | ✅ `[O]-08` — ဆက်ထားမည် |
+| `O-13` | Session refresh TTL | ✅ `[O]-09` — ၃၀ ရက် / absolute ၉၀ ရက် |
+| `O-14` | NFR + RTO/RPO | ✅ `[O]-10` — §10A |
 | `O-15` | T-21…T-35 scope | `[GAP]` — Owner |
 | `O-16` | App Attest ကို provider အဖြစ် အတည်ပြုမလား | `[Q]` — Owner |
+| `O-17` | မြန်မာ Cybersecurity Law မှတ်ပုံတင်ခြင်း (`LEG-01`) | `[Q]` — ရှေ့နေ |
+
+### §12A. `applicationId` ဆိုင်ရာ စည်းမျဉ်း (`O-11`)
+
+**Domain ချိတ်ဆက်မှု မလိုအပ်ပါ** — Google သည် package name အတွက် domain ပိုင်ဆိုင်မှု မစစ်ပါ။ လိုအပ်သည်မှာ **ကမ္ဘာ့အဆင့် uniqueness** နှင့် **developer identity verification** သာ။ [Registering Play package names](https://support.google.com/googleplay/android-developer/answer/16984799?hl=en)
+
+| ID | စည်းမျဉ်း |
+|---|---|
+| `APK-01` | Play Console သို့ **ပထမဆုံး upload** လုပ်ပြီးနောက် `applicationId` ကို **ပြောင်းလို့ မရ**၊ ပြန်လည် အသုံးချလို့လည်း မရ။ |
+| `APK-02` | `O-11` မဆုံးဖြတ်မချင်း **Play Console တွင် app မဖန်တီးရ၊ APK/AAB မတင်ရ**။ ကုဒ်ထဲ ပြောင်းလဲနိုင်သည့် အဆင့်တွင်သာ ရှိရမည်။ |
+| `APK-03` | ၂၀၂၆-၀၉-၃၀ မှစ၍ Play ပေါ်ရှိ package အားလုံး register ဖြစ်ရမည် — အသစ်တင်သည့် app သည် auto-register ဖြစ်သည်။ |
+
 
 ---
 
@@ -368,7 +402,7 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 | Owner corpus | `Baseline/` — `.md` ၈ ခု + `SHA256SUMS` (၈ ခုအတွက်သာ ပြန်တွက်ပြီး) + `[H]/` |
 | Recovery zip | `Baseline/[H]/recovery/owner-corpus-8-files.zip` — SHA-256 `e5fb52cb…c2049cc5` |
 | Archive | `Baseline/[H]/NEXUS-BASELINE-v1.0.md` (Rev D၊ ၁,၁၈၉ လိုင်း / ၈၂,၆၂၀ bytes၊ SHA-256 `d4ef3d45…8e7f96`) |
-| Untracked | `NEXUS-BASELINE-v2.0-RevA.md` — Rev C ပြီးမှ `[H]` သို့ ရွှေ့ရမည် |
+| Archive | `Baseline/[H]/` — v1.0, Rev A, Rev C, Rev C.1 (၄ ဖိုင်) + `recovery/` zip |
 | Archive (old repo) | `C:\Users\KoMaw\Documents\nexus-archive\nexus-production_1def493_2026-12-14` — မထိရ |
 
 **နောက်အဆင့် (ခွင့်ပြုပြီးမှသာ):** Rev C ကို `NEXUS-BASELINE-v2.0.md` အဖြစ် commit → Rev A/Rev B ကို `[H]` → `[Q]` များ ဖြေ → §15 လက်မှတ် → `FROZEN` → push (သီးခြားခွင့်ပြုချက်)။
@@ -389,10 +423,13 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 | 8 | T-21…T-35 | `[GAP]` — `O-15` |
 | 9 | Legal (`D-09`, `D-11`) | `[Q]` — `O-4` |
 | 10 | ID namespace (`C-08`) | ✅ `[O]-06` — `RD-` prefix |
-| 11 | Host region / `applicationId` | `[Q]` — `O-9`, `O-11` |
-| 12 | App Attest provider | `[Q]` — `O-16` |
+| 11 | Host region (`O-9`) | ✅ `[O]-11` — Singapore (`asia-southeast1`) |
+| 12 | `applicationId` (`O-11`) | `[Q]` — **Play upload မလုပ်ရ** ဆဲ (`APK-02`) |
+| 13 | App Attest provider | `[Q]` — `O-16` |
+| 14 | မြန်မာ Cyber Law မှတ်ပုံတင်ခြင်း | `[Q]` — `LEG-01` / `O-17` |
 
-**လက်မှတ် လိုအပ်ဆဲ:** `[O]-01…10` အားလုံး (§15)။ ကျန် `[Q]`/`[GAP]` ၆ ခု ဖြေပြီးမှ `FROZEN`။
+**`[O]-01…11` လက်မှတ်ထိုးပြီး (`KOMAW / Owner`, 2026-12-15)။** `[Q]`/`[GAP]` ၁၀ ခု ကျန် — အားလုံး ဖြေပြီးမှ `FROZEN`။
+
 
 ---
 
@@ -400,18 +437,22 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 | ကဏ္ဍ | ဆုံးဖြတ်ချက် | အတည်ပြုသူ | နေ့စွဲ |
 |---|---|---|---|
-| Identity / Security | `INV-01…16` | | |
-| UX / Product | `UX-01…14` | | |
-| Stack | `[O]-01` | | |
-| Location — profile | `[O]-02` | | |
-| Platform | `[O]-03` | | |
-| Attestation | `[O]-04`, `[O]-05` | | |
-| ID namespace | `[O]-06` | | |
-| Store payments | `[O]-07` | | |
-| Nearby Discovery | `[O]-08` | | |
-| Session | `[O]-09` | | |
-| NFR / RTO / RPO | `[O]-10` | | |
-| Legal | `D-09`, `D-11` | | |
+| Identity / Security | `INV-01…25` | KOMAW (Owner) | 2026-12-15 |
+| UX / Product | `UX-01…14` | KOMAW (Owner) | 2026-12-15 |
+| Stack | `[O]-01` | KOMAW (Owner) | 2026-12-15 |
+| Location — profile | `[O]-02` | KOMAW (Owner) | 2026-12-15 |
+| Platform | `[O]-03` | KOMAW (Owner) | 2026-12-15 |
+| Attestation | `[O]-04`, `[O]-05` | KOMAW (Owner) | 2026-12-15 |
+| ID namespace | `[O]-06` | KOMAW (Owner) | 2026-12-15 |
+| Store payments | `[O]-07` | KOMAW (Owner) | 2026-12-15 |
+| Nearby Discovery | `[O]-08` | KOMAW (Owner) | 2026-12-15 |
+| Session | `[O]-09` | KOMAW (Owner) | 2026-12-15 |
+| NFR / RTO / RPO | `[O]-10` | KOMAW (Owner) | 2026-12-15 |
+| Host region | `[O]-11` | KOMAW (Owner) | 2026-12-15 |
+| Legal | `D-09`, `D-11` | — | — |
+
+**လက်မှတ် ပြီးသမျှ:** `[O]-01…11`၊ `INV-01…25`၊ `UX-01…14`။ **ကျန်သည်:** Legal (`O-4`), `O-11`, `O-15`, `O-16`, `O-17`, premium/store payments။
+
 
 ---
 
