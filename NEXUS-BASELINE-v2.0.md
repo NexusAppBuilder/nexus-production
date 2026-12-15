@@ -71,6 +71,11 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 | `[O]-05` | `RD-023` hard-gate clause | **Supersede** — အောက်ပါ ရှင်းလင်းချက်အတိုင်း | — မပါ |
 | `[O]-06` | ID namespace (`C-08`) | **`RD-` prefix** | — မပါ |
 | `[O]-07` | Store payments (`RD-021`) | **OPEN ဆက်ထား** | — မပါ |
+| `[O]-08` | Nearby Discovery (`O-12`, `C-02`) | **ဆက်ထားမည်** — A1–A3 (`INV-18…23`) binding ဖြစ်လာ | ✅ 2026-12-15 |
+| `[O]-09` | Session policy (`O-13`) | access **၁၅ မိနစ်** / refresh **၃၀ ရက်**၊ rotation + reuse detection + family revoke | ✅ 2026-12-15 (ကိန်း ရွေးချယ်မှု လွှဲအပ်) |
+| `[O]-10` | NFR + RTO/RPO (`O-14`, `C-04`) | §10A ဇယားအတိုင်း (p95 300ms၊ 99.5%၊ RPO 5min၊ RTO 60min) | ✅ 2026-12-15 (ကိန်း ရွေးချယ်မှု လွှဲအပ်) |
+
+**`[O]-08` ရှင်းလင်းချက်:** Personal profile location သည် **township-only** (`[O]-02`) ဆက်ဖြစ်သည်။ Nearby Discovery သည် **သီးခြား module** ဖြစ်ပြီး geohash-7 (၁၅၃ မီတာ) + jitter ၂၀၀–၅၀၀ မီတာ + `ST_SnapToGrid` + band/bearing သာ client သို့ ပို့သည်။ **raw GPS သည် memory-only၊ DB သို့ မရောက်။** ဤနှစ်ခုကို ရောနှောလို့ မရ။
 
 **`[O]-05` ရှင်းလင်းချက်:** Play Integrity ကို Risk Signal အဖြစ် သုံးခြင်းသည် **GCP KMS သို့မဟုတ် Play Integrity ကို ဖယ်ရှားခြင်း မဟုတ်ပါ**။ ပြောင်းလဲသည်မှာ **attestation မအောင်မြင်တိုင်း အကောင့်အသစ် ဖွင့်ခြင်းကို အလိုအလျောက် ပိတ်ပင်သည့် hard gate ကိုသာ**။ GCP KMS နှင့် Play Integrity ကို ဆက်သုံးသည်။
 
@@ -174,45 +179,49 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 | အချက် | သတ်မှတ်ချက် |
 |---|---|
-| Access token | **၁၅ မိနစ်** |
+| Access token TTL | **၁၅ မိနစ်** |
 | Refresh | **rotation + reuse detection (`family_id`)** |
 | Reuse တွေ့လျှင် | **family တစ်ခုလုံး revoke** |
 | သိမ်းပုံ | iOS Keychain / Android Keystore သာ၊ code/log တွင် မထည့် |
 | Transport | HTTPS/TLS သာ |
 | Google token | `aud` ကို client ID နှင့် စစ် |
 
-**`[Q]`/`[P]` — မူရင်းတွင် မပါ၊ မဆုံးဖြတ်ရသေး:**
+**`[O]-09` (2026-12-15) — အတည်ပြုပြီး:**
 
-- **Refresh TTL (`O-13`, `[Q]`):** Owner corpus တွင် မပါ။ ၃၀ ရက်ဟု ဆိုသည်မှာ `RD-019`/R2 အဟောင်းမှသာ။
-- **အကြံပြုချက် (`[P]` သာ):** ၃၀ ရက်ကို rotation + reuse detection (`family_id`) + revocation + session policy နှင့် တွဲဖက်သတ်မှတ်မှသာ စဉ်းစားသင့်သည်။
-- JWT algorithm (EdDSA)၊ refresh ကို opaque ၃၂ bytes ဖြင့် သိမ်း၊ `sid` denylist၊ reuse တွေ့လျှင် user ကို အသိပေး — `[P]` ဆက်ထား။
+| အချက် | တန်ဖိုး | ရှင်းလင်းချက် |
+|---|---|---|
+| Refresh TTL | **၃၀ ရက်** | single-use၊ တစ်ကြိမ်သုံးပြီး အသစ်ထုတ် |
+| Idle expiry | ၃၀ ရက် | refresh မသုံးဘဲ ကုန်လျှင် သက်တမ်းကုန် |
+| Absolute cap | ၉၀ ရက် | မည်မျှ rotate လုပ်လုပ် ၉၀ ရက်ပြည့်လျှင် ပြန်ဝင်ရမည် |
+| Reuse | family revoke + user အသိပေး | ခိုးယူခံရမှုကို ချက်ချင်း ဖြတ် |
+| Sign-out-others | session revoke + `resume_allowed=false` | `INV-10` |
+
+**`[P]` — မူရင်းတွင် မပါ၊ အတည်မပြုရသေး:** JWT algorithm (EdDSA)၊ refresh ကို opaque ၃၂ bytes ဖြင့် store၊ `sid` denylist။
 
 ---
 
-## §6. Location & Nearby — split (`C-02` PARTIAL)
+## §6. Location & Nearby — DECIDED (`C-02`)
 
-### §6.1 Personal Profile Location — `[O]-02` (လက်မှတ် စောင့်)
+### §6.1 Personal Profile Location — `[O]-02`
 
 | ID | စည်းမျဉ်း |
 |---|---|
-| `INV-17` | **Township-only** — persistent precise coordinates (lat/lng) ကို မသိမ်းရ။ Profile တွင် မြို့နယ်အဆင့်သာ ပြ။ |
+| `INV-17` | **Township-only** — persistent precise coordinates (lat/lng) ကို မသိမ်းရ၊ profile တွင် မြို့နယ်အဆင့်သာ ပြ။ |
 
-### §6.2 Nearby Discovery — `[Q]` (မဆုံးဖြတ်ရသေး, `O-12`)
+### §6.2 Nearby Discovery — `[O]-08` (2026-12-15, binding)
 
-> အောက်ပါ A1–A3 နှင့် ယန္တရားများသည် **ဆုံးဖြတ်ချက် မရသေးသော အဆိုပြုဒီဇိုင်း (`[Q]`)** ဖြစ်သည်။ binding requirement မဟုတ်ပါ။
+| ID | စည်းမျဉ်း |
+|---|---|
+| `INV-18` | Location/Discovery = **သီးခြား module**။ Dating ပိတ်လျှင် Social user ထံမှ GPS မတောင်း။ (A1) |
+| `INV-19` | **Raw GPS = memory-only**၊ DB သို့ မရောက်။ breach တစ်ချက်ဖြင့် တည်နေရာ history မပေါက်ကြားရ။ (A2) |
+| `INV-20` | Client သို့ **band** (`under_1km / 1–3 / 3–5 / 5–10 / 10km+`) + **bearing bucket** (၈ မျက်နှာ) သာ။ မီတာ/ဒီဂရီ အတိအကျ ဘယ်တော့မှ မပြ။ (A3) |
+| `INV-21` | Jitter = deterministic weekly၊ ၂၀၀–၅၀၀ မီတာ၊ ထပ်ခါမေး၍ ပျမ်းမျှယူ၍ မရ။ |
+| `INV-22` | Cell = **geohash-7 (၁၅၃ မီတာ)**၊ `ST_SnapToGrid`၊ အိမ်နီးချင်း ၈ cell ပါရှာ။ |
+| `INV-23` | Read path: Redis GEO (TTL ၅–၁၀ မိနစ်) → cell cache → PostGIS (၃၀ ရက်)၊ **စုစုပေါင်း timeout ၂၀၀ ms**။ |
+| `INV-24` | GPS မရ / accuracy ညံ့ → နောက်ဆုံး cell ကို ၁၀ မိနစ်အထိ သုံး၊ UI တွင် "တည်နေရာ အနည်းငယ် မတိကျပါ"။ |
+| `INV-25` | Consent နှင့် purpose ကို တိကျစွာ ဖော်ပြရမည်။ ငြင်းပယ်လျှင် Discovery ပိတ်သွားရုံ၊ app တစ်ခုလုံး မပိတ်ရ။ |
 
-| ID (အဆိုပြု) | စည်းမျဉ်း | အခြေအနေ |
-|---|---|---|
-| `INV-18` | Location/Discovery = **သီးခြား module**။ Dating ပိတ်လျှင် Social user ထံမှ GPS မတောင်း။ (A1) | `[Q]` |
-| `INV-19` | **Raw GPS = memory-only**၊ DB သို့ မရောက်။ (A2) | `[Q]` |
-| `INV-20` | Client သို့ **band** + **bearing bucket** သာ။ မီတာ/ဒီဂရီ အတိအကျ ဘယ်တော့မှ မပြ။ (A3) | `[Q]` |
-| `INV-21` | Jitter = deterministic weekly၊ ၂၀၀–၅၀၀ မီတာ။ | `[Q]` |
-| `INV-22` | Cell = **geohash-7 (၁၅၃ မီတာ)**၊ `ST_SnapToGrid`၊ အိမ်နီးချင်း ၈ cell ပါရှာ။ | `[Q]` |
-| `INV-23` | Read path: Redis GEO (TTL ၅–၁၀ မိနစ်) → cell cache → PostGIS (၃၀ ရက်)၊ **စုစုပေါင်း timeout ၂၀၀ ms**။ | `[Q]` |
-
-**အဆိုပြုပုံစံ:** `LocationSnapshot(userId, cell_h7, band, bearingBucket, accuracyM, capturedAt, expiresAt)` — **lat/lng မပါ**။
-
-**`C-02` အခြေအနေ:** Personal Profile Location — `[O]-02` (township-only၊ လက်မှတ် စောင့်)။ **Nearby Discovery A1–A3 — `[Q]` OPEN (`O-12`)** — ဆက်ထားမလား ဆိုတာ ဆုံးဖြတ်ရမည်။ ဆက်ထားလျှင် GPS purpose၊ consent၊ memory-only processing၊ client band+bearing တို့ကို သီးခြား သတ်မှတ်ရမည်။
+**ပုံစံ:** `LocationSnapshot(userId, cell_h7, band, bearingBucket, accuracyM, capturedAt, expiresAt)` — **lat/lng မပါ**။ `LiveLocation` (Redis) = jittered point၊ TTL ၅–၁၀ မိနစ်။
 
 ---
 
@@ -273,16 +282,42 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 | ID | ကွဲလွဲမှု | အခြေအနေ |
 |---|---|---|
-| `C-01` | **Stack**: Building Documents = NestJS/TS + Socket.IO + BullMQ + AWS vs Master Eng = Flutter + Go + PG + Redis + React vs `RD-001` Go/`RD-003` BFF/`RD-022` Flutter Web/`RD-023` GCP KMS | **`[O]-01`** — Go + GraphQL BFF + Flutter Web + GCP KMS (လက်မှတ် စောင့်) |
-| `C-02` | **Location**: `RD-006` township-only vs Location doc geohash-7/PostGIS | **PARTIAL** — Personal `[O]-02` / Nearby A1–A3 `[Q]` (`O-12`) |
-| `C-03` | **Platform**: "Android First" vs iOS ၃ ခလုတ် (v1.2) vs `RD-024` Android+iOS | **`[O]-03`** — Android + iOS, Global (လက်မှတ် စောင့်) |
-| `C-04` | **NFR / RTO / RPO**: Master Eng p95 ≤300ms / cold ≤2.5s၊ v1.0 corpus p95 250ms / 99.9%၊ R2 corpus p95 <400ms / 99.5% / RPO 5min / RTO 60min | **`[P]`/`[Q]`** — မရွေးရသေး (`O-14`) |
-| `C-05` | **T-21…T-35** — "authoritative" ဟုဆိုသော်လည်း group ၁၉ ခုသာ | **`[GAP]`** — မဖန်တီးရ (`O-15`) |
-| `C-06` | **Attestation**: v1.2 = risk signal vs `RD-023` = production off-mode မရှိ၊ radar/dating `403` | **`[O]-04`** Risk Signal; `RD-023` hard-gate clause superseded (`[O]-05`); Play Integrity ဆက်ရှိ; App Attest provider `[Q]` |
-| `C-07` | **`018` migration**: Part 03 ၏ `018_functions_triggers` vs repo `001`–`017` | **`[H]`** — repo အသစ်တွင် migration မရှိ |
-| `C-08` | **ID namespace**: Owner `D-01…D-16` vs ယခင် `D-001…D-024` | **`[O]-06`** — `RD-` prefix (လက်မှတ် စောင့်) |
+| `C-01` | **Stack**: NestJS/AWS vs Go/Flutter Web/GCP KMS | **DECIDED** — `[O]-01` |
+| `C-02` | **Location**: `RD-006` township-only vs Location doc geohash-7 | **DECIDED** — `[O]-02` (personal) + `[O]-08` (Nearby) |
+| `C-03` | **Platform**: "Android First" vs iOS ၃ ခလုတ် vs `RD-024` | **DECIDED** — `[O]-03` (Android + iOS, Global) |
+| `C-04` | **NFR / RTO / RPO**: ကိန်းစု ၃ ခု ကွဲ | **DECIDED** — `[O]-10` (§10A) |
+| `C-05` | **T-21…T-35** — group ၁၉ ခုသာ | **`[GAP]`** — မဖန်တီးရ (`O-15`) |
+| `C-06` | **Attestation**: risk signal vs hard gate | **DECIDED** — `[O]-04`, `[O]-05` |
+| `C-07` | **`018` migration** အမည် ထပ်နေ | **`[H]`** — repo အသစ်တွင် migration မရှိ |
+| `C-08` | **ID namespace**: `D-01…16` vs `D-001…024` | **DECIDED** — `[O]-06` (`RD-` prefix) |
 
-**`C-04` အကြံပြုချက် (`[P]` သာ — decision မဟုတ်):** Option (၁) ကို Product Performance Target အဖြစ် ဦးစားပေး — p95 ≤ 300ms၊ cold start ≤ 2.5s၊ chat ≤ 100ms၊ crash-free ≥ 99.8%။ **RTO/RPO** ကို သီးခြား `[Q]` အဖြစ် သတ်မှတ်ရန် (RPO 5 min / RTO 60 min သည် R2 အဆိုပြုချက်သာ)။ ကိန်းစုတစ်ခုတည်း ရွေးရမည် — Owner ဆုံးဖြတ်ချက် လိုအပ်သည်။
+---
+
+## §10A. Performance & Reliability Targets — `[O]-10` (2026-12-15)
+
+ကိန်းစု ၃ ခု ကွဲနေရာမှ တစ်ခုတည်း ရွေးသည်။ **ဤတန်ဖိုးများသည် ပစ်မှတ် (TARGET) ဖြစ်သည်၊ တိုင်းတာပြီး မဟုတ်သေး** — `PERF-15` အရ artifact မရှိဘဲ PASS မသတ်မှတ်ရ။
+
+| အလွှာ | မက်ထရစ် | ပစ်မှတ် | တိုင်းတာပုံ |
+|---|---|---|---|
+| API | GraphQL p95 (media မပါ) | **≤ 300 ms** | edge + service percentile |
+| API | Auth p95 (provider exchange) | **≤ 500 ms** | service percentile |
+| API | Availability (30 ရက်) | **99.5%** | 5xx + connection failure ratio |
+| Feed | For You / Nearby server p95 | **≤ 300 ms** | query + serialization |
+| Feed | feed ပထမ content ပြချိန် | **≤ 1.5 s** | device trace |
+| App | cold start → ပထမ frame | **≤ 1.5 s** | profile build |
+| App | cold start → cached feed | **≤ 2.5 s** | mid-range Android |
+| App | frame rate | **60 FPS**၊ jank **< 1%** frames > 16 ms | DevTools |
+| App | chat local echo | **≤ 100 ms** | instrumented |
+| Chat | delivery p95 (online) | **≤ 2 s** in-app / **≤ 3 s** SLO | synthetic probe |
+| App | crash-free sessions | **≥ 99.8%** (halt floor 99.5%) | Play vitals / Sentry |
+| App | APK size (arm64) | **≤ 30 MB** | `--analyze-size` |
+| Media | upload success (presign→complete) | **≥ 99%** | metrics |
+| Data | **RPO** | **≤ 5 min** | WAL archiving / PITR |
+| Data | **RTO** | **≤ 60 min** | restore drill |
+| Moderation | first response | P1 **≤ 4 h** / P2 ≤ 24 h | SLA timer |
+| Privacy | deletion completion | **≤ 30 ရက်** | job audit |
+
+**အခြေခံကျကျ ရှင်းလင်းချက်:** 99.5% သည် single-VPS + blue/green အဆင့်အတွက် ရနိုင်သော်လည်း 99.9% မဟုတ်။ HA မရှိဘဲ 99.9% ကတိမပေးရ။ RPO 5 မိနစ်သည် PITR အပေါ် မူတည်သည် — backup မစစ်ဆေးရင် ဤကတိ မတည်ဘူး။
 
 ---
 
@@ -300,24 +335,24 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 ## §12. ပွင့်နေသော မေးခွန်း
 
-| ID | မေးခွန်း | ပိုင်ရှင် |
+| ID | မေးခွန်း | အခြေအနေ |
 |---|---|---|
-| `O-1` | Premium restore ↔ ဖုန်းပြောင်းခြင်း ဆက်စပ်မှု | Product |
-| `O-2` | Data purge ကာလ + evidence ထိန်းသိမ်းမှု | Legal |
-| `O-3` | Cooldown ကို provider identity အပေါ် ထည့်မလား | Owner |
-| `O-4` | `D-09` ကာလ ၃ ခု legal အတည်ပြုချက် (`[Q]`) | Legal |
-| `O-5` | Location doc O-1…O-7 (cell size၊ radius၊ refresh၊ band၊ dating-only) | Product + Eng |
-| `O-6` | Store payments (Play Billing / StoreKit သို့မဟုတ် counsel B/C) — `[O]-07` အရ OPEN ဆက် | Owner + Legal |
-| `O-7` | T-21…T-35 မူရင်း ရှိမရှိ | Owner |
-| `O-8` | Dashboard runtime (Flutter Web — `[O]-01` ဖြင့် ဖြေပြီး၊ လက်မှတ် စောင့်) | Owner |
-| `O-9` | Host region (`[Q]` — Myanmar latency၊ data residency၊ cost နှိုင်းယှဉ်ပြီးမှ) | Owner + Eng |
-| `O-10` | iOS ထွက်ရှိချိန် — `[O]-03` အရ Global scope ဖြစ်လို့ **အစီအစဥ်သာ** ကျန် | Owner |
-| `O-11` | `applicationId` (`[Q]` — Play Console ownership စစ်ပြီးမှ; archive R1 `mm.nexushub.nexus_app`) | Owner |
-| `O-12` | Location A1–A3 — Nearby Discovery ကို ဆက်ထားမလား (`[Q]`) | Owner + Product |
-| `O-13` | Session Refresh TTL (`[Q]`) — access ၁၅ မိနစ် အတည်၊ refresh TTL မရှိ | Owner |
-| `O-14` | NFR + RTO/RPO (`[Q]`) — `C-04` | Owner + Eng |
-| `O-15` | T-21…T-35 scope (`[Q]`/`[GAP]`) | Owner |
-| `O-16` | App Attest ကို provider အဖြစ် အတည်ပြုမလား (`[Q]`) | Owner |
+| `O-1` | Premium restore ↔ ဖုန်းပြောင်းခြင်း ဆက်စပ်မှု | `[Q]` — Product |
+| `O-2` | Data purge ကာလ + evidence ထိန်းသိမ်းမှု | `[Q]` — Legal |
+| `O-3` | Cooldown ကို provider identity အပေါ် ထည့်မလား | `[Q]` — Owner |
+| `O-4` | `D-09` ကာလ ၃ ခု legal အတည်ပြုချက် | `[Q]` — Legal |
+| `O-5` | Location doc O-1…O-7 အတွင်း ကျန်စရာ (radius၊ refresh၊ dating-only) | `[Q]` — Product + Eng |
+| `O-6` | Store payments (Play Billing / StoreKit / counsel B/C) | `[Q]` — `[O]-07` အရ OPEN ဆက် |
+| `O-7` | T-21…T-35 မူရင်း ရှိမရှိ | `[GAP]` — Owner |
+| `O-8` | Dashboard runtime | ✅ `[O]-01` |
+| `O-9` | Host region | `[Q]` — Owner + Eng |
+| `O-10` | iOS ထွက်ရှိချိန် | `[O]-03` အရ scope ပြီး၊ **အစီအစဥ်သာ** ကျန် |
+| `O-11` | `applicationId` ↔ Play Console | `[Q]` — Owner |
+| `O-12` | Nearby Discovery A1–A3 | ✅ **`[O]-08`** — ဆက်ထားမည် |
+| `O-13` | Session refresh TTL | ✅ **`[O]-09`** — ၃၀ ရက် / absolute ၉၀ ရက် |
+| `O-14` | NFR + RTO/RPO | ✅ **`[O]-10`** — §10A |
+| `O-15` | T-21…T-35 scope | `[GAP]` — Owner |
+| `O-16` | App Attest ကို provider အဖြစ် အတည်ပြုမလား | `[Q]` — Owner |
 
 ---
 
@@ -340,39 +375,43 @@ Rev B တွင် မှတ်တမ်းတင်ထားသည့် အတ
 
 ---
 
-## §14. Owner ဆုံးဖြတ်ချက် လိုအပ်ဆဲ (freeze မတိုင်မီ)
+## §14. ဆုံးဖြတ်ချက် အခြေအနေ
 
 | # | ကိစ္စ | အခြေအနေ |
 |---|---|---|
-| 1 | Stack (`C-01`) | `[O]-01` — **လက်မှတ် စောင့်** |
-| 2 | Location (`C-02`) | ⚠️ PARTIAL — Personal `[O]-02` / Nearby A1–A3 `[Q]` (`O-12`) |
-| 3 | Platform (`C-03`) | `[O]-03` — **လက်မှတ် စောင့်** |
-| 4 | Session refresh TTL | `[Q]` → `O-13` (access ၁၅ မိနစ် အတည်) |
-| 5 | Attestation (`C-06`) | `[O]-04` Risk Signal; App Attest `[Q]` |
-| 6 | NFR (`C-04`) | `[Q]` → `O-14` |
-| 7 | Store payments (`RD-021`) | OPEN ဆက်ထား (`[O]-07`) |
-| 8 | T-21…T-35 | `[GAP]`/`[Q]` → `O-15` |
-| 9 | Legal | `[Q]` — `D-09` ကာလ ၃ ခု၊ `D-11` hold (`O-4`) |
-| 10 | ID namespace (`C-08`) | `[O]-06` — `RD-` prefix (လက်မှတ် စောင့်) |
+| 1 | Stack (`C-01`) | ✅ `[O]-01` — Go + GraphQL BFF + Flutter Web + GCP KMS |
+| 2 | Location (`C-02`) | ✅ `[O]-02` + `[O]-08` — township-only profile / Nearby geohash-7 |
+| 3 | Platform (`C-03`) | ✅ `[O]-03` — Android + iOS, Global |
+| 4 | Session (`O-13`) | ✅ `[O]-09` — ၁၅ မိနစ် / ၃၀ ရက် / ၉၀ ရက် absolute |
+| 5 | Attestation (`C-06`) | ✅ `[O]-04` + `[O]-05`; App Attest `[Q]` (`O-16`) |
+| 6 | NFR (`C-04`) | ✅ `[O]-10` — §10A |
+| 7 | Store payments (`RD-021`) | `[Q]` — OPEN ဆက် (`[O]-07`) |
+| 8 | T-21…T-35 | `[GAP]` — `O-15` |
+| 9 | Legal (`D-09`, `D-11`) | `[Q]` — `O-4` |
+| 10 | ID namespace (`C-08`) | ✅ `[O]-06` — `RD-` prefix |
 | 11 | Host region / `applicationId` | `[Q]` — `O-9`, `O-11` |
 | 12 | App Attest provider | `[Q]` — `O-16` |
+
+**လက်မှတ် လိုအပ်ဆဲ:** `[O]-01…10` အားလုံး (§15)။ ကျန် `[Q]`/`[GAP]` ၆ ခု ဖြေပြီးမှ `FROZEN`။
 
 ---
 
 ## §15. Ratification
 
-| ကဏ္ဍ | အတည်ပြုသူ | နေ့စွဲ |
-|---|---|---|
-| Identity / Security | | |
-| UX / Product | | |
-| Stack (`C-01` / `[O]-01`) | | |
-| Location (`C-02` / `[O]-02`) | | |
-| Platform (`C-03` / `[O]-03`) | | |
-| Attestation (`C-06` / `[O]-04`, `[O]-05`) | | |
-| ID namespace (`C-08` / `[O]-06`) | | |
-| Legal (`D-09`, `D-11`) | | |
-
-**လက်မှတ် မပြည့်မချင်း `DRAFT`။** `[O]` တစ်ခုစီကို လက်မှတ်ထိုးပြီးမှ `RATIFIED` သို့ ပြောင်းမည်။
+| ကဏ္ဍ | ဆုံးဖြတ်ချက် | အတည်ပြုသူ | နေ့စွဲ |
+|---|---|---|---|
+| Identity / Security | `INV-01…16` | | |
+| UX / Product | `UX-01…14` | | |
+| Stack | `[O]-01` | | |
+| Location — profile | `[O]-02` | | |
+| Platform | `[O]-03` | | |
+| Attestation | `[O]-04`, `[O]-05` | | |
+| ID namespace | `[O]-06` | | |
+| Store payments | `[O]-07` | | |
+| Nearby Discovery | `[O]-08` | | |
+| Session | `[O]-09` | | |
+| NFR / RTO / RPO | `[O]-10` | | |
+| Legal | `D-09`, `D-11` | | |
 
 ---
 
