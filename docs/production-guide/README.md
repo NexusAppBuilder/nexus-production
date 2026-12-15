@@ -4,7 +4,7 @@
 
 **The guide set is not here.** Parts 00–16 live in `project-building/` by process folder; main process anchors are root `README.md`, `evidence/`, and `references/`. See the root `README.md`.
 
-These files were **historical provenance only** — never live rules, never the guide set. Precedence is unchanged (`RD-026`): owner decisions > owner corpus (`Baseline/`) > rules program (`rules/`) > guide set (`project-building/` + root `README.md`) > repository code. Citations to these files inside `rules/` remain provenance citations, not live links (`rules/OWNER-DECISIONS.md` is append-only; changing the rules documents is a separate owner decision, `rules/RULES.md` §8).
+These files were **historical provenance only** — never live rules, never the guide set. Precedence is unchanged (`RD-026`): owner decisions > owner corpus (`Baseline/`) > rules program (`rules/`) > guide set (`project-building/` + root `README.md`) > repository code. Citations to these files inside `rules/` remain provenance citations, not live links. `rules/` itself was removed from the working tree on owner instruction, 2026-12-15 (git history only, last at commit `aec8c9c`), so no rules document is live in the working tree either.
 
 ## Removed — conflicting content (8 of 8)
 

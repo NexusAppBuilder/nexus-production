@@ -24,17 +24,17 @@ Nothing here is "done" because it is written: an item is done only when its evid
 
 ## 1. Precedence in this repository (read first)
 
-The repository already carries an Owner-ratified rules program. Per `rules/README.md` and `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15), the five-layer order is:
+The repository's history carries an Owner-ratified rules program (`rules/`, removed from the working tree on owner instruction 2026-12-15 — files remain in git history at commit `aec8c9c`; see §7). Per `rules/README.md` and `RD-026` (2026-12-15), the five-layer order is:
 
-1. Owner written decision — `rules/OWNER-DECISIONS.md`
+1. Owner written decision — `rules/OWNER-DECISIONS.md` (history only)
 2. Owner source corpus — `Baseline/`
-3. Approved rules program — `rules/RULES.md` + `rules/00`–`06` (`APPROVED`)
+3. Approved rules program — `rules/RULES.md` + `rules/00`–`06` (`APPROVED`, history only)
 4. Technical guide proposals — this guide set (Parts 00–16, `project-building/AGENTS.md`, blueprints, prototype)
 5. Repository code — evidence of what exists, never authority
 
 A lower layer must not override a higher one. Where this guide set disagrees with a higher layer, the higher layer wins and the differing item is `OPEN` until the owner decides — do not silently pick a side. The conflicts already recorded are listed in §6.
 
-Because this guide set is layer 4 in this repository, its `AGENTS.md` is placed inside the guide set (`project-building/AGENTS.md`), not at the repository root, so it does not read as a competing root instruction file. The root operating rules of this repository are `rules/`.
+Because this guide set is layer 4 in this repository, its `AGENTS.md` is placed inside the guide set (`project-building/AGENTS.md`), not at the repository root, so it does not read as a competing root instruction file. The rules-program documents themselves are no longer in the working tree; their decisions remain recorded here and in `docs/production-guide/README.md` as the precedence history.
 
 ---
 
@@ -73,9 +73,10 @@ nexus-production/
 │   ├── 13-launch-postlaunch/ 15-LAUNCH-POSTLAUNCH.md
 │   └── 14-perplexity-process/ 16-PERPLEXITY-GUIDE.md
 ├── docs/production-guide/               # PROVENANCE RECORD ONLY (no copies kept) — see its README.md
-├── Baseline/                              # layer 2 owner source corpus
-└── rules/                                 # layer 1 + layer 3 Owner-ratified rules program
+└── Baseline/                              # layer 2 owner source corpus
 ```
+
+`rules/` is **not in the working tree** (removed 2026-12-15 on owner instruction; all 11 files remain in git history at commit `aec8c9c`). See §7.
 
 There is one `evidence/` folder only (repository root). Gate evidence and item evidence both go there — no nested duplicate.
 
@@ -89,7 +90,7 @@ There is one `evidence/` folder only (repository root). Gate evidence and item e
 
 | Order | Read | Why |
 |---|---|---|
-| 0 | `rules/README.md` → `rules/RULES.md` → `rules/00`–`06` (repository) | The approved layer-3 program; it outranks this guide set |
+| 0 | `rules/README.md` → `rules/RULES.md` → `rules/00`–`06` (git history only, last at commit `aec8c9c`; not in the working tree) | The approved layer-3 program; it outranks this guide set |
 | 1 | `project-building/00-foundations/00-INDEX.md` | Guide rules, decision register, conventions, DoD |
 | 2 | `project-building/00-foundations/01-PRODUCT-ARCHITECTURE.md` | Personas, tiers, topology, ADRs, environments |
 | 3 | `project-building/00-foundations/02-DEVELOPMENT.md` | Repo layout, local setup, migrations, run/test commands |
@@ -143,7 +144,7 @@ Procedure: open `evidence/Gx.md` from the Part 13 §10.1 template, record the ca
 
 ### 3.5 Current state (2026-12-15)
 
-- The local working copy contains `README.md`, `evidence/`, `references/` (main process anchors), `project-building/` (guide set, process folders), `Baseline/` (owner corpus), `rules/` (approved rules program), `.gitattributes`, `.gitignore`.
+- The local working copy contains `README.md`, `evidence/`, `references/` (main process anchors), `project-building/` (guide set, process folders), `Baseline/` (owner corpus), `docs/production-guide/README.md` (provenance audit record), `.gitattributes`, `.gitignore`. `rules/` was removed from the working tree on owner instruction (git history only).
 - `backend/`, `apps/`, and `contracts/` are **not in the repository yet**, so Phase 0 baseline / gate G0 cannot run. Record it as `BLOCKED: source not in local repo`. Do not fabricate baseline output, and do not start feature code before the Phase 0 baseline exists (`project-building/AGENTS.md` §14).
 - Old/draft files were removed from the working tree on owner instruction; they remain in git history — see §7.
 
@@ -188,7 +189,7 @@ Procedure: open `evidence/Gx.md` from the Part 13 §10.1 template, record the ca
 
 ## 6. Recorded conflicts — do not silently resolve
 
-The guide set was authored before the repository's Owner-ratified rules program (`rules/`, 2026-12-15). The following differences are recorded here; each needs an owner decision before either side is relied on.
+The guide set was authored before the repository's Owner-ratified rules program (`rules/`, 2026-12-15; files now in git history only, see §7). The following differences are recorded here; each needs an owner decision before either side is relied on.
 
 | ID | Conflict | Position recorded today (2026-12-15) |
 |---|---|---|
@@ -207,7 +208,8 @@ The guide set was authored before the repository's Owner-ratified rules program 
 | Archived baseline revisions and recovery archive | `Baseline/[H]/` |
 | Archived commit plan | `docs/archive/` |
 | Rules appendix / draft files | `rules/NEXUS-RULES-v1.0.md`, `rules/NEXUS-RULES-APPENDIX-MAP.md`, `rules/APPENDIX-REMEDIATION.md`, `rules/REV5-RE-DERIVATION-DRAFT.md` |
+| Rules program (all 11 files) | `rules/` — `00-program-index.md` … `06-repository-protection.md`, `OWNER-DECISIONS.md`, `README.md`, `RULES.md`, `SHA256SUMS` (removed 2026-12-15; last in git commit `aec8c9c`) |
 | Superseded baseline copy | `NEXUS-BASELINE-v1.0.md` |
 | Superseded guide location | `docs/production-guide/` — guide parts moved to `README.md` + `project-building/` + `evidence/` + `references/`; the folder now holds only the provenance audit record (see §2 and `docs/production-guide/README.md`) |
 
-Tracked files that were removed remain in git history. `rules/OWNER-DECISIONS.md` (append-only) and `rules/README.md` still cite some of these removed files as historical sources; the eight files actually cited by `rules/` were restored as provenance copies in `docs/production-guide/` on 2026-12-15, then removed after audit because their content conflicts with the guide set (0 kept, 8 removed — conflict table in `docs/production-guide/README.md`). Changing the rules documents is a separate owner decision (`rules/RULES.md` §8).
+Tracked files that were removed remain in git history. The `rules/` files (including `rules/OWNER-DECISIONS.md`, append-only, and `rules/README.md`) were removed from the working tree on owner instruction, 2026-12-15; they remain readable at commit `aec8c9c` and still cite some removed files as historical sources. The eight files cited by `rules/` were restored as provenance copies in `docs/production-guide/` on 2026-12-15, then removed after audit because their content conflicts with the guide set (0 kept, 8 removed — conflict table in `docs/production-guide/README.md`).
