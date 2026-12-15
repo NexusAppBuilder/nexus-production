@@ -1,0 +1,48 @@
+﻿# ---- secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+secrets/
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+
+# ---- Go ----
+/bin/
+*.exe
+*.test
+*.out
+
+# ---- Flutter / Dart ----
+.dart_tool/
+/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# ---- Android ----
+android/.gradle/
+android/local.properties
+android/key.properties
+*.apk
+*.aab
+
+# ---- iOS ----
+ios/Pods/
+ios/.symlinks/
+*.mobileprovision
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- logs ----
+*.log
