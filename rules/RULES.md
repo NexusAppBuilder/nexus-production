@@ -6,7 +6,7 @@
 |---|---|
 | Program | NEXUS Global Production Engineering Program |
 | Direction | Performance First · Android + iOS · Global Grade · Staged Production |
-| Rule set version | `0.1` |
+| Rule set version | `0.2` |
 | Status | `PROPOSED` — in force as working rules for every session; owner ratification pending (see each file §10) |
 | Files | 8 (`RULES.md` + `00`…`06`) |
 | Integrity | `SHA256SUMS` in this directory |
@@ -64,9 +64,23 @@ Owner written decision
 
 ## 4. Every claim carries a state
 
-`APPROVED` · `PROPOSED` · `PENDING` · `OPEN` · `[GAP]` · `[H]`
+**Canonical vocabulary:** `APPROVED` · `PROPOSED` · `PENDING` · `OPEN` · `[GAP]` · `[H]`
 
 A sentence without a state is a defect. A missing value is `[GAP]` plus a question — **never** a plausible number.
+
+### 4.1 Document aliases (recognized, lowest privilege)
+
+The baseline and owner documents use short markers. They are accepted as **display aliases** and never override the canonical set:
+
+| Alias | Expands to | Meaning | May an agent act? |
+|---|---|---|---|
+| `[O]` | `APPROVED` | Owner-recorded decision | Yes |
+| `[Q]` | `PENDING` / `OPEN` | Question awaiting an answer | No |
+| `[P]` | `PROPOSED` | Engineer's proposal | No |
+| `[H]` | `[H]` | Historical | No |
+| `[GAP]` | `[GAP]` | Source does not exist | No |
+
+**Conflict rule:** if an alias and the canonical state disagree in the same sentence, the **more restrictive** one wins — `[Q]` beats `[O]`, and `[GAP]` beats everything. An item marked `[O]` without a named owner decision ID is treated as `PROPOSED`.
 
 ---
 
@@ -126,6 +140,7 @@ A commit that cites no rule is rejected by review.
 - A change to `SHA256SUMS` in the same commit as the files it covers.
 - Rules are never edited to match an implementation. The implementation changes, or the owner amends the rule.
 - Superseded rule files are archived, never deleted.
+- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set.
 
 ---
 
