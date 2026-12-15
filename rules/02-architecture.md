@@ -1,6 +1,6 @@
 # 02 — Architecture
 
-**Rule ID:** `ARC` · **Version:** 0.1 · **Status:** `PROPOSED` · **Owner:** product owner + engineering lead
+**Rule ID:** `ARC` · **Version:** 0.2 · **Status:** `PROPOSED` · **Owner:** product owner + engineering lead
 
 ---
 
@@ -83,8 +83,10 @@ Client architecture (Android + iOS), service boundaries, API surface, data owner
 
 ## 9. Source References
 
-`nexus-social-shell-v16.html` (prototype behavior), `nexus-v15-production-blueprint.md` (product blueprint), Building Documents v1.0 (navigation, tabs, flows), Identity v1.2 + Detailed Technical Summary (identity architecture), Location / Nearby (module isolation), Abuse & Offline-First (offline architecture), `NEXUS-BASELINE-v2.0` Rev A §10 (`C-01` stack conflict — `OPEN`).
+`nexus-social-shell-v16.html` (prototype behavior), `nexus-v15-production-blueprint.md` (product blueprint), Building Documents v1.0 (navigation, tabs, flows), Identity v1.2 + Detailed Technical Summary (identity architecture), Location / Nearby (module isolation), Abuse & Offline-First (offline architecture), `NEXUS-BASELINE-v2.0` Rev A §10 (`C-01` stack conflict — closed by `[O]-01`; `rules/OWNER-DECISIONS.md`).
 
 ## 10. Approval & Change Control
 
 An architecture change requires: an ADR, the owning rule reference, a preservation check, and owner approval when it alters approved product behavior. Stack-level changes additionally require the owner to close the relevant decision record before any code is written.
+
+Change log: `0.2` — §9 source reference updated: `C-01` closed by `[O]-01` (`rules/OWNER-DECISIONS.md`, 2026-12-15).

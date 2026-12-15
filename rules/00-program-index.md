@@ -109,7 +109,7 @@ A rule breach is not a style comment. It is a defect with the same weight as a f
 Design gate → Build gate → Security gate → Performance gate → Release gate → Staged rollout
 ```
 
-Gate names and numeric thresholds are **`PENDING`** owner ratification (`C-04`, `O-6`). The sequence itself is **`APPROVED`** (Staged Production direction).
+Gate names are **`PENDING`** owner ratification (`O-6`, rules 00). Numeric performance and reliability targets are owner decision `[O]-10` (`rules/OWNER-DECISIONS.md`; targets only, never measurements without an artifact — `PERF-15`). The sequence itself is **`APPROVED`** (Staged Production direction).
 
 A gate closes only on evidence that is (a) produced by a command or device run, (b) reproducible, and (c) linked from the gate file. An unmeasurable target **MUST NOT** be marked PASS.
 
@@ -182,6 +182,6 @@ Program corpus (`[H]` where conflicting): `NEXUS-BASELINE-v2.0` Rev A; R2 number
 | Field | Value |
 |---|---|
 | Owner | ____________________ |
-| Version | 0.2 (`PROPOSED`) |
+| Version | 0.3 (`PROPOSED`) |
 | Ratified on | __________ |
-| Change log | 0.1 — initial spine, binds rules 01–06 · 0.2 — precedence aligned to the owner-stated five-layer order (`RD-026`, 2026-12-15); `baseline v2.0` layer removed (`BL-GAP-022`) |
+| Change log | 0.1 — initial spine, binds rules 01–06 · 0.2 — precedence aligned to the owner-stated five-layer order (`RD-026`, 2026-12-15); `baseline v2.0` layer removed (`BL-GAP-022`) · 0.3 — gate line `C-04` pointer updated to `[O]-10`; gate names remain `PENDING` (`O-6`, rules 00) |

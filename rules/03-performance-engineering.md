@@ -1,6 +1,6 @@
 # 03 — Performance Engineering
 
-**Rule ID:** `PERF` · **Highest engineering priority** · **Version:** 0.1 · **Status:** `PROPOSED`
+**Rule ID:** `PERF` · **Highest engineering priority** · **Version:** 0.2 · **Status:** `PROPOSED`
 
 ---
 
@@ -91,8 +91,10 @@ App startup, rendering and frame pacing, feed/navigation/scrolling, network and 
 
 ## 9. Source References
 
-Owner corpus: Location / Nearby (read-path ladder, total read timeout, geospatial query costs); Abuse & Offline-First (local-first reads, outbox); Building Documents v1.0 (feed layouts, carousel rules); Identity v1.2 (startup session check). Program targets: R2 numbered guide (NFR/SLO set) and `NEXUS-BASELINE-v2.0` Rev A §10 `C-04` — **conflicting numeric sets, therefore `PENDING`**.
+Owner corpus: Location / Nearby (read-path ladder, total read timeout, geospatial query costs); Abuse & Offline-First (local-first reads, outbox); Building Documents v1.0 (feed layouts, carousel rules); Identity v1.2 (startup session check). Program targets: R2 numbered guide (NFR/SLO set) and `NEXUS-BASELINE-v2.0` Rev A §10 `C-04` were conflicting numeric sets → resolved by owner decision `[O]-10` (`RevC.2` §10A, 2026-12-15; copied forward in `rules/OWNER-DECISIONS.md`). Targets are not measurements and a PASS still requires an artifact (`PERF-15`).
 
 ## 10. Approval & Change Control
 
 Budget values change only by owner decision; this rule changes only with a version bump. A budget that cannot be measured MUST be replaced by one that can, not silently dropped.
+
+Change log: `0.2` — §9 source reference updated: numeric sets resolved by `[O]-10`; targets only, no PASS without an artifact (`PERF-15`; `rules/OWNER-DECISIONS.md`, 2026-12-15).

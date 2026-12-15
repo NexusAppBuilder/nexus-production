@@ -4,7 +4,9 @@
 **Basis:** map v1.4 (§6 items 1–3, §7) · `Baseline/[H]/NEXUS-BASELINE-v2.0-RevC.1.md` / `RevC.2.md` · tracked owner corpus under `Baseline/` (`IDENTITY-DESIGN-GUIDE-v1.2.md`, `IDENTITY-TECH-SUMMARY.md`, `CONSOLIDATED-BUILD.md`, `LOCATION-NEARBY.md`, `ABUSE-OFFLINE.md`, `DECISION-RATIFICATION.md`) · root `NEXUS-BASELINE-v1.0.md` Rev 4 §4–§7
 **Authorization:** owner instruction 2026-12-15 ("reconciliation နဲ့ corpus re-derivation ဆက်လုပ်ပါ"). Drafting only — **no existing file modified, nothing committed, nothing pushed**. No owner decision created, changed, dated or promoted (`GOV-04`, `GOV-P3`). No value invented (`GOV-09`, `PERF-02`).
 **Governing rules (`GOV-08`):** `01` claim states and decision records · `03` targets-not-measured · `04` identity/privacy/money · `05` gaps not invented · `06` repo state.
-**Precedence used:** owner written decision > owner corpus > program rules 00–06 (`PROPOSED`) > R2 technical proposals > code — owner statement 2026-12-15, **record pending** (map v1.4 §7.3).
+**Precedence used:** owner written decision > owner corpus > program rules 00–06 (`PROPOSED`) > R2 technical proposals > code — confirmed by `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15).
+
+> **Post-register update (2026-12-15; register commits `a0701bd`, `0502452`).** The owner decisions this draft recorded as pending are now in `rules/OWNER-DECISIONS.md`: `RD-025` confirms and copies forward `[O]-01`…`[O]-11`; `RD-026` records the five-layer precedence and fixed `00`/`RULES.md` §3; `RD-027` holds Rev 4 §6 (ledger/points/vouchers/boost/business posts/market) out of v1; `RD-028` excludes email-OTP recovery entirely; `RD-029` fixes the jitter period at 1 week. Rows below that still say "confirmation pending", "record pending", "OPEN-RECORD", "conflict OPEN" (Rev 4 §6 scope) or "Owner ruling needed" are **superseded** by those entries. Remaining open items are tracked in `rules/OWNER-DECISIONS.md` §2. The body and PREFLIGHT block below are otherwise the 2026-12-15 drafting-session snapshot.
 
 ```
 PREFLIGHT
@@ -228,9 +230,11 @@ Rev 4 §7's as-built product-domain table (Feed code, chat threads, whisper TTL,
 
 # PART C — What must happen before a corrected Rev 5 is issued
 
-1. **Owner confirms the archived decision record** (`[O]-01`…`[O]-11`, RevC.2 §1A:61–77) is in force and records it in a non-archived `GOV-02`-complete register (ID, statement, state, owner, date, rationale, source). Until then RevC.2 §1A is cited with "confirmation pending".
-2. **Owner records the email-OTP recovery ruling** with a free decision ID (`[O]-12`+ or `RD-`), stating whether email-OTP recovery is excluded; phone OTP/SMS removal is already corpus-grounded (`IDENTITY-DESIGN-GUIDE-v1.2.md:3,65–78`). Never cite `[O]-08` for this (taken by Nearby Discovery).
-3. **Owner records precedence** (ID/date); engineering then fixes `00`/`RULES.md` §3 (`BL-GAP-022`) and the preflight block discrepancy (`MAP-C17`).
-4. **Owner rules on the ledger/points/market status question** found in §6.4 / A4 (Rev 4 §6 is not corpus-backed; corpus lists Marketplace and In-app payment wallet as Won't-have v1) and confirms the Location doc phone-column correction (A5 #1) as an annotation, not a silent edit.
+> **Status (post-register, 2026-12-15):** items 1–4 are now recorded as `RD-025`…`RD-029` in `rules/OWNER-DECISIONS.md`; item 5 remains open (tracked in `OWNER-DECISIONS.md` §2); item 6 is the next step.
+
+1. **Owner confirms the archived decision record** (`[O]-01`…`[O]-11`, RevC.2 §1A:61–77) is in force and records it in a non-archived `GOV-02`-complete register (ID, statement, state, owner, date, rationale, source). Until then RevC.2 §1A is cited with "confirmation pending". — **resolved: `RD-025`**
+2. **Owner records the email-OTP recovery ruling** with a free decision ID (`[O]-12`+ or `RD-`), stating whether email-OTP recovery is excluded; phone OTP/SMS removal is already corpus-grounded (`IDENTITY-DESIGN-GUIDE-v1.2.md:3,65–78`). Never cite `[O]-08` for this (taken by Nearby Discovery). — **resolved: `RD-028` (email-OTP excluded entirely)**
+3. **Owner records precedence** (ID/date); engineering then fixes `00`/`RULES.md` §3 (`BL-GAP-022`) and the preflight block discrepancy (`MAP-C17`). — **precedence resolved: `RD-026` (`00` + `RULES.md` §3 fixed); preflight-block difference `MAP-C17` still open**
+4. **Owner rules on the ledger/points/market status question** found in §6.4 / A4 (Rev 4 §6 is not corpus-backed; corpus lists Marketplace and In-app payment wallet as Won't-have v1) and confirms the Location doc phone-column correction (A5 #1) as an annotation, not a silent edit. — **scope resolved: `RD-027` (held — excluded from v1); phone-column annotation still a corpus correction request**
 5. **Owner / Legal close the remaining `[Q]`/`[GAP]` items** listed in A4 (at minimum `RD-021`, `D-09`/`D-11`, `D-12`, `O-15`, App Attest, `applicationId`).
 6. **Then** engineering issues the corrected Rev 5 draft against this re-derivation, with owner-authorized commit and hash; root `NEXUS-BASELINE-v1.0.md` Rev 4 (`2eff379d…`) remains the `PROPOSED` baseline of record until that point.
