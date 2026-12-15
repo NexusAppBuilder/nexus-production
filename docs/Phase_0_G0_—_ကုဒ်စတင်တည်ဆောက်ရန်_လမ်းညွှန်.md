@@ -21,6 +21,7 @@ G0 ပိတ်ပြီးမှသာ Phase 1 (identity) ကို စတင�
 ## 1. လက်ရှိအခြေအနေ (တိတိကျကျ)
 
 > **Canonical မှတ်ချက်:** အောက်ပါ ဇယားသည် guide ရေးစဉ်က sandbox/repo အခြေအနေကို ဖော်ပြထားခြင်းဖြစ်သည်။ ဤ repo snapshot (`HEAD b08a5cb`, 2026-12-16) တွင် tracked ဖိုင်များမှာ `Baseline/`၊ `project-building/`၊ `references/`၊ `README.md`၊ `docs/production-guide/README.md`၊ `evidence/.gitkeep` သာ ဖြစ်သည် — `backend/`၊ `apps/`၊ `contracts/`၊ `scripts/`၊ `deploy/`၊ `.github/workflows/`၊ `docker-compose.dev.yml`၊ `Makefile`၊ `.gitleaks.toml`၊ `docs/production-guide/evidence/G0.md`၊ `EXECUTION-PLAN.md`/`SESSION-STATE.md`/`CHANGELOG.md` များကို မတွေ့ရပါ။ ထို့ကြောင့် "အသစ် ထည့်ပြီး" ဆိုသော အချက်များကို verified အဖြစ် မမှတ်ရပါ — owner အတည်ပြုချက်/artifact လိုသည်။
+> *(Update 2026-12-16: `origin/main` သည် `7128610` — PR #4 (`9ff8e45`, ဤ guide နှင့် Master Guide v1.3.1) နှင့် PR #5 (`7128610`, G0 evidence record) merge ပြီးဖြစ်သည်။ Tracked tree တွင် code/CI ဖိုင်များ (`backend/`, `.github/workflows/`, `docker-compose.dev.yml`, `Makefile`, `.gitleaks.toml` စသည်) မရောက်သေးပါ။)*
 
 | အရာ | အခြေအနေ | မှတ်ချက် |
 |---|---|---|
@@ -37,6 +38,21 @@ G0 ပိတ်ပြီးမှသာ Phase 1 (identity) ကို စတင�
 > "local green is not evidence" — အထောက်အထားဆိုသည်မှာ commit SHA + CI run + artifact သုံးခုတွဲသာ။
 >
 > **Canonical မှတ်ချက်:** `G0` နှင့် `G1`–`G8` သည် guide-local working label များသာဖြစ်သည်။ Owner-ratified gate အမည်များမှာ `RD-037` — Design gate → Build gate → Security gate → Performance gate → Release gate → Staged rollout။ Row တစ်ခုကို artifact မရှိဘဲ PASS မရေးရ (`GOV-09`); `OPEN`/`PENDING` ကို resolved အဖြစ် မသုံးရ (`GOV-10`)။
+
+### 1.1 G0 evidence record — verified findings (2026-12-16)
+
+> **မှတ်ချက်:** အောက်ပါအချက်များသည် `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` (guide-local evidence record; PR #5 ဖြင့် `7128610` တွင် tracked) ကို ဤ repo (`NexusAppBuilder/nexus-production`) နှင့် gh/git ဖြင့် တိုက်စစ်ထားသည့် ရလဒ်များဖြစ်သည် — guide-local `PROPOSED`၊ canonical decision မဟုတ်။
+
+| အချက် | Verify ရလဒ် (2026-12-16) |
+|---|---|
+| Candidate SHA `aacdcce34ae59b5f6f327d41b882f88f24645cfc` | ဤ repo ၏ history တွင် **မရှိပါ** (`git cat-file` → not found; commits 43 at `7128610`) — အခြား repo snapshot ၏ SHA ဖြစ်သည် |
+| CI run `49642488140` | repo `cmasoftwarecom-cell/Nexus` တွင် ရှိသည် — workflow `verify`, conclusion `success`, headSha `aacdcce…` (gh verified); ဤ repo ၏ Actions တွင် HTTP 404 |
+| "PR #1 draft — `docs/rules-v1`" | ဤ repo ၏ PR #1 သည် `ci/g0-supply-chain` (`MERGED`) — မကိုက်ညီပါ |
+| Evidence row 1/2/4/5 (`PASS`) | အခြား repo snapshot အတွက် **provenance သာ** — ဤ repo ၏ tracked tree တွင် `backend/`, `scripts/backup-restore-drill.sh`, `.github/workflows/verify.yml`, `.gitleaks.toml` မရှိသဖြင့် ဤ repo ၏ ဂိတ်အထောက်အထားအဖြစ် မမှတ်ရ (`GOV-09`) |
+| Evidence row 3, 6 | evidence record အရ `OPEN` (Docker host / staging host မရှိသေးဟု ဆို) — ဤ repo တွင် `docker-compose.dev.yml`/staging artifact မရှိသဖြင့် ဤ repo ၌ သီးခြား စစ်ဆေးထားခြင်း မရှိပါ (`[H]` unverified) |
+| Evidence row 7 | `OPEN`/unverified — ဤ repo ၌ protection/rulesets API သည် HTTP 403 (plan limitation: "Upgrade to GitHub Pro or make this repository public") ပြန်သည်; ဖိုင်ပါ `404 Branch not protected`/`[]` နှင့် မတူပါ |
+| Local secret scan "23 commits" | ထို snapshot အတွက်သာ — ဤ repo တွင် commits 43 at `7128610` (41 at `9ff8e45`; 2026-12-16); ဤ repo အတွက် gitleaks output မှတ်ထားခြင်း မရှိပါ |
+| ဂိတ်အခြေအနေ | **G0 မပိတ်သေးပါ။** Row တစ်ခု ပိတ်မည်ဆိုလျှင် ဤ repo ၏ လက်ရှိ SHA ပေါ်တွင် ပြန်လည် run ပြီး commit SHA + CI run URL + artifact ကို ဤ repo အတွင်း မှတ်ရမည်; sign-off ကို Engineering/Product/Owner ကိုယ်တိုင် ဖြည့်ရမည် (`GOV-04`) |
 
 ## 2. ကြိုတင်လိုအပ်ချက်
 
@@ -160,6 +176,8 @@ branch protection တွင် required check အဖြစ် `docs` နှင�
 
 > **Canonical မှတ်ချက်:** အထက်ပါ row များ၏ artifact သတ်မှတ်ချက်သည် guide-local `PROPOSED` ဖြစ်သည်။ `.gitleaks.toml` (allowlist နှစ်ကြောင်း) နှင့် `verify.yml` သည် ဤ repo snapshot တွင် မတွေ့ရပါ — `[H]` unverified။ ဂိတ်အမည် `G0`/`G8` သည် guide-local working label ဖြစ်ပြီး `RD-037` ၏ ratified gate အမည်များနှင့် ရောမရ။ Store payments (`[O]-07`/`RD-021` `OPEN`) နှင့် canonical `O-11` `applicationId` (`PENDING`, `APK-02`) သည် ဤဂိတ်၏ row များတွင် မပါဝင်သော်လည်း သက်ဆိုင်ရာ store/G8 အလုပ်များကို ပိတ်ထားသည်။
 
+> **လက်ရှိ evidence record (2026-12-16): `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` (`7128610` တွင် tracked) သည် row 1/2/4/5 ကို PASS ဟု မှတ်ထားသော်လည်း ၎င်း၏ candidate SHA `aacdcce…` နှင့် CI run `49642488140` သည် အခြား repo (`cmasoftwarecom-cell/Nexus`) ၏ snapshot ဖြစ်သည် — ဤ repo တွင် ထို SHA မရှိသဖြင့် provenance သာ။ Row 3 နှင့် 6 သည် `OPEN`; row 7 သည် ဤ repo ၌ protection/rulesets API HTTP 403 (plan limitation) ကြောင့် unverified။ အသေးစိတ်ကို §1.1 တွင် ကြည့်ပါ။**
+
 ## 10. အဆင့် ၈ — အခြေအနေ စာရွက်များ ပြင်ပါ
 
 G0 ပိတ်သောအခါ `EXECUTION-PLAN.md` နှင့် `SESSION-STATE.md` ရှိ Phase 0 status ကို
@@ -170,7 +188,7 @@ G0 ပိတ်သောအခါ `EXECUTION-PLAN.md` နှင့် `SESSION-S
 
 ## 11. ဘယ်ဖိုင်က ဘာအတွက်
 
-| ဖိုင် | တာဝန် | Repo snapshot (HEAD `b08a5cb`) |
+| ဖိုင် | တာဝန် | Repo snapshot (`origin/main` `7128610`, 2026-12-16) |
 |---|---|---|
 | `docker-compose.dev.yml` | Postgres 16-3.4 (PostGIS — `PROPOSED`) + Redis 7၊ port 5434/6380၊ healthcheck | မတွေ့ရ — `[H]` unverified |
 | `.env.example` | BFF ဖတ်မည့် variable အားလုံး၊ တန်ဖိုးအလွတ် (`PROPOSED`; guide set env စာရင်းနှင့် နာမည်များ ပြန်ညှိရမည်) | မတွေ့ရ — `[H]` unverified |
@@ -178,6 +196,7 @@ G0 ပိတ်သောအခါ `EXECUTION-PLAN.md` နှင့် `SESSION-S
 | `.github/workflows/verify.yml` | `docs`+`security` အမြဲ၊ ကုဒ် job များ guard ဖြင့် (`PROPOSED`) | မတွေ့ရ — `[H]` unverified |
 | `docs/production-guide/evidence/G0.md` | ဂိတ်အထောက်အထား ဇယား (`PROPOSED`; `13-QA-RELEASE-GATES.md:471` က ဤလမ်းကြောင်းကို ဖော်ပြသည်) | မတွေ့ရ (`docs/production-guide/` ၌ `README.md` သာ) |
 | `.gitleaks.toml` | default rule များ + API ဥပမာ string နှစ်ခုအတွက် ကျဉ်းမြောင်းသော allowlist (`PROPOSED`) | မတွေ့ရ — `[H]` unverified |
+| `docs/G0 Gate Evidence — Nexus (partial, 4_7 rows).md` | guide-local evidence record (canonical-aligned 2026-12-16; `PROPOSED`) — §1.1 verified findings ပါ | tracked (PR #5, `7128610`); row 1/2/4/5 သည် အခြား repo snapshot ၏ provenance သာ |
 
 ## 12. မလုပ်ရမည့်အရာများ
 
