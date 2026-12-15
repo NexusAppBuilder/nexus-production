@@ -8,6 +8,11 @@
 
 This is the master index. Read it first; it defines the rules every other part assumes.
 
+> **Recorded conflicts and scope hold (README §6):**
+> - **C-03 — scope hold (`RD-027` `APPROVED`):** ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 and not carried into the corrected Rev 5. Any decision, invariant, schema, endpoint, screen, or schedule in this guide set that describes those domains is retained as post-v1 design reference only; do not build them in v1. Premium (`RD-038`) is unaffected.
+> - **C-05 — location wording:** "township-level only" applies to the personal profile and content (`[O]-02`). Nearby Discovery is a separate retained module governed by `[O]-08` (`RD-029`, `RD-031`, `RD-032`).
+> - **C-06 — guest identity (`OPEN`):** the guide-set model is Google/Apple sign-in only; the corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts and `POST /auth/guest`. Owner decision required — do not silently resolve.
+
 ---
 
 ## 1. How to use this guide
@@ -102,7 +107,7 @@ All product/engineering decisions that materially shape the build. Each has an o
 | D-003 | GraphQL BFF as the only mobile-facing API; REST only for auth, media, health | Ratified | One typed contract, fewer round trips, codegen for Flutter |
 | D-004 | Firebase/Firestore recommendation in `NEXUS-v7-PRODUCTION-SPEC-GAPS.md` B3 is void | Ratified 2026-11 | The product shipped on Go/Postgres instead |
 | D-005 | Dating isolated in its own service + DB role; 18+ only | Ratified | Safety/compliance blast-radius control |
-| D-006 | Township-level location only; **no lat/lng columns anywhere** | Ratified | Privacy promise made in-product; reduces breach impact |
+| D-006 | Personal profile/content location is township-level only; **no lat/lng columns on profile/content/business tables** (`[O]-02`); Nearby Discovery is a separate module governed by `[O]-08` (README §6 C-05) | Ratified + owner decisions | Privacy promise made in-product; reduces breach impact |
 | D-007 | Points are a server-side double-entry ledger; client balance is display-only | Ratified | Prevents tampering; required for refunds/audit |
 | D-008 | Business post price `round(reach_km × 10)`, `reach_km` chosen from owner-configured tiers | Ratified (product) | Preserves prototype behavior; see §11 for privacy-safe mapping |
 | D-009 | Verification fee 10,000 MMK one-time; boost 50 points | Ratified (product) | Matches prototype copy |
@@ -181,7 +186,7 @@ Rules:
 These are invariants. A PR that violates one is rejected regardless of feature value.
 
 1. **Secrets never enter the repo, logs, chat, or screenshots.** Environment files are mode `600`; CI secrets are masked; tokens are never printed even when debugging.
-2. **No GPS coordinates.** No `latitude`/`longitude`/`geography(Point)` columns for users, posts, groups, events, or businesses. Township strings only.
+2. **No stored coordinates for profile/content.** No `latitude`/`longitude`/`geography(Point)` columns for users, posts, groups, events, or businesses; raw GPS is memory-only and never reaches the DB. Township strings only (`[O]-02`). Nearby Discovery is a separate retained module governed by `[O]-08` (geohash-7 + weekly jitter 200–500 m; band/bearing only to the client; consent per `RD-032`; README §6 C-05).
 3. **No client-trusted money.** Points and MMK move only through balanced double-entry postings created server-side in one transaction with an idempotency key. Only the ledger module's posting path may update `ledger.balances` as its in-transaction aggregate; no other service writes it (S-01).
 4. **No business post in For You.** Enforced at query level and with a DB check/consumer guard; the client is not the enforcement point.
 5. **Dating is 18+ and isolated.** No dating data in social feeds, exports, or analytics dimensions below city level.
@@ -310,7 +315,7 @@ These come from the prototype and are contractual. Each maps to a test in Part 1
 | INV-05 | Business post cost = `round(reach_km × 10)` | Server pricing function; client previews |
 | INV-06 | Insufficient balance disables posting and shows Contact Nexus | Server rejects with `POINTS_INSUFFICIENT` |
 | INV-07 | Verification 10,000 MMK; boost 50 points | Server-configured entitlements, not UI flags |
-| INV-08 | Location stored/displayed at township level only | Column type + API validation + no geo types |
+| INV-08 | Personal profile and content location stored/displayed at township level only (`[O]-02`); Nearby Discovery is separate (`[O]-08`) | Column type + API validation; no raw GPS in DB (README §6 C-05) |
 | INV-09 | Growth features free for both tiers | No tier check on group/referral/event mutations |
 | INV-10 | One phone ↔ one account; migration limited | Device binding service + constraints |
 | INV-11 | Dating: 3 openers, 7-day dormancy, remote-configurable | `ops.remote_config` + service logic |

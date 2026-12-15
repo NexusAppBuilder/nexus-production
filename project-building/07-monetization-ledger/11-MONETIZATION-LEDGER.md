@@ -8,6 +8,8 @@ This part defines how money enters, moves, and leaves the system; how the points
 
 > **Single most important rule:** the client never decides a price, a balance, or a credit. Price, cost, deduction, and crediting are server-side, inside a transaction, with an idempotency key. Every financial mutation is a double-entry posting that sums to zero. Any operation that cannot be expressed that way does not ship.
 
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 and not carried into the corrected Rev 5. This entire part is retained as post-v1 design reference only; do not build, migrate, or expose these domains in v1. Premium entitlements (`RD-038`) are unaffected.
+
 ---
 
 ## 1. Model overview

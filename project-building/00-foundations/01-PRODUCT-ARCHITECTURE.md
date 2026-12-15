@@ -9,7 +9,7 @@
 
 ### 1.1 One-paragraph statement
 
-Nexus is a Myanmar-first social app where people share short, mood-tagged posts and photos with their township, discover nearby people and businesses, chat, and optionally use a separate 18+ dating surface. Businesses pay for reach: they buy **Nexus Points**, spend them on distance-priced posts that appear only in Nearby, and can verify their page and boost posts. Growth features (groups, local events, referrals) are free for everyone. Location is intentionally coarse: the system stores a **township**, never GPS coordinates.
+Nexus is a Myanmar-first social app where people share short, mood-tagged posts and photos with their township, discover nearby people and businesses, chat, and optionally use a separate 18+ dating surface. Businesses pay for reach: they buy **Nexus Points**, spend them on distance-priced posts that appear only in Nearby, and can verify their page and boost posts. Growth features (groups, local events, referrals) are free for everyone. Location is intentionally coarse for the personal profile and content: the system stores a **township**, never precise coordinates (`[O]-02`). Nearby Discovery is a separate retained module governed by `[O]-08` (geohash-7 + jitter; raw GPS memory-only and never reaches the DB; README §6 C-05). *(Points, business posts, boosts, and verification are held out of v1 by `RD-027` — README §6 C-03; described here as post-v1 design reference only.)*
 
 ### 1.2 Personas
 
@@ -363,10 +363,10 @@ Consequences: internal HTTP contracts need versioning; one module keeps types sh
 Status: Accepted (D-003).
 Consequences: persisted-query allowlist required; REST kept for auth/media/health only; schema changes require client codegen.
 
-### ADR-003 — Township-only location
+### ADR-003 — Township-only profile/content location; Nearby Discovery per `[O]-08`
 
-Status: Accepted (D-006).
-Consequences: no map features requiring coordinates; Nearby uses string equality on `township`; business reach is declared, not measured; analytics aggregate at township or coarser, with a minimum cohort size of 20.
+Status: Accepted (D-006; `[O]-02`, `[O]-08` — README §6 C-05).
+Consequences: profile/content location uses a township string; no precise coordinates are stored for profile/content/business tables; business reach is declared, not measured; analytics aggregate at township or coarser with a minimum cohort size of 20. Nearby Discovery is a separate retained module per `[O]-08` (`RD-029`, `RD-031`, `RD-032`): geohash-7 (153 m) + deterministic weekly jitter 200–500 m + `ST_SnapToGrid`; raw GPS is memory-only and never reaches the DB; the client receives distance band + bearing bucket only; Phase 1 uses geohash only (`RD-031`); device location requires explicit consent (`RD-032`).
 
 ### ADR-004 — Double-entry points ledger
 

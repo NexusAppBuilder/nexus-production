@@ -16,7 +16,7 @@ This part defines what is measured, how events are emitted and stored without vi
 2. **One event = one user action or one system outcome**, named `object_action` in the past tense (`post_created`, `boost_purchased`). No generic `click` events.
 3. **Event schema is a contract.** Every event and property is registered in the catalog (`docs/analytics/events.md` + the allowlist in code). Unknown events/properties are rejected in staging and dropped with a counter in production.
 4. **Pseudonymous by construction.** `user_id` is an internal UUID. There is no `email`, `phone`, `custom_id`, `display_name`, `post_text`, `message_text`, `media_url`, `lat`, `lng`, `ip`, or `user_agent` in the event payload.
-5. **Township, not coordinates.** Location context is `township_id` (a small FK), because the product only stores township anyway. A township with fewer than 20 active users is suppressed in reports.
+5. **Township, not coordinates.** Location context is `township_id` (a small FK); the personal profile/content store township only (`[O]-02`), and Nearby Discovery location (geohash-7 + jitter per `[O]-08`) never enters analytics; attribute names matching `lat|lng|latitude|longitude|gps` are rejected. A township with fewer than 20 active users is suppressed in reports.
 6. **Metrics are defined once.** Each KPI in §6 has one canonical SQL definition; no team member recomputes it in a spreadsheet differently.
 7. **Retention is explicit.** Raw events 90 days hot, 24 months cold (Parquet on R2), then deleted. Rollups (no user-level rows) kept 36 months.
 

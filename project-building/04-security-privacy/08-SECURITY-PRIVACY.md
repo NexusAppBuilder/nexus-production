@@ -5,6 +5,8 @@
 
 Security here is not a checklist bolted on at the end. The product's promise is "share locally without being tracked"; the architecture must make that true even if the database is copied.
 
+> **Recorded conflicts and scope hold (README §6):** **C-03** — ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 (`RD-027` `APPROVED`); SEC-04, the financial retention row, and the business-points abuse case remain as post-v1 design reference only. **C-05** — township-only location applies to the personal profile and content (`[O]-02`); Nearby Discovery is a separate retained module governed by `[O]-08` (`RD-029`, `RD-031`, `RD-032`). **C-06** — guest identity is `OPEN`: the sign-in model in this guide set is Google/Apple only, while the corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts and `POST /auth/guest`. Do not silently resolve.
+
 ---
 
 ## 1. Security invariants
@@ -15,7 +17,7 @@ Security here is not a checklist bolted on at the end. The product's promise is 
 | SEC-02 | Every request is authenticated or explicitly public; no "trusted" internal route on the public listener | router + Nginx |
 | SEC-03 | Every object access re-checks ownership/role from the token, never from request input | resolvers + RLS |
 | SEC-04 | Money moves only through balanced ledger entries with idempotency | ledger + DB trigger |
-| SEC-05 | No GPS coordinates exist in any table, log, analytics event, or push payload | schema + code review |
+| SEC-05 | No raw GPS coordinates exist in any table, log, analytics event, or push payload; Nearby Discovery storage follows `[O]-08` (geohash-7 cell + jitter; README §6 C-05) | schema + code review |
 | SEC-06 | Uploaded media is re-encoded (EXIF stripped) before it is served | media worker |
 | SEC-07 | Staff actions are audited, and audit rows are immutable | DB trigger |
 | SEC-08 | Production secrets live in environment files (`600`) or the CI secret store, never in git | process |
@@ -31,7 +33,7 @@ Security here is not a checklist bolted on at the end. The product's promise is 
 | **Spoofing** | Stolen Google token replayed | Token signature/audience/expiry, nonce for Apple, device binding, refresh rotation | Attacker with a live device session until revocation |
 | **Tampering** | Client sends `cost=1` for a business post | Server computes price; DB guard checks reach; client cost ignored | None if code paths hold |
 | **Repudiation** | Staff denies suspending a user | Immutable audit with actor, reason, before/after | None |
-| **Information disclosure** | Database dump reveals user locations | Township-only storage; no coordinates; encrypted backups | Township re-identification in small cohorts (mitigated §5) |
+| **Information disclosure** | Database dump reveals user locations | Township-only profile/content storage; raw GPS never stored (`[O]-08` geohash-7 + jitter for Nearby Discovery); encrypted backups | Township re-identification in small cohorts (mitigated §5) |
 | **Denial of service** | Auth brute force, feed scraping | Rate limits, WAF, complexity limits, cursor caps | Volumetric DDoS depends on Cloudflare |
 | **Elevation of privilege** | Free user calls business mutation | Tier check server-side; business ownership trigger; RLS | None |
 | **Account takeover** | Refresh token theft | Rotation + reuse detection + device binding + push alert | Malware on device |
@@ -45,7 +47,7 @@ Security here is not a checklist bolted on at the end. The product's promise is 
 
 1. **Business points fraud:** someone tries to spend points without paying, or replay a top-up. Controls: server ledger, unique payment ref, idempotency, reconciliation, dual control on adjustments.
 2. **Account farming:** many accounts on one phone to evade bans. Controls: one active device binding, device migration limits, attestation risk score, registration cooldown after deletion/ban.
-3. **Location inference:** combining township + post time + business reach to find a person. Controls: no coordinates, no precise timestamps in public payloads beyond minute-level display, aggregate analytics k≥20.
+3. **Location inference:** combining township + post time + business reach to find a person. Controls: township-only profile/content, raw GPS memory-only and never in the DB (`[O]-08`: geohash-7 + jitter, band/bearing only to the client), no precise timestamps in public payloads beyond minute-level display, aggregate analytics k≥20.
 4. **Dating harassment:** repeated messages after no reply. Controls: 3 openers, block/report, dormancy, rate limits, no read receipts that reveal presence.
 5. **Impersonation:** display name copied from a known person. Controls: unique custom ID, report category, verification for businesses, staff impersonation reserved IDs.
 
@@ -146,7 +148,7 @@ allow = authenticated
 | **Operational** | IP hash, UA hash, request IDs, logs | DB/logs | on-call | 30–90 days |
 | **Analytics** | pseudonymous events, counts | DB/warehouse | owner | 25 months |
 
-**Do not store:** email/phone plaintext, contacts, address book, GPS, advertising IDs, raw IPs, message content in logs, payment card data.
+**Do not store:** email/phone plaintext, contacts, address book, raw GPS, advertising IDs, raw IPs, message content in logs, payment card data. (Nearby Discovery stores only geohash-7 cell + jittered band/bearing data per `[O]-08`; raw GPS is memory-only and never reaches the DB — README §6 C-05.)
 
 Email handling: OAuth may return an email; store `HMAC-SHA256(email, pepper)` only for support/dedupe. Do not display it.
 
@@ -195,19 +197,19 @@ sudo systemctl restart nexus-bff nexus-social nexus-dating
 
 ---
 
-## 7. Location privacy (township-only)
+## 7. Location privacy (township-only profile; Nearby Discovery per `[O]-08` — README §6 C-05)
 
 ### 7.1 Hard rules
 
-1. No `latitude`, `longitude`, `geography`, `geometry`, or PostGIS point columns on user/content/business tables.
-2. No GPS permission in the app; no IP geolocation lookup.
+1. No `latitude`, `longitude`, `geography`, `geometry`, or PostGIS point columns on profile/content/business tables (`[O]-02`). Nearby Discovery is a separate retained module governed by `[O]-08` (geohash-7 + deterministic weekly jitter 200–500 m + `ST_SnapToGrid`; raw GPS memory-only and never reaches the DB; Phase 1 geohash only per `RD-031`).
+2. No IP geolocation lookup. Township/profile flows request no device location permission; Nearby Discovery uses device location only with explicit user consent — foreground by default, background only with consent (`[O]-08`, `RD-032`).
 3. Township is a controlled value from `ops.townships`, not free text.
-4. Display distances are business-declared reach, not measured user distance.
+4. Display distances are business-declared reach, not measured user distance. Nearby Discovery shows only a distance band + bearing bucket to the client (`[O]-08`).
 5. Analytics aggregate at township or coarser only when the cohort is ≥ 20; otherwise roll up to region.
 
 ### 7.2 Re-identification controls
 
-- Nearby feed returns posts in the viewer's township only; it does not accept a radius parameter.
+- Nearby feed returns posts in the viewer's township only; it does not accept a radius parameter. Nearby Discovery is a separate module governed by `[O]-08` (geohash-7 + weekly jitter; band + bearing bucket only to client; raw GPS memory-only).
 - Public payloads never include a device model plus township plus exact time.
 - Business "reach" is a configured marketing radius, not a measurement of any user.
 - Staff views show township but not session IPs (only hashes).
@@ -216,7 +218,8 @@ sudo systemctl restart nexus-bff nexus-social nexus-dating
 ### 7.3 Verification queries (CI / audit)
 
 ```sql
--- Must return zero rows: any geometry/coordinate column in app schemas.
+-- Must return zero rows for current migrations 012–019: any geometry/coordinate column in app schemas.
+-- Nearby Discovery tables, when added per [O]-08, are reviewed separately (README §6 C-05).
 SELECT table_schema, table_name, column_name, data_type
 FROM information_schema.columns
 WHERE table_schema IN ('identity','social','dating','market','ledger','ops')
@@ -495,7 +498,7 @@ Exit criteria:
 The published policy must cover, in plain Myanmar and English:
 
 1. What we collect (OAuth subject, display name, township, content, device binding, usage events).
-2. What we do **not** collect (GPS, contacts, precise location).
+2. What we do **not** collect: raw GPS, contacts, precise profile location. Township-only profile/content (`[O]-02`); Nearby Discovery uses device location only with consent per `[O]-08`/`RD-032` (README §6 C-05).
 3. Why (provide the service, safety, payments, abuse prevention).
 4. Sharing (hosting, CDN, push, moderation vendor; no sale of personal data).
 5. Retention and deletion (30-day deletion, financial records 5 years).
@@ -506,7 +509,7 @@ The published policy must cover, in plain Myanmar and English:
 
 Store forms must match the policy and the actual manifest:
 
-- Play Data Safety: location = "No"; personal info = name, user IDs; photos = collected; messages = collected; data encrypted in transit; deletion available.
+- Play Data Safety: location = "No" for the township-only launch scope; if Nearby Discovery ships on the build, declare device location as collected with consent per `[O]-08`/`RD-032` (README §6 C-05); personal info = name, user IDs; photos = collected; messages = collected; data encrypted in transit; deletion available.
 - Content rating: social networking, user-generated content, dating (18+ feature gated).
 - Apple App Privacy labels mirror the same.
 
@@ -517,7 +520,7 @@ Store forms must match the policy and the actual manifest:
 ## 18. Security acceptance checklist (release gate)
 
 - [ ] AuthZ matrix tests green for all roles.
-- [ ] No coordinate columns (query returns zero rows).
+- [ ] No coordinate columns on profile/content/business tables (query returns zero rows); Nearby Discovery storage reviewed against `[O]-08` (README §6 C-05).
 - [ ] Secrets scan clean (`gitleaks`/GitHub secret scanning).
 - [ ] Dependency scan: no critical/high unpatched.
 - [ ] RLS enabled and forced on sensitive tables.

@@ -41,7 +41,11 @@ Nexus is a Myanmar-first social + local business app with two tiers:
 | Tier 1 (free) | Normal users | Feed (For You + Nearby), posts (Feeling/Photo/Nearby), chat, profile, groups, events, referrals, 18+ dating |
 | Tier 2 (business) | Business owners | Everything in Tier 1 + Business composer, points wallet, paid business posts, boosts, page verification, business page tools |
 
-Core product rules (from the prototype, contractual): one phone = one account; Google/Apple sign-in only (no guest); mandatory onboarding with a unique custom ID; township-level location only; business posts appear only in Nearby; points are prepaid service credit spent on reach.
+Core product rules (from the prototype, contractual): one phone = one account; Google/Apple sign-in only (no guest); mandatory onboarding with a unique custom ID; personal profile location is township-level only; business posts appear only in Nearby; points are prepaid service credit spent on reach.
+
+> **Recorded conflicts (README §6):** **C-06** (guest) is `OPEN` — the sentence above is the guide-set position (Google/Apple sign-in only), while the corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts, `device_bindings`/`device_cooldowns`, and `POST /auth/guest`. Do not silently resolve; owner decision required. **C-05** (location) — "township-level location only" applies to the personal profile and content (`[O]-02`); Nearby Discovery is a separate retained module governed by `[O]-08` (see §9).
+>
+> **Scope hold (README §6 C-03; `RD-027` `APPROVED`):** ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 — do not build these domains in v1 (see §14 and the notices in Parts 03/04/07/11).
 
 **Stack**
 
@@ -109,7 +113,7 @@ Every change must preserve all twelve product invariants. Each maps to an automa
 | INV-05 | Business post cost = `round(reach_km × 10)`; allowed values 0.4/0.8/1.5 km → 4/8/15 points | Server pricing function only; client previews |
 | INV-06 | Insufficient balance disables posting and shows Contact Nexus | Server rejects `POINTS_INSUFFICIENT`; UI reflects it |
 | INV-07 | Verification 10,000 MMK one-time; boost 50 points | Server-configured entitlements, not UI flags |
-| INV-08 | Location stored/displayed at township level only | Township FK/string; no geo columns; API validation |
+| INV-08 | Personal profile and content location stored/displayed at township level only (`[O]-02`); Nearby Discovery is a separate module governed by `[O]-08` (README §6 C-05) | Township FK/string on profile/content; no raw GPS in DB; Nearby Discovery per `[O]-08` |
 | INV-09 | Growth features (groups, referrals, events) free for both tiers | No tier check on those mutations |
 | INV-10 | One phone ↔ one account; migration limited to 1 per 30 days with 24h cancel | Device binding service + DB constraints |
 | INV-11 | Dating: 3 openers, 7-day dormancy, remotely configurable | `ops.remote_config` + server logic; never hardcode in app |
@@ -118,7 +122,7 @@ Every change must preserve all twelve product invariants. Each maps to an automa
 System invariants (apply to every line of code):
 
 - **S-01 Ledger:** Wallet balance changes MUST result from balanced double-entry postings within the same database transaction. Only the ledger module's posting path may update `ledger.balances` as its transactionally maintained aggregate. Application and domain services MUST NOT write `ledger.balances` directly. The posting path MUST enforce idempotency, prevent negative wallet balances, and ensure total debits equal total credits.
-- **S-02 Privacy:** no `latitude`/`longitude`/`geography(Point)` anywhere; no GPS permission; email stored hashed; analytics exclude content and suppress aggregates below 20 users.
+- **S-02 Privacy:** no `latitude`/`longitude`/`geography(Point)` columns on profile/content/business tables; raw GPS is memory-only and never reaches the DB; Nearby Discovery is the only module that processes device location (per `[O]-08`: geohash-7 + jitter, band/bearing only to the client; consent per `RD-032`); email stored hashed; analytics exclude content and suppress aggregates below 20 users.
 - **S-03 Auth:** tokens are verified server-side on every request; refresh tokens rotate; reuse burns the family; device key hash binds the session.
 - **S-04 Isolation:** services own their schemas; social code never writes `ledger`/`market`; money changes go through the ledger service/function.
 - **S-05 Admin:** every admin write is audited with actor, before/after, reason, request ID; RBAC is enforced server-side.
@@ -419,8 +423,8 @@ Rules:
 
 ### Privacy and location
 
-- **No GPS. No device location permission. No coordinates.** Township string/FK only.
-- Never add `latitude`, `longitude`, `geography`, or map-SDK dependencies.
+- **Personal profile and content: township string/FK only (`[O]-02`).** No stored precise coordinates on profile/content/business tables; never add `latitude`, `longitude`, `geography`, or map-SDK dependencies there.
+- **Nearby Discovery** is a separate retained module governed by `[O]-08` (`RD-029`, `RD-031`, `RD-032`): geohash-7 (153 m) + deterministic weekly jitter 200–500 m + `ST_SnapToGrid`; raw GPS is memory-only and never reaches the DB; the client receives distance band + bearing bucket only; device location (foreground; background only with explicit consent) is used only with explicit user consent. README §6 C-05.
 - Email is stored as a hash; no phone numbers; display name is a nickname, not a legal name.
 - Media: strip EXIF (including GPS) by re-encoding server-side; validate MIME and size; scan before public.
 - Analytics: no content, no identifiers beyond pseudonymous UUIDs; suppress aggregates below 20 users; dating data never joins to social reports.
@@ -579,7 +583,7 @@ The manual "Contact Nexus to buy Points" flow conflicts with Google Play Payment
 
 Do now:
 
-- Build ledger, vouchers, boosts, and business posts independently of store billing (they are not blocked).
+- `RD-027` holds ledger, vouchers, boosts, business posts, and marketplace out of v1 (README §6 C-03) — do not build them in v1; the store-billing policy below applies only if/when they are un-held.
 - Do not add an in-app purchase UI, and do not submit a build whose purchase flow contradicts the chosen option.
 - If the owner chooses **A (store billing)**: implement the adapter in Part 14 §10 — server verifies the purchase with Google/Apple, inserts `market.payment_events` idempotently, credits with key `store:<transactionId>`, acknowledges within the store deadline; tests for replay and refund notifications.
 - If the owner chooses **B/C (sell outside the apps)**: obtain written payments-counsel approval, record it in the decision register, remove all purchase CTAs/links from store builds, and prepare the review notes.
@@ -610,7 +614,7 @@ Commands: §6.7 plus the release builds. Evidence: `evidence/phase0-baseline.md`
 2. Identity: Google/Apple server verification, refresh rotation, device registration, logout/deletion/migration, rate limits, audit.
 3. Social: cursor feed, post create/upload, like/comment/follow, profile, notifications, optimistic UI with rollback.
 4. Chat: WS reconnect/backoff, persistent outbox, idempotency key, ACK/delivered/read, offline retry, FCM.
-5. Business: profile/claim/verification, business post, boost, points ledger, reconciliation, admin approvals.
+5. Business: profile/claim/verification, business post, boost, points ledger, reconciliation, admin approvals. *(Held out of v1 by `RD-027` — README §6 C-03; do not build.)*
 6. Dating: opt-in + 18+ attestation, like/match, block/report/appeal, moderation workflow. Do not enable dating publicly until moderation staffing and the P1 SLA are proven.
 7. Premium Android: image cache/thumbnails, skeletons/empty/error/offline states, Myanmar font QA, low-end device profiling.
 8. Release: full regression, load, security scan, backup restore, signed AAB, staged rollout, rollback rehearsal.

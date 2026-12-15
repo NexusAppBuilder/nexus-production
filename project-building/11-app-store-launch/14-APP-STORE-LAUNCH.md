@@ -89,11 +89,13 @@ Complete every section; an incomplete declaration blocks review.
 | Messages | Yes | App functionality (chat) | No | In-app chat only |
 | App activity → Other actions | Yes | Analytics, personalization | No | Events in Part 12, no content |
 | Device or other IDs | Yes | Account security (device binding), fraud prevention | No | Device key hash, not advertising ID |
-| Location → Approximate | **No** | — | — | No location permission is requested; township is a self-entered profile field, not device-derived. If a reviewer asks, explain this distinction in the review notes |
+| Location → Approximate | **No** (township-only launch scope) | — | — | No location permission for township/profile flows; township is a self-entered profile field, not device-derived. If Nearby Discovery ships on this build, declare device location as collected with consent per `[O]-08`/`RD-032` (README §6 C-05). If a reviewer asks, explain this distinction in the review notes |
 | Financial info | No (card data never touches us) | — | — | Purchases handled by store billing or offline agent |
 | Contacts / Calendar / SMS | No | — | — | Never requested |
 
 Other declarations: **no ads**, **no news app**, **not designed for children**, **target audience 18+**, **financial features: in-app purchases** (if option A), **government app: no**. Encrypted in transit: **yes**. Users can request deletion: **yes**.
+
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** business features, points/vouchers, boosts, and marketplace purchases are held out of v1. Business/payment declarations and review-note lines below apply only if/when those domains are un-held; Premium (`RD-038`) is unaffected.
 
 ### 2.3 Content rating (IARC questionnaire)
 
@@ -294,8 +296,10 @@ Business features: tap Settings > Business Mode to enable, then the + button sho
 Business tab. A review voucher code is provided below; redeem it under Business > Points.
 Review voucher: NX-REVIEW-XXXX (valid until <date>, single use).
 
-Location: the app requests NO device location permission. "Township" is a self-entered
-profile field used to scope Nearby; no GPS coordinates are collected or stored.
+Location: the app requests NO device location permission for township/profile flows.
+"Township" is a self-entered profile field used to scope Nearby; raw GPS coordinates
+are never stored. If Nearby Discovery is enabled in this build, location is requested
+in context with explicit consent and only geohash-7 + jitter cell data is stored.
 
 Payments: <choose one>
   A) Points are purchased through Google Play Billing / In-App Purchase.
@@ -306,6 +310,8 @@ Safety: every post and message has Report/Block. Reports with a minor-safety cat
 routed to a human within 30 minutes. Account deletion is available in-app and at
 https://nexus.mm/account/delete.
 ```
+
+> **Recorded conflicts and scope hold (README §6):** **C-06** (`OPEN`) — the review notes above state the guide-set position ("no guest mode"); the corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts and `POST /auth/guest`, and its test matrix expects guest behavior. Owner decision required — revisit this text after the C-06 decision; do not silently resolve. **C-03** (`RD-027`) — business mode, voucher, and payments lines above describe held domains; use them only if/when those domains are un-held. **C-05** — location lines follow `[O]-02` (township-only profile/content) and `[O]-08` (Nearby Discovery, consent per `RD-032`).
 
 ### 9.2 Common rejection causes and fixes
 

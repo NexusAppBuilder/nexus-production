@@ -5,6 +5,8 @@
 
 The client is a Flutter app targeting Android first (Myanmar market), with iOS built when a macOS runner is available. This part defines the architecture, the tier-gated UX contract, and the build/signing path that produces a store-ready artifact.
 
+> **Recorded conflicts and scope hold (README §6):** **C-03** — ledger, points, vouchers, boosts, business posts, and marketplace are held out of v1 (`RD-027` `APPROVED`); the composer points panel, business/points screens, and their flows remain as post-v1 design reference only. **C-05** — township-only location applies to the personal profile and content (`[O]-02`); Nearby Discovery is a separate retained module governed by `[O]-08` (`RD-029`, `RD-031`, `RD-032`). **C-06** — guest identity is `OPEN`: this guide set models Google/Apple sign-in only, while the corpus defines guest accounts and `POST /auth/guest`; do not silently resolve.
+
 ---
 
 ## 1. Stack and principles
@@ -26,7 +28,7 @@ The client is a Flutter app targeting Android first (Myanmar market), with iOS b
 Principles:
 
 1. **Server is truth for tier, points, and permissions.** The client only renders what the server returns.
-2. **No location permission is requested.** The app must not declare `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION`.
+2. **No location permission for township/profile flows.** The app must not declare `ACCESS_FINE_LOCATION` or `ACCESS_COARSE_LOCATION` for the township/profile experience; device location is used only by Nearby Discovery with explicit user consent (`[O]-08`, `RD-032` — README §6 C-05).
 3. **Offline-first for chat and drafts**, online-required for money.
 4. **Every screen has loading, empty, error, and offline states.**
 5. **No hardcoded user-facing strings.** ARB only.
@@ -189,6 +191,8 @@ The raw key is sent only inside the TLS-protected auth request. It is never logg
 
 ### 4.3 Sign-in
 
+> **Recorded conflict — README §6 C-06 (`OPEN`):** this section is the guide-set sign-in model (Google/Apple only). The corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) defines guest accounts and `POST /auth/guest`. Owner decision required — do not silently resolve.
+
 ```dart
 Future<AuthResult> signInWithGoogle() async {
   final google = GoogleSignIn(serverClientId: Env.googleServerClientId);
@@ -307,9 +311,9 @@ The prototype's switch maps to:
 
 ## 6. Location and privacy
 
-- No location permissions in `AndroidManifest.xml` or `Info.plist`.
+- No location permissions in `AndroidManifest.xml` or `Info.plist` for township/profile flows. If Nearby Discovery ships in the build, its device-location permission is requested in context with explicit consent (`[O]-08`, `RD-032`; README §6 C-05).
 - Township selection from `appConfig.townships` (server-provided, active only).
-- Nearby header: `Kamayut, Yangon` + note `Location saved at township level only — Kamayut. No GPS coordinates.`
+- Nearby header: `Kamayut, Yangon` + note `Location saved at township level only — Kamayut. No precise coordinates stored.`
 - Changing township: Settings → Location → sheet → confirm. Rate limited 3/day; the client surfaces `RATE_LIMITED`.
 - Group and event creation only accept the picker's township values.
 - Analytics and crash reports must never include township as a free-form string; use the server enum/id in aggregate only (Part 12).
@@ -320,7 +324,8 @@ Android manifest (excerpt):
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-  <!-- No ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION by design. -->
+  <!-- No ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION for township/profile flows by design.
+       Nearby Discovery, if shipped, requests location in context with explicit consent ([O]-08, RD-032; README §6 C-05). -->
   <application android:usesCleartextTraffic="false" ...>
 ```
 
@@ -329,7 +334,8 @@ iOS `Info.plist`:
 ```xml
 <key>NSPhotoLibraryUsageDescription</key>
 <string>Nexus needs access to the photo you choose to attach to a post.</string>
-<!-- No NSLocationWhenInUseUsageDescription. -->
+<!-- No NSLocationWhenInUseUsageDescription for township/profile flows.
+     Nearby Discovery, if shipped, adds its usage description with explicit consent ([O]-08, RD-032; README §6 C-05). -->
 ```
 
 ---
@@ -339,7 +345,7 @@ iOS `Info.plist`:
 ### 7.1 Home tabs
 
 - **For You**: ranked feed; never contains `kind == BIZ` (server-enforced; client asserts in debug).
-- **Nearby**: township feed; boosted business posts pinned first.
+- **Nearby**: township feed; boosted business posts pinned first *(boost pinning is held out of v1 by `RD-027` — README §6 C-03)*.
 - Pull-to-refresh resets the cursor; infinite scroll requests the next page with `endCursor`.
 - Cached first page shown instantly on cold start, then revalidated.
 
@@ -468,7 +474,7 @@ Seed keys (excerpt):
   "points_cost": "ပို့စ်တင်ရန် {cost} Points",
   "points_insufficient": "Points မလုံလောက်ပါ",
   "points_contact": "Points ဝယ်ရန် Nexus ကို ဆက်သွယ်ပါ",
-  "nearby_privacy": "တည်နေရာကို မြို့နယ်အဆင့်သာ သိမ်းဆည်းထားသည် — {township}။ GPS မသုံးပါ။",
+  "nearby_privacy": "တည်နေရာကို မြို့နယ်အဆင့်သာ သိမ်းဆည်းထားသည် — {township}။ တိကျသော တည်နေရာ မသိမ်းဆည်းပါ။",
   "dating_age_gate": "ချိန်းတွေ့ခြင်းကို အသက် ၁၈ နှစ်နှင့်အထက်သာ အသုံးပြုနိုင်သည်။",
   "error_offline": "အော့ဖ်လိုင်း ဖြစ်နေပါသည်"
 }
@@ -542,7 +548,7 @@ Techniques: `const` constructors, `ListView.builder`, image resize on decode, is
 ### 14.4 Integration / E2E
 
 - `integration_test/` against staging or a local API with seeded data.
-- Flows: sign-in → onboarding → post → like → chat → business post → points insufficient → township change.
+- Flows: sign-in → onboarding → post → like → chat → township change. *(business post → points insufficient flows are held out of v1 by `RD-027` — README §6 C-03.)*
 - Use a dedicated test account; never production.
 
 ### 14.5 Commands
@@ -692,7 +698,7 @@ Android App Links require `/.well-known/assetlinks.json` on the domain with the 
 - [ ] `flutter analyze --fatal-infos` clean.
 - [ ] All tests green in CI, including goldens with the bundled Myanmar font.
 - [ ] Release build signed with the upload key; `apksigner verify --print-certs` matches.
-- [ ] No location permissions in the merged manifest (`aapt dump permissions`).
+- [ ] No location permissions in the merged manifest for township/profile scope (`aapt dump permissions`); any Nearby Discovery location permission matches `[O]-08`/`RD-032` and the store declarations (README §6 C-05).
 - [ ] Cleartext traffic disabled; only HTTPS/WSS endpoints.
 - [ ] Deep-link `assetlinks.json` matches the Play signing certificate.
 - [ ] Privacy policy URL live and linked in-app and in the store listing.

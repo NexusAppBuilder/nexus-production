@@ -48,6 +48,8 @@ scalar Upload   # unused: media uses REST presign
 
 ## 3. Schema (public)
 
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** the business/points/ledger GraphQL types and mutations in this section, related error codes in §7, and `ops.adjust_points` (Part 07 §8) describe held domains (marketplace, business posts, boosts, points/ledger, vouchers). Retained as post-v1 design reference only; do not build or expose them in v1. Premium (`RD-038`) is unaffected.
+
 ```graphql
 # graph/schema/schema.graphql
 
@@ -556,6 +558,8 @@ type Subscription {
 ---
 
 ## 4. REST endpoints
+
+> **Recorded conflict — README §6 C-06 (`OPEN`):** §4.1–§4.6 list the guide-set endpoints only; there is no `/auth/guest`. The corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:72`) lists `POST /auth/guest` and defines guest accounts (`:33–45, 118–124`). Owner decision required — do not silently resolve.
 
 ### 4.1 `POST /auth/google`
 

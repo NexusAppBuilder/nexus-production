@@ -177,6 +177,8 @@ Business hours: 09:00–18:00 Asia/Yangon, Mon–Sat at launch. Safety reports a
 
 > ဤအက်ပ်တွင် Google သို့မဟုတ် Apple ဖြင့်သာ ဝင်ရောက်နိုင်ပါသည်။ ဖုန်းတစ်လုံးလျှင် အကောင့်တစ်ခုသာ ဖွင့်နိုင်ပါသည်။ / Sign-in is Google or Apple only; one phone supports one account.
 
+*Guide-set wording; **C-06 `OPEN`** (README §6) — the corpus defines guest accounts and `POST /auth/guest`. Confirm this macro after the owner decision.*
+
 **Custom ID taken**
 
 > ထို ID ကို အသုံးပြုပြီး ဖြစ်ပါသည်။ အခြား ID တစ်ခု ရွေးပါ။ / That ID is taken. Please choose another.
@@ -394,7 +396,7 @@ Every product or technical decision that changes scope, money, privacy, or safet
 | Support overload | Medium | Medium | >50 tickets/day/agent | Macros, self-serve help, fix top causes, add staff | Product |
 | Ledger discrepancy | Low | High | Reconciliation non-empty | Invariant tests, daily checks, RB-11 | Eng |
 | Account takeover / token leak | Low | Severe | Reuse alerts, anomaly | Rotation, family burn, RB-14, 2FA for staff | Eng |
-| Township privacy complaint | Low | High | User report, press | No GPS by design, k≥20 reports, clear copy | Product |
+| Township privacy complaint | Low | High | User report, press | No stored raw GPS by design (`[O]-08`; township-only profile — README §6 C-05), k≥20 reports, clear copy | Product |
 | Store account suspension | Low | Severe | Policy email | Compliance review, appeals, keep web fallback | Owner |
 
 ---

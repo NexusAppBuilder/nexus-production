@@ -16,6 +16,8 @@
 >
 > Gate, invariant, SLO, migration နံပါတ် ကွဲလျှင် **`AGENTS.md` + Part 13/03** ကို canonical ထားသည်။ ဤစာအုပ်က ထို canonical ကို ပြန်မရေးပါ။
 
+> **မှတ်တမ်းတင်ထားသော ကွဲလွဲချက် / scope hold (README §6):** **C-03** — ledger, points, vouchers, boosts, business posts, marketplace သည် `RD-027` (`APPROVED`) အရ v1 မှ ဖယ်ထားသည်; ဤစာအုပ်ရှိ ယင်းဆိုင်ရာ ညွှန်ကြားချက်များသည် post-v1 design reference သာ။ **C-05** — township-only location သည် personal profile/content (`[O]-02`) အတွက်သာ; Nearby Discovery သည် `[O]-08` (`RD-029`, `RD-031`, `RD-032`) အတိုင်း သီးခြား module။ **C-06** — guest identity သည် `OPEN`; ဤစာအုပ်ရှိ sign-in ပုံစံသည် Google/Apple သာ ဖြစ်ပြီး corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124`) တွင် guest accounts နှင့် `POST /auth/guest` ရှိသည်။ Owner ဆုံးဖြတ်ချက် လိုအပ်သည် — အလိုအလျောက် မဖြေရှင်းရ။
+
 ---
 
 ## အကျဉ်းချုပ်
@@ -213,13 +215,13 @@ Computer က ဤအရာတွေအတွက် **ကုဒ်၊ config န�
 | INV-05 | Business post ကုန်ကျမှု = `round(reach_km × 10)`; 0.4/0.8/1.5 km → 4/8/15 points | Server pricing function |
 | INV-06 | လက်ကျန် မလုံလောက်ရင် posting ပိတ်၊ Contact Nexus ပြ | `POINTS_INSUFFICIENT` |
 | INV-07 | Verification 10,000 MMK one-time; boost 50 points | Server entitlement |
-| INV-08 | တည်နေရာကို township အဆင့်သာ | Township FK/string; geo column မရှိ |
+| INV-08 | ကိုယ်ရေးအချက်အလက်/content တည်နေရာကို township အဆင့်သာ (`[O]-02`); Nearby Discovery သီးခြား (`[O]-08`) | Township FK/string; raw GPS DB မရောက်; Nearby Discovery per `[O]-08` (README §6 C-05) |
 | INV-09 | Groups, referrals, events နှစ် tier လုံး အခမဲ့ | Tier check မထည့် |
 | INV-10 | ဖုန်းတစ်လုံး ↔ account တစ်ခု; 30 ရက်လျှင် 1 migration, 24h cancel | Device binding + DB constraint |
 | INV-11 | Dating: openers 3, dormancy 7 ရက်, remote config | `ops.remote_config` |
 | INV-12 | Dating အတွက် 18+ | Server attestation + gate |
 
-System invariants (S-01…S-08): ledger double-entry, no GPS/lat/lng, token verification/rotation, schema isolation, admin audit, forward-only migration, no secrets, evidence-based done။ အသေးစိတ်ကို `AGENTS.md §3` တွင် ဖတ်ပါ။
+System invariants (S-01…S-08): ledger double-entry, no stored raw GPS/lat/lng (profile/content township-only; Nearby Discovery per `[O]-08`), token verification/rotation, schema isolation, admin audit, forward-only migration, no secrets, evidence-based done။ အသေးစိတ်ကို `AGENTS.md §3` တွင် ဖတ်ပါ။
 
 ### 3.3 Definition of Done
 
@@ -362,7 +364,7 @@ docs/production-guide/13-QA-RELEASE-GATES.md။
 | Schema ခွဲခြင်း | `identity`, `social`, `dating`, `market`, `ledger`, `ops` | ပိုင်ဆိုင်မှု ရှင်း |
 | Role | `nexus_owner`, `nexus_app`, `nexus_moderator`, `nexus_social`, `nexus_dating` | least privilege |
 | RLS | user/tenant-scoped ဇယား | query အမှား ကို DB က ကာကွယ် |
-| တည်နေရာ | township FK/string သာ | **latitude/longitude/geography မရှိ** |
+| တည်နေရာ | profile/content = township FK/string သာ (`[O]-02`); Nearby Discovery = `[O]-08` | **profile/content တွင် latitude/longitude/geography မရှိ**; raw GPS DB မရောက် |
 | Soft delete | လိုအပ်တဲ့ ဇယားသာ | ရှာဖွေရေး/ကုန်ကျမှု မတိုး |
 
 ### 5.3 Migration မူဝါဒ
@@ -383,7 +385,7 @@ Phase 1: Nexus database contract ကို ချုပ်မယ်။
 3) migration အစီအစဉ် (012…n) နှင့် expand/contract ရှင်းလင်းချက်
 4) စမ်းသပ်ရန် SQL ၁၀ ခု (အောင်ရမည့်၊ ပျက်ရမည့် case)
 5) ဒေတာ ထိန်းသိမ်းမှု/ဖျက်မှု မူဝါဒ
-စည်းမျဉ်း: latitude/longitude/geography column မပါရ။ ငွေ float မသုံးရ။
+စည်းမျဉ်း: profile/content/business ဇယားများတွင် latitude/longitude/geography column မပါရ။ raw GPS DB မရောက်ရ။ Nearby Discovery သည် `[O]-08` အတိုင်း သီးခြားစီစဉ်ရမည် (README §6 C-05)။ ငွေ float မသုံးရ။
 ပြီးရင် ကျွန်တော် docker မှာ run ပြီး ရလဒ် ပြန်ပေးမယ်။
 ```
 
@@ -455,7 +457,7 @@ Phase 1: Nexus database contract ကို ချုပ်မယ်။
 | Tier gating | **server က ပေးတဲ့ tier** ကနေ ဆင်းသက်၊ local flag မဟုတ် |
 | Localization | အားလုံး ARB (Myanmar first, English fallback)၊ hardcoded string မရှိ |
 | Font | မြန်မာ font ကို bundle၊ golden test ကို Linux CI တွင်သာ |
-| Location | GPS/lat/lng မရှိ; township သာ |
+| Location | raw GPS/lat/lng DB မရှိ; profile/content = township သာ; Nearby Discovery per `[O]-08` (README §6 C-05) |
 | Test | widget, golden, integration |
 
 သမိုင်းဝင် သတိပေးချက် (Nexus prototype): tier ကို CSS/visibility နဲ့ ဖျောက်တာ၊ prototype ရဲ့ localStorage logic ကို production ထဲ ကူးတာကို မလုပ်ရ။ **Prototype က UX ရည်ညွှန်းသာ၊ ကုဒ် မဟုတ်။**
@@ -998,7 +1000,7 @@ Session အရေအတွက်များသည် အကြံပြုခ�
 | 3 | ငွေ/points ledger လွဲမှား | double-entry, idempotency, reconciliation |
 | 4 | အသက်မပြည့်သူ Dating ဝင်ရောက် | server gate, report category, suspend |
 | 5 | အကောင့် မျှဝေသုံး / migration abuse | device binding, 30-day limit |
-| 6 | တည်နေရာ ပြန်ဖော်ထုတ် | coordinate မရှိ, k≥20 aggregate |
+| 6 | တည်နေရာ ပြန်ဖော်ထုတ် | raw coordinate မရှိ (profile/content township-only; Nearby Discovery `[O]-08` — README §6 C-05), k≥20 aggregate |
 | 7 | ဆာဗာ တစ်ခုတည်း ပျက် (D-016) | backup, restore drill, upgrade trigger |
 | 8 | Store ပယ်ချ (data safety မကိုက်) | form နှင့် ကုဒ် ကိုက်အောင် စစ် |
 | 9 | မြန်မာ font/localization ပြဿနာ | Linux CI golden, device review |

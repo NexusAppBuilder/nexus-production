@@ -5,6 +5,8 @@
 
 One console for the platform operator and the operator's own business. Two modes, one login, strict RBAC, full audit. At launch the owner holds every role; the role model exists so work can be delegated later without redesign.
 
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** §6.4 Businesses, §6.5 Verification queue, §6.6 Points orders and top-ups, §6.7 Ledger, and §8 Money functions (`ops.adjust_points`), plus related admin API/RBAC entries, cover held domains (marketplace, business posts, boosts, points/ledger, vouchers). They are retained as post-v1 design reference only; do not build these screens in v1. Premium (`RD-038`) is unaffected.
+
 ---
 
 ## 1. Purpose
@@ -197,6 +199,8 @@ Actions:
 
 ### 6.4 Businesses
 
+> Held out of v1 by `RD-027` — README §6 C-03 (post-v1 design reference only).
+
 List + detail: name, owner, township, category, status, verified, reach, points balance, lifetime spend, active boosts.
 
 Actions: approve/suspend business (with reason), change reach tier (within allowed values), view posts, view orders.
@@ -204,6 +208,8 @@ Actions: approve/suspend business (with reason), change reach tier (within allow
 Business detail "My Business" mode reuses the same components scoped to the owner's business, with editing enabled only for safe fields (name, description, category, reach tier).
 
 ### 6.5 Verification queue
+
+> Held out of v1 by `RD-027` — README §6 C-03 (post-v1 design reference only).
 
 Columns: business, owner, fee, receipt ref, requested age, status.
 
@@ -219,6 +225,8 @@ The fee is never editable in the UI; it comes from `ops.remote_config`.
 
 ### 6.6 Points orders and top-ups
 
+> Held out of v1 by `RD-027` — README §6 C-03 (post-v1 design reference only).
+
 - Pending orders from `market.points_orders` (created by a business via `createPointsOrder`).
 - Fulfill: match `payment_ref`, mark `paid` then `fulfilled`, write ledger entry `points_purchase`.
 - Voucher path: generate a single-use code tied to an order; redeeming writes the same ledger entry.
@@ -226,6 +234,8 @@ The fee is never editable in the UI; it comes from `ops.remote_config`.
 - Every screen shows the ledger entry ID for cross-checking.
 
 ### 6.7 Ledger
+
+> Held out of v1 by `RD-027` — README §6 C-03 (post-v1 design reference only).
 
 Read-only by default:
 
@@ -530,6 +540,8 @@ At single-owner scale, "second person" is replaced by a **second factor + typed 
 ---
 
 ## 8. Money functions
+
+> Held out of v1 by `RD-027` — README §6 C-03 (post-v1 design reference only).
 
 `ops.adjust_points` (SECURITY DEFINER) is the only manual point movement:
 

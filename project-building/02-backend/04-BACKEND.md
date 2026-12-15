@@ -342,6 +342,8 @@ Attestation:
 
 ## 5. Onboarding
 
+> **Recorded conflict — README §6 C-06 (`OPEN`):** this flow (OAuth → `pending` → `active`) is the guide-set model. The corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 118–124`) defines guest accounts and `POST /auth/guest`, and its test matrix expects guest behavior. Owner decision required — do not silently resolve.
+
 Flow: OAuth → `users.status='pending'` → choose display name + custom ID → `onboarding_completed_at` set → `status='active'`.
 
 ```go
@@ -475,6 +477,8 @@ Township is taken from the **user's profile** server-side, not from the request,
 ---
 
 ## 7. Business posts and points
+
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** business posts, points, boosts, vouchers, and the `ledger.reconcile` job (§13.3) are held out of v1. This section is retained as post-v1 design reference only; do not build these paths in v1. Premium (`RD-038`) is unaffected.
 
 ### 7.1 Pricing
 

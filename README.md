@@ -191,13 +191,14 @@ Procedure: open `evidence/Gx.md` from the Part 13 §10.1 template, record the ca
 
 The guide set was authored before the repository's Owner-ratified rules program (`rules/`, 2026-12-15; files now in git history only, see §7). The following differences are recorded here; each needs an owner decision before either side is relied on.
 
-| ID | Conflict | Position recorded today (2026-12-15) |
+| ID | Conflict | Position recorded today (C-01–C-05: 2026-12-15; C-06: 2026-12-16) |
 |---|---|---|
 | C-01 | **Precedence** — `AGENTS.md` §0 places itself above the guide (layer 2), while `rules/README.md` and `RD-026` place this guide set (including `AGENTS.md`) at layer 4. | `RD-026` governs in this repository. That is why `AGENTS.md` lives in `project-building/` and not at the repository root. |
 | C-02 | **Gate names** — Part 13 and `AGENTS.md` use G0–G8 (Foundations → Launch); `RD-037` ratifies six gate names (Design → Build → Security → Performance → Release → Staged rollout). The execution-roadmap file that also used Stage 1–6 / G1–G6 was removed from the working tree on 2026-12-15 and remains in git history. | `RD-037` names are `APPROVED`. Never mix the G0–G8, RD-037, and roadmap G1–G6 IDs in one record. |
 | C-03 | **Scope** — `RD-027` holds ledger, points, vouchers, boosts, business posts, and marketplace out of v1, while Part 11 and parts of 03/04/07 describe them. | `RD-027` governs: do not build held domains. |
 | C-04 | **Platform** — `AGENTS.md` §0 says iOS is out of scope until reopened; `[O]-03` and `RD-040` put Android + iOS in scope with Android GA first. | Owner decisions govern (layer 1): Android GA first, then iOS. |
 | C-05 | **Location** — `AGENTS.md` §9 / INV-08: no GPS, no coordinates. `[O]-08` (with `RD-029`, `RD-031`): Nearby Discovery is retained with geohash-7 + jitter; raw GPS is memory-only and never reaches the DB; the personal profile stays township-only. | Personal profile remains township-only (`[O]-02`); Nearby Discovery is a separate module governed by `[O]-08`. |
+| C-06 | **Guest identity model** — corpus `Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72, 96, 118–124` defines guest accounts (`accounts`, `auth_identities`, `device_bindings`, `sessions`, `device_cooldowns`) and `POST /auth/guest`, and its test matrix expects guest behavior (`T-1`, `T-5`, `T-10`, `T-12`, `T-14`). Guide set: `project-building/AGENTS.md:44` says "Google/Apple sign-in only (no guest)"; `project-building/03-api-contract/05-API-CONTRACT.md` §4.1–4.6 has no `/auth/guest`; `project-building/02-backend/04-BACKEND.md` §5 onboarding is OAuth → `status='pending'` → `active`; `project-building/01-database/03-DATABASE.md` §5 `users.status` CHECK has no `guest` and there is no `device_cooldowns` table. Related downstream differences (table names; test matrix vs guide-local tests) are recorded in `docs/Phase_2_—_Identity_Coding_Agent_Prompt_အသင့်ပြင်.md`. | `OPEN` — owner decision required (`GOV-05`/`GOV-07`). Per `RD-026` the corpus is layer 2 above the guide set at layer 4, but this is not resolved here; `RD-039` (`APPROVED`, cooldown device-only) cites corpus `:59–61` but does not decide guest. |
 
 ---
 

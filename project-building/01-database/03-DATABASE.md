@@ -12,7 +12,7 @@ PostgreSQL 16 + PostGIS 3.4. This part is the **canonical schema**. It is writte
 1. **Constraints over conventions.** If an invalid state is representable, it will eventually exist.
 2. **No floats for money.** Points and MMK are `bigint`. No `numeric` scale ambiguity, no `double precision`.
 3. **UTC only.** `timestamptz` everywhere; Yangon offset is a presentation concern.
-4. **No coordinates.** No `latitude`, `longitude`, `geography`, or `geometry` columns on user/business/content tables.
+4. **No coordinates on profile/content.** No `latitude`, `longitude`, `geography`, or `geometry` columns on user/business/content tables; raw GPS is memory-only and never reaches the DB. Nearby Discovery is a separate retained module governed by `[O]-08` (geohash-7 + jitter; README §6 C-05).
 5. **The ledger is append-only.** Balances are a cache; postings are truth.
 6. **Soft delete only where recovery matters** (posts, messages, users). Everything else is hard-deleted by retention.
 7. **Expand/contract migrations.** Old code must run against the new schema for one release.
@@ -82,6 +82,8 @@ GRANT pg_monitor TO nexus_backup;
 | `017_dating.sql` | `dating` | profiles, photos, likes, matches, threads |
 | `018_functions_triggers.sql` | all | updated_at, counters, guards, ledger checks, audit immutability |
 | `019_rls_grants.sql` | all | RLS enable/policies, grants, default privileges |
+
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** `014_market.sql` (§6), `015_ledger.sql` (§7), and the related queries and grants in §12.2–§12.5 describe held domains (marketplace, business posts, boosts, points/ledger, vouchers). They are retained as post-v1 design reference only; do not build or migrate them in v1. Premium (`RD-038`) is unaffected.
 
 Each file ends with:
 
@@ -267,6 +269,8 @@ COMMIT;
 
 ## 5. `013_identity.sql`
 
+> **Recorded conflict — README §6 C-06 (`OPEN`):** this DDL is the guide-set model (`users.status` has no `guest`; no device binding/cooldown tables). The corpus (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md:33–45, 72`) defines guest accounts, `device_bindings`/`device_cooldowns`, and `POST /auth/guest`. Owner decision required — do not silently resolve.
+
 ```sql
 BEGIN;
 
@@ -433,6 +437,8 @@ COMMIT;
 
 ## 6. `014_market.sql`
 
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** the `market` domain (businesses, verifications, products, orders, boosts) is held out of v1. This section is retained as post-v1 design reference only; do not build or migrate it in v1.
+
 ```sql
 BEGIN;
 
@@ -543,6 +549,8 @@ COMMIT;
 ---
 
 ## 7. `015_ledger.sql`
+
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** the `ledger` schema (accounts, journal entries, postings, balances — points/vouchers/ledger) is held out of v1. This section is retained as post-v1 design reference only; do not build or migrate it in v1. Premium (`RD-038`) is unaffected.
 
 Double-entry with signed amounts. **Every entry's postings sum to zero.** Wallet balances may not go negative. Platform accounts accumulate positive balances (conservation model, documented explicitly).
 
@@ -1366,6 +1374,8 @@ LIMIT $2;
 
 ### 12.2 Nearby (township, business posts included, boosts pinned)
 
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** the business-post and boost portions of this query pattern are held out of v1 with the `market`/`ledger` domains. Retained as post-v1 design reference only.
+
 Business rules: up to 3 active boosts are pinned for 24 h, then chronological. Two queries composed in the service avoid a non-keyset sort:
 
 ```sql
@@ -1387,6 +1397,8 @@ WHERE p.township = $1
 ORDER BY p.created_at DESC, p.id DESC
 LIMIT $4;
 ```
+
+> **Scope hold — README §6 C-03 (`RD-027` `APPROVED`):** §12.3–§12.5 (wallet balance, spend transaction, ledger reconciliation) are held out of v1 with the `ledger` domain. Retained as post-v1 design reference only.
 
 ### 12.3 Wallet balance
 
