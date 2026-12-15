@@ -48,7 +48,7 @@
 | `S2-03` | **API contract** — endpoint, error code, rate limit; **OTP/SMS endpoint မရှိ** (`INV-01`) | R2 `05-API-CONTRACT` |
 | `S2-04` | **Infra & hosting** — Singapore `asia-southeast1` (`[O]-11`), single-VPS + blue/green, RPO 5/RTO 60, backup ≤35 | `[O]-10` §16 · R2 `09` |
 | `S2-05` | **Security design** — KMS · Play Integrity + App Attest (risk signal) · IP HMAC ၃၀ ရက် · audit ၂၄ လ | `[O]-04`, `[O]-05`, `[O]-12` · R2 `08` |
-| `S2-06` | **Deletion & purge design** — T0 / T0+30 job · backup ≤T0+35 · tombstone · verifier · `FIN-01`/`LEG-06` ချိတ်ဆက် | `[O]-15` · Matrix v2 |
+| `S2-06` | **Deletion & purge design** — T0 / T0+30 job · backup ≤T0+35 · tombstone · verifier · `FIN-01`/`LEG-06` ချိတ်ဆက် | `RD-043` · Matrix v2 |
 | `S2-07` | **Naming** — `applicationId`/bundle ID (upload မတိုင်မီ) | `O-11` |
 | `S2-08` | **R2 `00`–`16` ကို လက်ခံ/ပယ်** — တစ်ဖိုင်ချင်း disposition | Rev D Appendix B |
 
@@ -152,7 +152,7 @@
 | အရာ | ဘာကြောင့် |
 |---|---|
 | VPN-free test / host ဖြည့်ခြင်း | Stage 5 — app/backend မရှိသေး |
-| 3-year retention tier | `[O]-15` — ဥပဒေ အထောက်အထား မရှိ |
+| 3-year retention tier | `RD-043` — ဥပဒေ အထောက်အထား မရှိ |
 | T-21…T-35 ဖန်တီးခြင်း | `[GAP]` — `O-7` |
 | Code ရေးခြင်း | `G4` — ခွင့်ပြုချက် မရသေး |
 | Repo write/commit/push | သင့်ခွင့်ပြုချက် မရသေး |

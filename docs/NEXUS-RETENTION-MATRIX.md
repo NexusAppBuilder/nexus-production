@@ -1,6 +1,6 @@
-# NEXUS — Data Deletion & Retention Matrix (v2, `[O]-15`)
+# NEXUS — Data Deletion & Retention Matrix (v2, `RD-043`)
 
-**အခြေအနေ:** Owner Decision Approved — `[O]-15` = O-2 / LEG-03 (KOMAW / Owner, 2026-12-15)။
+**အခြေအနေ:** Owner Decision Approved — `RD-043` (KOMAW / Owner, 2026-12-15)။ ဤ matrix ၏ ကာလများကို အတည်ပြုထားသည်; ၃ နှစ် tier သည် written legal opinion မရမီ `[Q]` အတိုင်း မဆောက်ရ။ Legacy label `[O]-15` သည် owner register ထဲ မရှိပါ — binding decision မှာ `RD-043` ဖြစ်သည်။
 **ရည်ရွယ်ချက်:** ① ဖျက်ခံရမည့် ကာလ အတိအကျ ② ရှိပြီးသား သီးခြားသတ်မှတ်ချက် (`FIN-01`, `LEG-06`) ကို **မဖျက်ဘဲ** ကာကွယ် ③ Developer အတွက် Implementation Checklist။
 **အခြေခံ:** Rev D §13.1 / §16 / §17 · `08-SECURITY-PRIVACY.md` §10.1, §10.3, `SEC-10` · `D-09`, `D-11`, `D-13` · `INV-11`, `INV-23` · `COOL-02`, `COOL-03`.
 **မှတ်ချက်:** ဒီစာရွက်က *governance decision* အသစ် မထုတ်ပါ။ Category အမည်များ (DC-01…DC-13) မပြောင်း။
@@ -11,10 +11,10 @@
 
 | ID | သတ်မှတ်ချက် | ကာလ | သဘာဝ |
 |---|---|---|---|
-| `[O]-15` | Personal Data purge | **T0 + 30 ရက်** အတွင်း ပြီးစီး | Owner Decision ✅ |
-| `[O]-15` | Backup purge | **T0 + 35 ရက်** ထက် နောက်မကျ | Owner Decision ✅ |
-| `[O]-15` | 3-year tier | **မဆောက်ရ** | `[Q]` — written legal opinion မရမီ |
-| `[O]-15` | Aggregate (DC-13) | ကာလ မသတ်မှတ်ရ | ဆုံးဖြတ်စရာ မဟုတ် |
+| `RD-043` | Personal Data purge | **T0 + 30 ရက်** အတွင်း ပြီးစီး | Owner Decision ✅ |
+| `RD-043` | Backup purge | **T0 + 35 ရက်** ထက် နောက်မကျ | Owner Decision ✅ |
+| `RD-043` | 3-year tier | **မဆောက်ရ** | `[Q]` — written legal opinion မရမီ |
+| `RD-043` | Aggregate (DC-13) | ကာလ မသတ်မှတ်ရ | ဆုံးဖြတ်စရာ မဟုတ် |
 | **`FIN-01`** | Financial records (orders, ledger, receipts) | **၅ နှစ်**၊ pseudonymous ID | **သီးခြားသတ်မှတ်ချက်** — 08 §10.1 |
 | **`LEG-06`** | Legal hold | **completion ရပ်ဆိုင်း**၊ owner မြင်နိုင် | **သီးခြားသတ်မှတ်ချက်** — 08 §10.1 |
 
@@ -101,5 +101,5 @@
 | 2 | backup မှ ဖျက်မှု ≤T0+35 | §16 metric အသစ် |
 | 3 | `DC-08` receipt ၅ နှစ် ကျန်ကြောင်း (ဖျက်မနေကြောင်း) | `FIN-01` |
 | 4 | legal hold ရှိလျှင် completion မဖြစ်ကြောင်း + owner မြင်နိုင်ကြောင်း | `LEG-06` |
-| 5 | 3-year tier မရှိကြောင်း (ကုဒ်ထဲ `retention_3y` မပါ) | `[O]-15` |
+| 5 | 3-year tier မရှိကြောင်း (ကုဒ်ထဲ `retention_3y` မပါ) | `RD-043` |
 | 6 | aggregate တွင် PII မပါကြောင်း | §16 |

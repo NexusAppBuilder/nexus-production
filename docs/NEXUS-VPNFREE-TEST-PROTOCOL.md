@@ -1,6 +1,6 @@
 # NEXUS — VPN-free Access Test Protocol (Myanmar)
 
-**သဘာဝ:** သီးခြား **Engineering Validation** — governance decision မဟုတ်။ Data Retention (`[O]-15`) နှင့် မဆိုင်ပါ။
+**သဘာဝ:** သီးခြား **Engineering Validation** — governance decision မဟုတ်။ Data Retention (`RD-043`) နှင့် မဆိုင်ပါ။
 **ရည်ရွယ်ချက်:** မြန်မာမှ **VPN မသုံးဘဲ** NEXUS ကို သုံးနိုင်ခြင်း ရှိ/မရှိ ကို သက်သေနှင့် စမ်းသပ်ရန်။
 **အခြေအနေ:** မစမ်းရသေး — ဤစာရွက်သည် လုပ်ထုံးလုပ်နည်းသာ။ ရလဒ် ရမှသာ "PASS" ဟု မရေးရ။
 **ရက်စွဲ:** 2026-12-15 (KOMAW / Owner ညွှန်ကြားချက်) · **မှတ်တမ်း:** Rev D §16 (p95 ≤ 300 ms, availability 99.5 %, crash-free 99.8 %)
