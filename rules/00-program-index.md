@@ -109,7 +109,7 @@ A rule breach is not a style comment. It is a defect with the same weight as a f
 Design gate → Build gate → Security gate → Performance gate → Release gate → Staged rollout
 ```
 
-Gate names are **`PENDING`** owner ratification (`O-6`, rules 00). Numeric performance and reliability targets are owner decision `[O]-10` (`rules/OWNER-DECISIONS.md`; targets only, never measurements without an artifact — `PERF-15`). The sequence itself is **`APPROVED`** (Staged Production direction).
+Gate names are ratified — Design gate → Build gate → Security gate → Performance gate → Release gate → Staged rollout (`RD-037`, `rules/OWNER-DECISIONS.md`). Numeric performance and reliability targets are owner decision `[O]-10` (`rules/OWNER-DECISIONS.md`; targets only, never measurements without an artifact — `PERF-15`). The sequence itself is **`APPROVED`** (Staged Production direction).
 
 A gate closes only on evidence that is (a) produced by a command or device run, (b) reproducible, and (c) linked from the gate file. An unmeasurable target **MUST NOT** be marked PASS.
 
@@ -133,14 +133,16 @@ Before the first write, produce this block. If any line is not "yes", stop.
 
 ```
 PREFLIGHT
-  program_direction_read            : yes
-  owning_rule_for_this_task         : 01/02/03/04/05/06
-  decision_state_of_each_claim      : listed
-  source_reference_for_each_claim   : listed
-  repository_authorization          : review-only | implementation (owner, date)
-  branch_and_base_sha               : <sha>
-  stop_conditions_known             : yes
+  rules_read                       : 00,01,02,03,04,05,06
+  owning_rule                      : <id>
+  claims_and_states                : <list>
+  source_reference_per_claim       : <list>
+  repo_state                       : branch / HEAD / untracked
+  authorization                    : review-only | implementation (owner, date, scope)
+  stop_conditions_known            : yes
 ```
+
+(The preflight block is aligned to `RULES.md` §5 — `RD-042`, 2026-12-15; `MAP-C17` closed.)
 
 ---
 
@@ -182,6 +184,6 @@ Program corpus (`[H]` where conflicting): `NEXUS-BASELINE-v2.0` Rev A; R2 number
 | Field | Value |
 |---|---|
 | Owner | ____________________ |
-| Version | 0.3 (`PROPOSED`) |
+| Version | 0.4 (`PROPOSED`) |
 | Ratified on | __________ |
-| Change log | 0.1 — initial spine, binds rules 01–06 · 0.2 — precedence aligned to the owner-stated five-layer order (`RD-026`, 2026-12-15); `baseline v2.0` layer removed (`BL-GAP-022`) · 0.3 — gate line `C-04` pointer updated to `[O]-10`; gate names remain `PENDING` (`O-6`, rules 00) |
+| Change log | 0.1 — initial spine, binds rules 01–06 · 0.2 — precedence aligned to the owner-stated five-layer order (`RD-026`, 2026-12-15); `baseline v2.0` layer removed (`BL-GAP-022`) · 0.3 — gate line `C-04` pointer updated to `[O]-10`; gate names remain `PENDING` (`O-6`, rules 00) · 0.4 — gate names ratified (`RD-037`); preflight block aligned to `RULES.md` §5 (`RD-042`, `MAP-C17` closed) |

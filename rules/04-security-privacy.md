@@ -1,6 +1,6 @@
 # 04 — Security & Privacy
 
-**Rule ID:** `SEC` · **Version:** 0.2 · **Status:** `PROPOSED` · **Owner:** security lead + product owner
+**Rule ID:** `SEC` · **Version:** 0.3 · **Status:** `PROPOSED` · **Owner:** security lead + product owner
 
 ---
 
@@ -99,10 +99,10 @@ Authentication and authorization, user data handling, privacy defaults, API and 
 
 ## 9. Source References
 
-Owner corpus: Identity v1.2 (identity, sessions, cooldown, abuse logging, no OTP/SMS); Identity Detailed Technical Summary (QR transfer, premium entitlement, guest limits); Location / Nearby (A1–A3 privacy model); Abuse & Offline-First (pseudonymous logging, retention); Building Documents v1.0 (`D-09`–`D-12` lifecycle). Program corpus: R2 numbered guide part 08, and `NEXUS-BASELINE-v2.0` Rev A `C-06` (attestation conflict — closed by `[O]-04`/`[O]-05`; `rules/OWNER-DECISIONS.md`; App Attest provider remains `PENDING`, `O-16`).
+Owner corpus: Identity v1.2 (identity, sessions, cooldown, abuse logging, no OTP/SMS); Identity Detailed Technical Summary (QR transfer, premium entitlement, guest limits); Location / Nearby (A1–A3 privacy model); Abuse & Offline-First (pseudonymous logging, retention); Building Documents v1.0 (`D-09`–`D-12` lifecycle). Program corpus: R2 numbered guide part 08, and `NEXUS-BASELINE-v2.0` Rev A `C-06` (attestation conflict — closed by `[O]-04`/`[O]-05`; `rules/OWNER-DECISIONS.md`); App Attest approved as iOS attestation provider alongside Play Integrity (risk-signal policy only, not a hard gate — `RD-030`).
 
 ## 10. Approval & Change Control
 
 Weakening any `SEC` rule requires a written owner decision naming the risk accepted. Key inventory and threat model are reviewed at every gate that touches auth, money, or location.
 
-Change log: `0.2` — §9 source reference updated: `C-06` closed by `[O]-04`/`[O]-05`; App Attest provider `PENDING` (`O-16`) (`rules/OWNER-DECISIONS.md`, 2026-12-15).
+Change log: `0.2` — §9 source reference updated: `C-06` closed by `[O]-04`/`[O]-05`; App Attest provider `PENDING` (`O-16`) (`rules/OWNER-DECISIONS.md`, 2026-12-15). `0.3` — §9: App Attest approved as iOS provider alongside Play Integrity (`RD-030`).

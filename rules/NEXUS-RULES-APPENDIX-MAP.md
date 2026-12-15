@@ -1,8 +1,8 @@
 # NEXUS-RULES-APPENDIX-MAP — appendix → canonical map & conflict register
 
-**Map ID:** `NEXUS-RULES-APPENDIX-MAP-v1.5`
+**Map ID:** `NEXUS-RULES-APPENDIX-MAP-v1.6`
 **Appendix:** `rules/NEXUS-RULES-v1.0.md` (derived extract, non-normative — 194 `R-*` rules)
-**Canonical (read in full, hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK):** `RULES.md` v0.4 · `00-program-index.md` v0.3 · `01-project-governance.md` v0.1 · `02-architecture.md` v0.2 · `03-performance-engineering.md` v0.2 · `04-security-privacy.md` v0.2 · `05-testing-release.md` v0.1 · `06-repository-protection.md` v0.1 — **all `PROPOSED`** (in force as working rules; owner ratification pending). Owner decisions: `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-029`, 2026-12-15).
+**Canonical (read in full, hash-verified 2026-12-15 against `rules/SHA256SUMS`, 8/8 OK):** `RULES.md` v0.5 · `00-program-index.md` v0.4 · `01-project-governance.md` v0.1 · `02-architecture.md` v0.2 · `03-performance-engineering.md` v0.2 · `04-security-privacy.md` v0.3 · `05-testing-release.md` v0.1 · `06-repository-protection.md` v0.1 — **all `PROPOSED`** (in force as working rules; owner ratification pending). Owner decisions: `rules/OWNER-DECISIONS.md` (`RD-025`…`RD-042`, 2026-12-15).
 **Baseline in scope:** root `NEXUS-BASELINE-v1.0.md` **Rev 4** (`2eff379d…`, tracked, `PROPOSED` — not ratified; its §4/§8.1/§15.2 still reflect the pre-`[O]` state until a corrected Rev 5 is issued). `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` (Rev 5 draft, `fc013ded…`, archived `[H]` at `d46365f`, bytes unchanged) is **not adopted** — see §7.3.
 **Status:** `PROPOSED`
 **Date:** 2026-12-15
@@ -15,6 +15,7 @@
 
 ## 0. Change log
 
+- **v1.6 (2026-12-15)** — §2 open-items review: owner decisions `RD-030`…`RD-042` recorded in `rules/OWNER-DECISIONS.md` (App Attest provider, Location §8 residuals, max 10 sessions, gate names, O-1 Premium restore flow, cooldown device-only, iOS sequencing, layer-3 empty, preflight alignment); `00` v0.4 (gate names + preflight block = `RULES.md` §5, `MAP-C17` closed), `RULES.md` v0.5, `04` v0.3 aligned (§9).
 - **v1.5 (2026-12-15)** — state alignment after `rules/OWNER-DECISIONS.md` opened: `RD-025` confirmed and copied forward `[O]-01`…`[O]-11`; `RD-026` precedence confirmed and `00`/`RULES.md` §3 fixed; `RD-027` scope hold (Rev 4 §6 excluded from v1); `RD-028` email-OTP removed entirely; `RD-029` jitter period 1 week; rule pointers `[O]-01`/`[O]-03`/`[O]-04`–`05`/`[O]-10` and `RD-027` updated in 00, 02–04, RULES.md §9 and README (§8).
 - **v1.4 (2026-12-15)** — **withdraws the v1.3 addendum**; corrects the `[O]` mapping to `NEXUS-BASELINE-v2.0.md` §1A @ `150b52a`; records archived `[O]-08`…`[O]-11` (IDs taken); records the OTP/SMS ruling as `OPEN-RECORD` (no ID); corrects corpus/repo readability; resolves the Rev 4 ↔ Rev 5 file ambiguity (§7).
 - **v1.3 (2026-12-15)** — owner decisions addendum. **Withdrawn** — wrong `[O]` mapping, `[O]-08` collision, false readability claims (§7).
@@ -278,3 +279,23 @@ Rev 3 §12.4/Appendix B template lacked `Migration version` and `Known issues` (
 **Stale pointers fixed in the v1.5 commit:** `RULES.md` §9 (`C-01`/`C-03`/`C-04` → `[O]-01`/`[O]-03`/`[O]-10`, plus `RD-027`); `00` gate line (`C-04` → `[O]-10`; gate names stay `PENDING` `O-6`); `02` §9 (`C-01` closed `[O]-01`); `03` §9 (`C-04` resolved `[O]-10`, targets only); `04` §9 (`C-06` closed `[O]-04`/`[O]-05`, App Attest `PENDING`); `rules/README.md` precedence; `rules/REV5-RE-DERIVATION-DRAFT.md` post-register update; `rules/APPENDIX-REMEDIATION.md` register/status.
 
 **Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** App Attest provider `PENDING` (`O-16`); gate names `PENDING` (`O-6`, rules 00); store payments `OPEN` (`RD-021`/`[O]-07`); T-21…T-35 `[GAP]`; "max 10 sessions" `PROPOSED`/`[P]`; Location §8 residuals; Legal/Product items (`O-1`…`O-4`, `O-10`, `O-11`, `O-17`/`LEG-*`, D-09/D-11/D-12); Consolidated §9 `O-*`; F-1 design `D-1…D-3`; `MAP-C17` preflight-block difference; Location doc `:139` `phone(hash)` annotation request (A5 #1); `BL-GAP-021` layer-3 declaration.
+
+---
+
+## 9. v1.6 — §2 open-items review (2026-12-15)
+
+**Register:** `rules/OWNER-DECISIONS.md` rows `RD-030`…`RD-042` (all `APPROVED`, KOMAW / Owner, 2026-12-15).
+
+| Decision | Effect on this map / rules |
+|---|---|
+| `RD-030` | App Attest approved as iOS attestation provider alongside Play Integrity (Android), risk-signal policy `[O]-04` only; `O-16` resolved; `04` v0.3 §9 updated. |
+| `RD-031`…`RD-035` | Location §8 residuals resolved: geohash Phase 1 only (`RD-031`), background location with explicit consent (`RD-032`; corpus recommendation at `:232` overridden by owner), no fixed P2P throughput claim (`RD-033`), on-device transfer history (`RD-034`), Radar Profile-only never Discover (`RD-035`). |
+| `RD-036` | Max 10 active sessions per user approved (`LOCATION-NEARBY.md:140`). |
+| `RD-037` | Six gate names ratified (`00` line 109); `O-6` (rules 00) closed; `00` v0.4 gate line updated. |
+| `RD-038` | O-1 Premium restore/transfer follows corpus flow (`IDENTITY-TECH-SUMMARY.md:417–439`). |
+| `RD-039` | O-3 / `D-12`: cooldown device-only. |
+| `RD-040` | O-10: Android GA first, then iOS; `RULES.md` v0.5 §9 updated. |
+| `RD-041` | `BL-GAP-021`: layer-3 slot declared empty; `RULES.md` v0.5 §3 updated. |
+| `RD-042` | `MAP-C17` closed: `00` preflight block aligned to `RULES.md` §5 (`00` v0.4). |
+
+**Still open (authoritative list: `rules/OWNER-DECISIONS.md` §2):** `O-11` `applicationId` (`PENDING` — owner confirmed keep pending 2026-12-15; `APK-02` holds); store payments `RD-021`/`[O]-07` `OPEN`; tests T-21…T-35 `[GAP]`; Legal `O-2`/`O-4` (`D-09`/`D-11`)/`O-17` `PENDING`; Consolidated §9 `O-3`/`O-5`…`O-11` `PENDING`; F-1 design `D-1…D-3` `OPEN`; Location doc `:139` `phone(hash)` annotation request (A5 #1); appendix archive `[H]` / regenerate; corrected Rev 5.

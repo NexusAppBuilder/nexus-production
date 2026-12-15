@@ -34,13 +34,13 @@
 | Path | State | Action |
 |---|---|---|
 | root `NEXUS-RULES-APPENDIX-MAP.md` | **removed** (was untracked stale v1.3 copy `06fae807…`; no longer present) | done per owner instruction; `rules/` copy kept |
-| `rules/OWNER-DECISIONS.md` | tracked, new (v1, `RD-025`…`RD-029`, 2026-12-15) — non-archived owner decisions register (`GOV-02`) | register only; remaining open items in §2 |
-| `rules/NEXUS-RULES-APPENDIX-MAP.md` | tracked, **v1.5** — five-layer precedence + post-register alignment (§8) | §8 controls where §7 is stale |
+| `rules/OWNER-DECISIONS.md` | tracked, new (v2, `RD-025`…`RD-042`, 2026-12-15) — non-archived owner decisions register (`GOV-02`) | register only; remaining open items in §2 |
+| `rules/NEXUS-RULES-APPENDIX-MAP.md` | tracked, **v1.6** — five-layer precedence + post-register alignment (§8) and §2 open-items review (§9) | §9 controls where §8/§7 are stale |
 | `Baseline/[H]/NEXUS-BASELINE-v1.0-Rev5-DRAFT-unadopted.md` | Rev 5 draft (`fc013ded…`), **archived unadopted** `[H]` at `d46365f` (was untracked `rules/NEXUS-BASELINE-v1.0.md`; bytes unchanged, moved on owner instruction 2026-12-15) | not adopted; do not cite — wrong `[O]-05/-06/-07` mapping + non-existent `[O]-08` (OTP/SMS) + false corpus-readability claims; superseded by a corrected Rev 5 when issued |
 | root `NEXUS-BASELINE-v1.0.md` | tracked Rev 4 (`2eff379d…`), `PROPOSED` — **not ratified**, §4/§8.1/§15.2 still pre-`[O]` | remains the baseline of record until a corrected Rev 5 is issued; `RD-027` holds Rev 4 §6 out of v1 |
-| `rules/RULES.md` | tracked, **v0.4** — §3 precedence fixed (`RD-026`), §9 decision pointers aligned (`[O]-01`, `[O]-03`, `[O]-10`, `RD-027`) | canonical |
-| `rules/00-program-index.md` | tracked, **v0.3** — precedence fixed, gate line points to `[O]-10`; gate names `PENDING` (`O-6`) | canonical |
-| `rules/02-architecture.md` · `03-performance-engineering.md` · `04-security-privacy.md` | tracked, **v0.2** each — §9 source pointers closed (`C-01`→`[O]-01`; `C-04`→`[O]-10`; `C-06`→`[O]-04`/`[O]-05`, App Attest `PENDING` `O-16`) | canonical |
+| `rules/RULES.md` | tracked, **v0.5** — §3 precedence fixed (`RD-026`), layer-3 empty (`RD-041`); §9 decision pointers aligned (`[O]-01`, `[O]-03`, `[O]-10`, `RD-027`, `RD-040`) | canonical |
+| `rules/00-program-index.md` | tracked, **v0.4** — precedence fixed; gate names ratified (`RD-037`); preflight block aligned to `RULES.md` §5 (`RD-042`, `MAP-C17` closed) | canonical |
+| `rules/02-architecture.md` · `03-performance-engineering.md` · `04-security-privacy.md` | tracked, `02` **v0.2** · `03` **v0.2** · `04` **v0.3** — §9 source pointers closed (`C-01`→`[O]-01`; `C-04`→`[O]-10`; `C-06`→`[O]-04`/`[O]-05`; App Attest provider approved `RD-030`) | canonical |
 | `rules/NEXUS-RULES-v1.0.md` | tracked, modified — pointer line 15 → `MAP-C01…C18` / map v1.4 (row 2) | remaining rows of §1 open; recommend archive as `[H]` per §1 |
 | `rules/APPENDIX-REMEDIATION.md` | this file, tracked (committed same day) | register only |
 
@@ -49,9 +49,9 @@
 ## 3. Owner decisions required to unblock (none can be assigned by engineering)
 
 1. **OTP/SMS exclusion** — **resolved** `RD-028` (2026-12-15, `rules/OWNER-DECISIONS.md`): email-OTP recovery excluded entirely together with phone OTP/SMS; `SEC-02` stands. Phone OTP/SMS removal is corpus-grounded (`Baseline/IDENTITY-DESIGN-GUIDE-v1.2.md` lines 3, 65–78).
-2. **Precedence** — **resolved** `RD-026` (2026-12-15): five-layer order recorded; `00` v0.3 and `RULES.md` §3 v0.4 corrected; `BL-GAP-022` precedence part closed. `MAP-C17` (preflight block) remains open.
+2. **Precedence** — **resolved** `RD-026` (2026-12-15): five-layer order recorded; `00` and `RULES.md` §3 corrected; `BL-GAP-022` precedence part closed. `MAP-C17` (preflight block) **resolved** `RD-042`: `00` v0.4 preflight aligned to `RULES.md` §5.
 3. **Archived `[O]-08`…`[O]-11`** — **confirmed** by `RD-025` (2026-12-15): copied forward into `rules/OWNER-DECISIONS.md`; archived `RevC.2` stays `[H]`.
 4. **Rev 5 path** — corrected Rev 5 issued only after remaining items in `rules/OWNER-DECISIONS.md` §2 are ruled on (and scope ruling `RD-027` applied — Rev 4 §6 held out of v1); until then root Rev 4 is the baseline of record (`PROPOSED`).
 5. **Appendix** — archive (`[H]`) vs regenerate: recommend archive now, regenerate later.
-6. **Layer-3 baseline file (`BL-GAP-021`)** — `RD-026` removed `NEXUS baseline v2.0` from precedence (no live layer-3 file); whether to declare the layer empty or name a replacement stays `[GAP]`.
-7. **Remaining open `[Q]`/`[GAP]` items** — recorded (not decided) in `rules/OWNER-DECISIONS.md` §2: App Attest provider (`O-16`), gate names (`O-6`, rules 00), store payments (`RD-021`/`[O]-07`), tests T-21…T-35 `[GAP]`, Location §8 residuals, Legal items (`O-2`, `O-4`/`D-09`/`D-11`, `O-17`), Product items (`O-1`, `O-3`/`D-12`, `O-5`), iOS sequencing (`O-10`), `applicationId` (`O-11`), F-1 design `D-1…D-3`.
+6. **Layer-3 baseline file (`BL-GAP-021`)** — **resolved** `RD-041` (2026-12-15): the layer-3 slot is declared empty; `RD-026` removed `NEXUS baseline v2.0` from precedence.
+7. **Remaining open `[Q]`/`[GAP]` items** — ruled on 2026-12-15 (`RD-030`…`RD-042`): App Attest provider (`RD-030`), gate names (`RD-037`), Location §8 residuals (`RD-031`…`RD-035`), max 10 sessions (`RD-036`), `O-1` Premium restore (`RD-038`), `O-3`/`D-12` cooldown (`RD-039`), `O-10` iOS sequencing (`RD-040`). Still open (see `rules/OWNER-DECISIONS.md` §2): store payments (`RD-021`/`[O]-07`), tests T-21…T-35 `[GAP]`, `O-11` `applicationId` `PENDING` (owner confirmed keep pending), Legal items (`O-2`, `O-4`/`D-09`/`D-11`, `O-17`), Consolidated §9 `O-*`, F-1 design `D-1…D-3`, Location doc `:139` `phone(hash)` annotation request.

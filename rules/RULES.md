@@ -6,7 +6,7 @@
 |---|---|
 | Program | NEXUS Global Production Engineering Program |
 | Direction | Performance First · Android + iOS · Global Grade · Staged Production |
-| Rule set version | `0.4` |
+| Rule set version | `0.5` |
 | Status | `PROPOSED` — in force as working rules for every session; owner ratification pending (see each file §10) |
 | Files | 8 (`RULES.md` + `00`…`06`) |
 | Integrity | `SHA256SUMS` in this directory |
@@ -55,7 +55,7 @@ Owner written decision
         > repository code (evidence only)
 ```
 
-- Owner-stated five-layer order, confirmed by `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15). The former `NEXUS baseline v2.0` layer is removed from precedence — no live layer-3 file exists (`BL-GAP-021`).
+- Owner-stated five-layer order, confirmed by `RD-026` (`rules/OWNER-DECISIONS.md`, 2026-12-15). The former `NEXUS baseline v2.0` layer is removed from precedence — no live layer-3 file exists; the layer-3 slot is declared empty (`BL-GAP-021`, `RD-041`).
 - A lower layer **MUST NOT** override a higher one.
 - Repository code is *evidence of what exists*, never *authority for what should be*.
 - Where two documents in the same layer disagree, the item is `OPEN` until the owner decides. Do not average, do not pick the newer.
@@ -140,7 +140,7 @@ A commit that cites no rule is rejected by review.
 - A change to `SHA256SUMS` in the same commit as the files it covers.
 - Rules are never edited to match an implementation. The implementation changes, or the owner amends the rule.
 - Superseded rule files are archived, never deleted.
-- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set · `0.3` §3 precedence rewritten to the owner-stated five-layer order — owner corpus above the program rules, `NEXUS baseline v2.0` layer removed (`RD-026`, 2026-12-15; `BL-GAP-022`) · `0.4` §9 stale decision pointers updated to `[O]-01`, `[O]-03`, `[O]-10` and `RD-027` (`rules/OWNER-DECISIONS.md`, 2026-12-15).
+- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set · `0.3` §3 precedence rewritten to the owner-stated five-layer order — owner corpus above the program rules, `NEXUS baseline v2.0` layer removed (`RD-026`, 2026-12-15; `BL-GAP-022`) · `0.4` §9 stale decision pointers updated to `[O]-01`, `[O]-03`, `[O]-10` and `RD-027` (`rules/OWNER-DECISIONS.md`, 2026-12-15) · `0.5` §3 layer-3 slot declared empty (`RD-041`); §9 platform sequencing set to Android GA first, then iOS (`RD-040`).
 
 ---
 
@@ -148,7 +148,7 @@ A commit that cites no rule is rejected by review.
 
 - Numeric performance targets — owned by owner decision `[O]-10` (archived `RevC.2` §10A; copied forward in `rules/OWNER-DECISIONS.md`); targets are not measurements (`PERF-15`; `PERF-02`), and inventing numbers is prohibited.
 - Stack selection — closed by `[O]-01` (Go + GraphQL BFF + Flutter Web dashboard + GCP KMS; `rules/OWNER-DECISIONS.md`).
-- Platform sequencing details — platform scope closed by `[O]-03` (Android + iOS, Global; Android ships first); the iOS timing/sequencing plan remains `PENDING` (`O-10`, `RevC.2` §12).
+- Platform sequencing details — platform scope closed by `[O]-03` (Android + iOS, Global; Android ships first); sequencing decided by `RD-040` — **Android GA first, then iOS** (`rules/OWNER-DECISIONS.md`, 2026-12-15).
 - Test contents for identity cases 21–35 — `[GAP]` in the source; must not be written here.
 - Ledger, points, vouchers, boosts, business posts and marketplace — held out of v1 by `RD-027` (`rules/OWNER-DECISIONS.md`); not part of this rule set.
 
