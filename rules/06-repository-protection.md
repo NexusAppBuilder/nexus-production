@@ -1,6 +1,6 @@
 # 06 — Repository Protection
 
-**Rule ID:** `REPO` · **Version:** 0.1 · **Status:** `PROPOSED` · **Owner:** repository owner
+**Rule ID:** `REPO` · **Version:** 0.1 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15 · **Accountable roles:** repository owner
 
 ---
 

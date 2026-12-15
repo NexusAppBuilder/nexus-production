@@ -1,6 +1,6 @@
 # 02 — Architecture
 
-**Rule ID:** `ARC` · **Version:** 0.2 · **Status:** `PROPOSED` · **Owner:** product owner + engineering lead
+**Rule ID:** `ARC` · **Version:** 0.2 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15 · **Accountable roles:** product owner + engineering lead
 
 ---
 

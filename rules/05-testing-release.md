@@ -1,6 +1,6 @@
 # 05 — Testing & Release
 
-**Rule ID:** `REL` · **Version:** 0.1 · **Status:** `PROPOSED` · **Owner:** engineering lead + release manager
+**Rule ID:** `REL` · **Version:** 0.1 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15 · **Accountable roles:** engineering lead + release manager
 
 ---
 

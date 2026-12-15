@@ -1,6 +1,6 @@
 # 03 — Performance Engineering
 
-**Rule ID:** `PERF` · **Highest engineering priority** · **Version:** 0.2 · **Status:** `PROPOSED`
+**Rule ID:** `PERF` · **Highest engineering priority** · **Version:** 0.2 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15
 
 ---
 

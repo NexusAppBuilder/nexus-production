@@ -1,6 +1,6 @@
 # 01 — Project Governance
 
-**Rule ID:** `GOV` · **Version:** 0.1 · **Status:** `PROPOSED` · **Owner:** product owner
+**Rule ID:** `GOV` · **Version:** 0.1 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15 · **Accountable roles:** product owner
 
 ---
 

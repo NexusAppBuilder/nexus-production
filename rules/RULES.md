@@ -7,7 +7,9 @@
 | Program | NEXUS Global Production Engineering Program |
 | Direction | Performance First · Android + iOS · Global Grade · Staged Production |
 | Rule set version | `0.5` |
-| Status | `PROPOSED` — in force as working rules for every session; owner ratification pending (see each file §10) |
+| Status | `APPROVED` — Owner-ratified 2026-12-15; in force for every session |
+| Owner | KOMAW / Owner |
+| Ratified on | 2026-12-15 |
 | Files | 8 (`RULES.md` + `00`…`06`) |
 | Integrity | `SHA256SUMS` in this directory |
 
@@ -50,7 +52,7 @@ Read in this order **once per session**. Do not read only the file that seems re
 ```
 Owner written decision
   > owner source corpus (Identity v1.2/v1.3, Building Documents, Location, Abuse/Offline, UX ratification)
-    > this program (RULES.md + 00–06, PROPOSED)
+    > this program (RULES.md + 00–06, APPROVED)
       > technical guide proposals (R2 numbered guide, blueprints, prototype)
         > repository code (evidence only)
 ```
@@ -140,7 +142,7 @@ A commit that cites no rule is rejected by review.
 - A change to `SHA256SUMS` in the same commit as the files it covers.
 - Rules are never edited to match an implementation. The implementation changes, or the owner amends the rule.
 - Superseded rule files are archived, never deleted.
-- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set · `0.3` §3 precedence rewritten to the owner-stated five-layer order — owner corpus above the program rules, `NEXUS baseline v2.0` layer removed (`RD-026`, 2026-12-15; `BL-GAP-022`) · `0.4` §9 stale decision pointers updated to `[O]-01`, `[O]-03`, `[O]-10` and `RD-027` (`rules/OWNER-DECISIONS.md`, 2026-12-15) · `0.5` §3 layer-3 slot declared empty (`RD-041`); §9 platform sequencing set to Android GA first, then iOS (`RD-040`).
+- Changelog: `0.1` initial set · `0.2` added §4.1 document aliases (`[O]`, `[Q]`, `[P]`) after the baseline was found to use them alongside the canonical state set · `0.3` §3 precedence rewritten to the owner-stated five-layer order — owner corpus above the program rules, `NEXUS baseline v2.0` layer removed (`RD-026`, 2026-12-15; `BL-GAP-022`) · `0.4` §9 stale decision pointers updated to `[O]-01`, `[O]-03`, `[O]-10` and `RD-027` (`rules/OWNER-DECISIONS.md`, 2026-12-15) · `0.5` §3 layer-3 slot declared empty (`RD-041`); §9 platform sequencing set to Android GA first, then iOS (`RD-040`) · ratification — Owner-ratified 2026-12-15 (KOMAW / Owner); rule text unchanged from 0.5.
 
 ---
 

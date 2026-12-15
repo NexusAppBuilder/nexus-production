@@ -1,6 +1,6 @@
 # 04 — Security & Privacy
 
-**Rule ID:** `SEC` · **Version:** 0.3 · **Status:** `PROPOSED` · **Owner:** security lead + product owner
+**Rule ID:** `SEC` · **Version:** 0.3 · **Status:** `APPROVED` · **Owner:** KOMAW / Owner · **Ratified on:** 2026-12-15 · **Accountable roles:** security lead + product owner
 
 ---
 
